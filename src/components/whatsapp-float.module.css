@@ -1,0 +1,211 @@
+/*
+ * WhatsAppFloat: Compact floating MyStree Burgundy WhatsApp help launcher
+ * paired with a gentle dismissible visitor prompt ("Need help? Chat on WhatsApp").
+ *
+ * Compact 44x44px circle on desktop that expands cleanly to a 134px pill on
+ * hover; on phones (< 768px), MobileActionBar already displays a prominent
+ * WhatsApp button, so only the compact floating help prompt appears cleanly
+ * above the mobile dock without duplicating the circle icon.
+ */
+
+.dock {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 46;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+/* ---- compact visitor help prompt ---- */
+
+.prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid var(--border-component, #DDD3D5);
+  border-radius: 999px 999px 6px 999px;
+  background: var(--pure-white, #FFFFFF);
+  box-shadow:
+    0 10px 24px -12px rgb(92 0 23 / 0.26),
+    0 2px 6px rgb(92 0 23 / 0.08);
+}
+
+.promptLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--palette-oxblood, #5C0017);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 12.75px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.promptLink:hover {
+  color: var(--palette-burgundy, #800020);
+}
+
+.promptLink:focus-visible {
+  outline: 2px solid var(--focus-ring, #FF0040);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.promptDot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #1D8F4E;
+}
+
+.dismiss {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted, #5C484D);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dismiss:hover {
+  background: var(--surface-mist, #F8F5F5);
+  color: var(--palette-oxblood, #5C0017);
+}
+
+.dismiss:focus-visible {
+  outline: 2px solid var(--focus-ring, #FF0040);
+  outline-offset: 2px;
+}
+
+/* ---- compact 44px Burgundy WhatsApp button ---- */
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 44px;
+  height: 44px;
+  padding: 0 11.5px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #AD002B 0%, #800020 58%, #5C0017 100%);
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow:
+    0 8px 20px -8px rgb(92 0 23 / 0.52),
+    0 2px 5px rgb(92 0 23 / 0.16),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+  transition:
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.label {
+  flex: none;
+  padding-right: 8px;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 180ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+
+.waIcon {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover,
+  .button:focus-visible {
+    width: 132px;
+    background: linear-gradient(155deg, #D60036 0%, #AD002B 58%, #800020 100%);
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 28px -10px rgb(92 0 23 / 0.55),
+      0 2px 6px rgb(92 0 23 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.24);
+  }
+
+  .button:hover .label,
+  .button:focus-visible .label {
+    opacity: 1;
+    transform: none;
+    transition-delay: 50ms, 30ms;
+  }
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--focus-ring, #FF0040);
+  outline-offset: 3px;
+}
+
+/* Mobile (< 768px): MobileActionBar already anchors a full WhatsApp CTA at the
+   bottom, so keep only the compact dismissible prompt right above it. */
+@media (max-width: 767px) {
+  .dock {
+    right: 12px;
+    bottom: calc(max(0.625rem, env(safe-area-inset-bottom, 0px)) + 64px);
+  }
+
+  .button {
+    display: none;
+  }
+
+  .prompt {
+    padding: 6px 6px 6px 12px;
+    border-radius: 999px;
+  }
+
+  .promptLink {
+    font-size: 12.25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .label,
+  .dismiss {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}

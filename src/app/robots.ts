@@ -29,8 +29,9 @@ const AI_AGENTS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/", "/booking-gateway"] },
-      { userAgent: AI_AGENTS, allow: "/", disallow: ["/api/", "/booking-gateway"] },
+      { userAgent: "*", allow: "/", disallow: ["/api/", "/booking-gateway", "/packages/mtp-care"] },
+      { userAgent: ["AdsBot-Google", "AdsBot-Google-Mobile"], allow: "/", disallow: ["/api/", "/booking-gateway", "/packages/mtp-care"] },
+      { userAgent: AI_AGENTS, allow: "/", disallow: ["/api/", "/booking-gateway", "/packages/mtp-care"] },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

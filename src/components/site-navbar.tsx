@@ -423,7 +423,7 @@ export function SiteNavbar() {
           <Link href="/" className={styles.brand} onClick={closeAllMenus} aria-label="MyStree home">
             <Image
               src="/brand/mystree-navbar-logo.png"
-              alt="MyStree — unravel the mystery"
+              alt="MyStree, unravel the mystery"
               width={800}
               height={235}
               sizes="(max-width: 1024px) 136px, 176px"

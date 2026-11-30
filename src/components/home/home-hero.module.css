@@ -1,16 +1,18 @@
 /*
- * HomeHero — Clean full-viewport editorial hero (card-free).
+ * HomeHero: Luminous High-Key Editorial Hero calibrated for human brightness
+ * perception and balanced Fraunces + Plus Jakarta Sans font weights.
  *
- * Calibrated mathematically with svh units so 100% of the eyebrow, large
- * Fraunces 400 headline, subtitle, and both CTAs stay cleanly centered inside
- * the initial viewport on every desktop, laptop, and mobile screen.
+ * Instead of dimming a bright white-studio photograph into murky mid-grey,
+ * the hero keeps the studio airy and sunlit behind a localized porcelain mist
+ * veil so Deep Oxblood (#5C0017) and Classic Burgundy (#800020) typography
+ * achieves > 11:1 AAA legibility with zero dark gloom.
  */
 .hero {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #ffffff;
-  color: #fffaf6;
+  background: var(--pure-white, #FFFFFF);
+  color: var(--palette-oxblood, #5C0017);
 }
 
 .stage {
@@ -23,7 +25,7 @@
   min-height: 480px;
   max-height: 840px;
   overflow: hidden;
-  background: var(--palette-velvet-deep, #470818);
+  background: #F4F5F7;
 }
 
 .media {
@@ -41,19 +43,31 @@
 
 .image {
   object-fit: cover;
-  object-position: center 22%;
-  filter: brightness(0.92) contrast(1.03) saturate(1.03);
+  object-position: center 62%;
+  filter: brightness(1.03) contrast(1.01) saturate(1.04);
 }
 
-/* Warm focal vignette preserving genuine human warmth & smiles while giving
-   AAA legibility to centered pure-white editorial typography. */
+/* Perceptually luminous porcelain mist: preserves crisp bright white studio
+   edges & vibrant rose/terracotta/slate fabrics while lifting central ground
+   luminance so Deep Oxblood typography reads effortlessly (> 11:1 contrast). */
 .shade {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(64% 56% at 50% 48%, rgb(30 5 12 / 0.56) 0%, rgb(30 5 12 / 0.24) 64%, rgb(30 5 12 / 0.06) 100%),
-    linear-gradient(180deg, rgb(28 5 12 / 0.26) 0%, rgb(28 5 12 / 0.14) 42%, rgb(38 5 15 / 0.44) 100%);
+    radial-gradient(
+      62% 58% at 50% 48%,
+      rgb(255 251 252 / 0.88) 0%,
+      rgb(255 249 250 / 0.72) 52%,
+      rgb(255 249 250 / 0.14) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.42) 0%,
+      rgb(255 255 255 / 0.06) 24%,
+      rgb(255 255 255 / 0.06) 76%,
+      rgb(255 255 255 / 0.36) 100%
+    );
 }
 
 .copy {
@@ -70,40 +84,38 @@
   will-change: transform;
 }
 
-/* Eyebrow H1 on `/` follows the unified JetBrains Mono 500 eyebrow role. */
+/* Crisp JetBrains Mono 600 eyebrow in MyStree Classic Burgundy */
 .hero .eyebrow {
   font-family: var(--font-mono), monospace !important;
-  font-size: clamp(0.75rem, 0.9vw, 0.84rem) !important;
-  font-weight: 500 !important;
+  font-size: clamp(0.72rem, 0.86vw, 0.82rem) !important;
+  font-weight: 600 !important;
   line-height: 1.45 !important;
-  letter-spacing: 0.22em !important;
+  letter-spacing: 0.19em !important;
 }
 
 .eyebrow {
-  margin: 0 0 clamp(16px, 2.8svh, 28px);
-  text-shadow: 0 1px 14px rgb(24 6 10 / 0.65);
+  margin: 0 0 clamp(14px, 2.4svh, 24px);
   font-family: var(--font-mono), monospace;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
-  color: rgb(255 250 246 / 0.95);
+  color: var(--palette-burgundy, #800020);
 }
 
-/* Enlarged commanding editorial display headline (Fraunces 400). */
+/* Balanced Fraunces 500 display headline in Deep Oxblood (#5C0017) so strokes
+   stay crisp and substantial over bright photography; paired with Fraunces 400
+   italic accent for refined editorial weight contrast. */
 .hero .display {
   margin: 0;
   font-family: var(--font-serif), serif !important;
-  font-size: clamp(2.85rem, min(6vw, 9.2svh), 5.65rem) !important;
-  font-weight: 400 !important;
-  font-variation-settings: "opsz" 144, "SOFT" 20, "WONK" 0;
-  line-height: 1.05 !important;
-  letter-spacing: -0.028em !important;
-  color: #ffffff;
+  font-size: clamp(2.75rem, min(5.8vw, 9svh), 5.4rem) !important;
+  font-weight: 500 !important;
+  font-variation-settings: "opsz" 96, "SOFT" 14, "WONK" 0;
+  line-height: 1.06 !important;
+  letter-spacing: -0.026em !important;
+  color: var(--palette-oxblood, #5C0017);
   text-wrap: balance;
-  text-shadow:
-    0 2px 6px rgb(20 6 10 / 0.42),
-    0 10px 44px rgb(20 6 10 / 0.52);
 }
 
 .mask {
@@ -120,18 +132,18 @@
 .accent {
   font-style: italic;
   font-weight: 400;
-  color: #fbe4e7;
+  color: var(--palette-burgundy, #800020);
 }
 
+/* Plus Jakarta Sans 500 subtitle for crisp, authoritative readability */
 .subtitle {
-  margin: clamp(16px, 2.8svh, 26px) auto 0;
+  margin: clamp(16px, 2.6svh, 24px) auto 0;
   max-width: 48ch;
   font-family: var(--font-sans), sans-serif;
-  font-size: clamp(0.98rem, 1.25vw, 1.15rem);
-  font-weight: 400;
-  line-height: 1.58;
-  color: rgb(255 250 246 / 0.94);
-  text-shadow: 0 1px 14px rgb(20 6 10 / 0.6);
+  font-size: clamp(0.98rem, 1.22vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.56;
+  color: var(--text-dark, #3E1E26);
   text-wrap: balance;
 }
 
@@ -141,8 +153,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 14px 18px;
-  margin-top: clamp(24px, 4svh, 40px);
+  gap: 14px 16px;
+  margin-top: clamp(22px, 3.8svh, 36px);
 }
 
 .bookShort {
@@ -152,40 +164,46 @@
 .book {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 26%),
-    0 14px 30px -10px rgb(20 8 8 / 0.55);
+    0 12px 26px -10px rgb(92 0 23 / 0.42);
 }
 
 .secondary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 3.5rem;
-  padding: 0 1.75rem;
-  border: 1px solid rgb(255 255 255 / 0.62);
+  min-height: 3.45rem;
+  padding: 0 1.7rem;
+  border: 1px solid color-mix(in srgb, var(--palette-oxblood, #5C0017) 30%, transparent);
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
+  color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-sans), sans-serif;
   font-size: var(--type-body);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
-  transition: background-color 200ms ease, border-color 200ms ease;
+  box-shadow: 0 8px 20px -12px rgb(92 0 23 / 0.22);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 .secondary:hover {
-  background: rgb(255 255 255 / 0.28);
-  border-color: rgb(255 255 255 / 0.85);
+  background: #FFFFFF;
+  border-color: var(--palette-burgundy, #800020);
+  color: var(--palette-burgundy, #800020);
+  transform: translateY(-1px);
 }
 
 .secondary:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--focus-ring, #FF0040);
   outline-offset: 3px;
 }
 
-/* Phones: full-bleed unobstructed vertical portrait sitting cleanly above the
-   sticky Call/WhatsApp bar with enlarged editorial typography. */
+/* Phones: full-bleed luminous portrait sitting cleanly above the bottom dock */
 @media (max-width: 767px) {
   .stage {
     height: calc(100svh - 94px);
@@ -196,7 +214,23 @@
   }
 
   .image {
-    object-position: 50% 42%;
+    object-position: center top;
+  }
+
+  .shade {
+    background:
+      radial-gradient(
+        82% 58% at 50% 48%,
+        rgb(255 251 252 / 0.9) 0%,
+        rgb(255 249 250 / 0.74) 58%,
+        rgb(255 249 250 / 0.24) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.34) 0%,
+        rgb(255 255 255 / 0.08) 28%,
+        rgb(255 255 255 / 0.45) 100%
+      );
   }
 
   .copy {
@@ -204,23 +238,23 @@
   }
 
   .hero .eyebrow {
-    font-size: 11px !important;
-    letter-spacing: 0.17em !important;
+    font-size: 10.75px !important;
+    letter-spacing: 0.16em !important;
   }
 
   .eyebrow {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .hero .display {
-    font-size: clamp(2.55rem, 11.4vw, 3.45rem) !important;
-    line-height: 1.06 !important;
+    font-size: clamp(2.45rem, 11vw, 3.35rem) !important;
+    line-height: 1.07 !important;
   }
 
   .subtitle {
-    margin-top: 16px;
-    font-size: 15px;
-    line-height: 1.55;
+    margin-top: 14px;
+    font-size: 14.75px;
+    line-height: 1.54;
     max-width: 34ch;
   }
 
@@ -229,7 +263,7 @@
     width: 100%;
     max-width: 24rem;
     gap: 10px;
-    margin-top: 26px;
+    margin-top: 24px;
   }
 
   .hero .ctas > * {
@@ -238,7 +272,7 @@
     justify-content: center;
     min-height: 3.05rem;
     padding: 0 0.85rem;
-    font-size: 14.5px;
+    font-size: 14.25px;
   }
 
   .ctas svg,
@@ -253,7 +287,7 @@
 
 @media (max-width: 767px), (hover: none) and (pointer: coarse) {
   .secondary {
-    background: rgb(58 6 20 / 0.48);
+    background: rgb(255 255 255 / 0.94);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -267,5 +301,13 @@
 @media (prefers-reduced-motion: reduce) {
   .hero {
     position: relative;
+  }
+
+  .secondary {
+    transition: none;
+  }
+
+  .secondary:hover {
+    transform: none;
   }
 }

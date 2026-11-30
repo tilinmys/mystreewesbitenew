@@ -9,7 +9,7 @@
 .section {
   --gutter: clamp(20px, 6vw, 96px);
   position: relative;
-  padding: clamp(3.5rem, 6.5vw, 5.25rem) 0;
+  padding: clamp(1.85rem, 3.2vw, 2.65rem) 0;
   background: var(--surface-mist, #F8F5F5);
   border-top: 1px solid var(--border-subtle, #E8E1E2);
   border-bottom: 1px solid var(--border-subtle, #E8E1E2);
@@ -254,7 +254,7 @@
 
 @media (max-width: 639px) {
   .section {
-    padding: 3rem 0 3.25rem;
+    padding: 1.75rem 0 2rem;
   }
 
   .inner {

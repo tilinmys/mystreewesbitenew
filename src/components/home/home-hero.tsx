@@ -18,7 +18,7 @@ import styles from "./home-hero.module.css";
  * portrait photography, larger Fraunces 400 display typography, and primary
  * booking + care team actions.
  */
-const LINES = ["Women’s health care", "that always feels"] as const;
+const LINES = ["Women’s healthcare", "that always feels"] as const;
 
 export function HomeHero() {
   const section = useRef<HTMLElement>(null);
@@ -42,7 +42,7 @@ export function HomeHero() {
               <source media="(max-width: 767px)" srcSet={mobileSrc} />
               <Image
                 src={desktopSrc}
-                alt="Two South Indian women laughing warmly together in sunlit daylight"
+                alt="Three women standing together in tailored rose, terracotta, and slate trousers in bright studio light"
                 fill
                 priority
                 fetchPriority="high"
@@ -69,8 +69,8 @@ export function HomeHero() {
               </span>
             </p>
             <p className={styles.subtitle}>
-              Gynaecology, pregnancy, PCOS, menopause, nutrition &amp; pelvic care — unhurried and
-              under one roof on 13th Main Road.
+              Unhurried gynaecology, pregnancy, PCOS, menopause, nutrition &amp; pelvic care,
+              all under one roof on 13th Main Road.
             </p>
             <div className={styles.ctas}>
               <Link href="/book" className={`cta-book is-large ${styles.book}`}>

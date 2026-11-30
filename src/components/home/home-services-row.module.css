@@ -14,7 +14,7 @@
   position: relative;
   z-index: 2;
   margin-top: -24px;
-  padding: clamp(2.25rem, 4.2vw, 3.75rem) clamp(14px, 3vw, 44px) clamp(2.75rem, 5vw, 4.25rem);
+  padding: clamp(1.25rem, 2.2vw, 1.85rem) clamp(14px, 3vw, 44px) clamp(0.95rem, 1.5vw, 1.25rem);
   border-top-left-radius: 28px;
   border-top-right-radius: 28px;
   background: var(--pure-white, #FFFFFF);
@@ -186,16 +186,16 @@
 }
 
 /* ============================================================================
-   BAND 2 — Supporting 4 Specialties (Harmonized Warm Blush-Alabaster Panel)
+   BAND 2 — Supporting 4 Specialties (Compact Numbered Cards on Warm Alabaster)
    ============================================================================ */
 
 .supportFrame {
   max-width: 1240px;
-  margin: 18px auto 0;
-  padding: clamp(1.5rem, 2.8vw, 2.25rem) clamp(1.1rem, 3.5vw, 3.25rem);
-  border: 1px solid #E5D9DC;
+  margin: 12px auto 0;
+  padding: clamp(1.2rem, 2.1vw, 1.7rem) clamp(1.1rem, 3.5vw, 3.25rem) clamp(1.3rem, 2.3vw, 1.8rem);
+  border: 1px solid var(--border-subtle, #E8E1E2);
   border-radius: 18px;
-  background: #F4ECEE;
+  background: var(--surface-mist, #F8F5F5);
 }
 
 .supportHead {
@@ -203,47 +203,75 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 10px 24px;
+  gap: 8px 24px;
   margin-bottom: 16px;
 }
 
+.supportHeadCopy {
+  min-width: 0;
+}
+
 .supportEyebrow {
-  margin: 0 0 4px;
+  margin: 0 0 5px;
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.16em;
+  line-height: 1.35;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--palette-burgundy, #800020);
 }
 
-.supportLead {
+/* Compact Fraunces display sub-heading matching MyStree's editorial hierarchy */
+.section .supportHeading {
   margin: 0;
-  font-family: var(--font-sans), sans-serif;
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--text-dark, #3E1E26);
+  max-width: 31ch;
+  font-family: var(--font-serif), serif !important;
+  font-size: clamp(1.24rem, 1.85vw, 1.66rem) !important;
+  font-weight: 400 !important;
+  font-variation-settings: "opsz" 72, "SOFT" 0, "WONK" 0;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--palette-oxblood, #5C0017);
+  text-wrap: balance;
 }
 
 .allDoctorsLink {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
+  gap: 5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid color-mix(in srgb, var(--palette-oxblood, #5C0017) 52%, transparent);
   font-family: var(--font-sans), sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--palette-burgundy, #800020);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-  transition: color 160ms ease;
+  line-height: 1.25;
+  color: var(--palette-oxblood, #5C0017);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.allDoctorsIcon {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
 }
 
 .allDoctorsLink:hover {
-  color: var(--palette-oxblood, #5C0017);
+  color: var(--palette-burgundy, #800020);
+  border-bottom-color: var(--palette-burgundy, #800020);
+}
+
+.allDoctorsLink:hover .allDoctorsIcon {
+  transform: translate(2px, -2px);
+}
+
+.allDoctorsLink:focus-visible {
+  outline: 2px solid var(--focus-ring, #FF0040);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .supportGrid {
@@ -260,75 +288,206 @@
   min-width: 0;
 }
 
+/* Compact editorial numbered card (01-04) with per-card MyStree hover highlight */
 .supportCard {
-  display: grid;
-  grid-template-columns: 50px minmax(0, 1fr) 26px;
-  align-items: center;
-  gap: 11px;
+  --card-accent: #800020;
+  --card-grad-top: #920D30;
+  --card-grad-bot: #6A001B;
+  --card-glow: rgb(128 0 32 / 0.36);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  padding: 11px 12px;
-  border: 1px solid #E6DADF;
-  border-radius: 12px;
-  background: #FFFFFF;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 13px 15px 12px;
+  border: 1px solid var(--border-component, #DDD3D5);
+  border-radius: 13px;
+  background: var(--pure-white, #FFFFFF);
   color: var(--text-dark, #3E1E26);
   text-decoration: none;
-  box-shadow: 0 2px 10px -8px rgb(68 6 24 / 0.14);
+  box-shadow:
+    0 1px 2px rgb(92 0 23 / 0.04),
+    0 8px 18px -15px rgb(92 0 23 / 0.16);
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 260ms ease;
 }
 
-.supportCard:hover {
-  transform: translateY(-2px);
-  border-color: var(--palette-burgundy, #800020);
-  box-shadow: 0 10px 22px -14px rgb(92 0 23 / 0.24);
+/* 4 distinct harmonized MyStree hover tones (Classic Burgundy, Garnet, Velvet Plum, Deep Oxblood) */
+.tone_burgundy {
+  --card-accent: #800020;
+  --card-grad-top: #920D30;
+  --card-grad-bot: #69001B;
+  --card-glow: rgb(128 0 32 / 0.38);
+}
+
+.tone_garnet {
+  --card-accent: #AD002B;
+  --card-grad-top: #BF133D;
+  --card-grad-bot: #8B0626;
+  --card-glow: rgb(173 0 43 / 0.38);
+}
+
+.tone_plum {
+  --card-accent: #692B43;
+  --card-grad-top: #7E3653;
+  --card-grad-bot: #551E34;
+  --card-glow: rgb(105 43 67 / 0.38);
+}
+
+.tone_oxblood {
+  --card-accent: #5C0017;
+  --card-grad-top: #701028;
+  --card-grad-bot: #470012;
+  --card-glow: rgb(92 0 23 / 0.42);
+}
+
+/* Rich color flood layer that glides up cleanly on hover/focus */
+.supportCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(80% 90% at 95% 8%, rgb(255 255 255 / 0.16) 0%, transparent 62%),
+    linear-gradient(150deg, var(--card-grad-top) 0%, var(--card-grad-bot) 100%);
+  opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle diagonal light highlight sweep across the card on hover */
+.supportCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgb(255 255 255 / 0.18) 48%,
+    transparent 72%
+  );
+  transform: translateX(-115%);
+  pointer-events: none;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.supportCard:hover,
+.supportCard:focus-visible {
+  transform: translateY(-4px) scale(1.012);
+  border-color: var(--card-accent);
+  box-shadow:
+    0 18px 34px -14px var(--card-glow),
+    0 4px 10px -6px rgb(92 0 23 / 0.2);
+}
+
+.supportCard:hover::before,
+.supportCard:focus-visible::before {
+  opacity: 1;
+}
+
+.supportCard:hover::after,
+.supportCard:focus-visible::after {
+  transform: translateX(115%);
+}
+
+.supportCard:active {
+  transform: translateY(-1px) scale(0.988);
+  transition-duration: 110ms;
 }
 
 .supportCard:focus-visible {
   outline: 2px solid var(--focus-ring, #FF0040);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.supportThumb {
-  position: relative;
+.supportNum {
   display: block;
-  width: 50px;
-  height: 50px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle, #E8E1E2);
-  background: var(--surface-mist, #F8F5F5);
+  margin-bottom: 8px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--accent-cadet, #8C777C);
+  transition: color 220ms ease;
 }
 
-.supportPhoto {
-  object-fit: cover;
-  object-position: center;
+.supportCard:hover .supportNum,
+.supportCard:focus-visible .supportNum {
+  color: rgb(255 235 240 / 0.85);
 }
 
 .supportCopy {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
 }
 
+/* Compact Fraunces card heading matching the numbered architectural reference */
 .section .supportTitle {
   margin: 0;
-  font-family: var(--font-sans), sans-serif !important;
-  font-size: 0.9rem !important;
-  font-weight: 600 !important;
-  line-height: 1.25 !important;
-  letter-spacing: -0.01em !important;
+  font-family: var(--font-serif), serif !important;
+  font-size: clamp(1.04rem, 1.24vw, 1.18rem) !important;
+  font-weight: 500 !important;
+  font-variation-settings: "opsz" 48, "SOFT" 0, "WONK" 0;
+  line-height: 1.15 !important;
+  letter-spacing: -0.018em !important;
   color: var(--palette-oxblood, #5C0017);
+  text-wrap: balance;
+  transition: color 220ms ease;
+}
+
+.supportCard:hover .supportTitle,
+.supportCard:focus-visible .supportTitle {
+  color: #FFFFFF;
 }
 
 .supportText {
   font-family: var(--font-sans), sans-serif;
   font-size: 12px;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--text-muted, #5C484D);
+  transition: color 220ms ease;
+}
+
+.supportCard:hover .supportText,
+.supportCard:focus-visible .supportText {
+  color: rgb(255 245 247 / 0.9);
+}
+
+.supportFoot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.supportActionLabel {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 200ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.supportCard:hover .supportActionLabel,
+.supportCard:focus-visible .supportActionLabel {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .supportArrow {
@@ -336,18 +495,22 @@
   place-items: center;
   width: 26px;
   height: 26px;
+  border: 1px solid color-mix(in srgb, var(--palette-oxblood, #5C0017) 34%, transparent);
   border-radius: 50%;
-  background: #F4ECEE;
-  color: var(--palette-burgundy, #800020);
+  background: transparent;
+  color: var(--palette-oxblood, #5C0017);
   transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.supportCard:hover .supportArrow {
-  background: var(--palette-burgundy, #800020);
-  color: #FFFFFF;
+.supportCard:hover .supportArrow,
+.supportCard:focus-visible .supportArrow {
+  border-color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--card-accent);
   transform: translateX(2px);
 }
 
@@ -371,7 +534,7 @@
 
 @media (max-width: 639px) {
   .section {
-    padding: 1.75rem 12px 2.25rem;
+    padding: 1rem 12px 0.85rem;
     border-top-left-radius: 22px;
     border-top-right-radius: 22px;
   }
@@ -432,32 +595,62 @@
 
   .supportFrame {
     margin-top: 12px;
-    padding: 1.25rem 12px 1.35rem;
+    padding: 1.05rem 12px 1.15rem;
     border-radius: 14px;
   }
 
   .supportHead {
+    align-items: flex-start;
+    gap: 8px;
     margin-bottom: 12px;
   }
 
-  .supportLead {
-    font-size: 13.5px;
+  .supportEyebrow {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  .section .supportHeading {
+    font-size: 1.16rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .allDoctorsLink {
+    font-size: 12.5px;
   }
 
   .supportGrid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
   .supportCard {
-    grid-template-columns: 44px minmax(0, 1fr) 26px;
-    padding: 9px 11px;
-    gap: 10px;
+    padding: 11px 11px 10px;
+    border-radius: 11px;
   }
 
-  .supportThumb {
-    width: 44px;
-    height: 44px;
+  .supportNum {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .section .supportTitle {
+    font-size: 0.94rem !important;
+    line-height: 1.16 !important;
+  }
+
+  .supportText {
+    font-size: 11px;
+    line-height: 1.32;
+  }
+
+  .supportFoot {
+    margin-top: 8px;
+  }
+
+  .supportArrow {
+    width: 23px;
+    height: 23px;
   }
 }
 
@@ -465,16 +658,31 @@
   .polaroidCard,
   .photo,
   .guideCircle,
+  .allDoctorsIcon,
   .supportCard,
+  .supportCard::before,
+  .supportCard::after,
+  .supportNum,
+  .supportTitle,
+  .supportText,
+  .supportActionLabel,
   .supportArrow {
     transition: none;
+  }
+
+  .supportCard::after {
+    display: none;
   }
 
   .polaroidCard:hover,
   .polaroidCard:hover .photo,
   .polaroidCard:hover .guideCircle,
+  .allDoctorsLink:hover .allDoctorsIcon,
   .supportCard:hover,
-  .supportCard:hover .supportArrow {
+  .supportCard:focus-visible,
+  .supportCard:active,
+  .supportCard:hover .supportArrow,
+  .supportCard:focus-visible .supportArrow {
     transform: none;
   }
 }

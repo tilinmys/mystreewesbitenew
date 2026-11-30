@@ -277,8 +277,8 @@ export default function PcosPage() {
 
       <ServiceInsight
         image={{
-          src: "/images/services/pages/hormonal-acne-dermatology-indiranagar-bengaluru.webp",
-          alt: "A woman looking at acne along her jawline in a mirror",
+          src: "/images/services/pages/pcos-lifestyle-care-indiranagar.webp",
+          alt: "Colourful whole foods, lentils, fresh greens, nuts, and vegetables supporting metabolic and PCOS health",
         }}
         headingId="pcos-insight-heading"
         heading="Why PCOS is often missed or treated in pieces"

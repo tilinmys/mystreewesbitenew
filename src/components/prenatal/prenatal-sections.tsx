@@ -124,7 +124,7 @@ export function PrenatalHero() {
             From preconception conversations and early pregnancy assessment to
             growth monitoring and high-risk obstetric care, MyStree brings
             pregnancy care together in one place in {clinic.locality}. Each
-            visit is meant to make the next step clearer — what is happening,
+            visit is meant to make the next step clearer: what is happening,
             what needs watching, and when further care is needed.
           </motion.p>
 
@@ -282,7 +282,7 @@ export function PrenatalQuestions() {
             </h2>
             <p className={styles.sectionLead}>
               Short answers to what people most often want to know before the
-              first appointment. None of this replaces a consultation — it is
+              first appointment. None of this replaces a consultation. It is
               here so you know what to ask about.
             </p>
           </Reveal>
@@ -315,7 +315,7 @@ export function PrenatalJourney() {
           </h2>
           <p className={styles.sectionLead}>
             A trimester-by-trimester view of the conversations, checks and
-            decisions that may shape your care. Individual plans differ — this
+            decisions that may shape your care. Individual plans differ. This
             is the shape of a pregnancy, not a fixed schedule.
           </p>
         </Reveal>
@@ -379,7 +379,7 @@ export function PrenatalJourney() {
       <p className={styles.journeyNote}>
         Anomaly scans, fetal cardiac assessment and fetal growth scans are
         carried out at the clinic in {clinic.locality}. Which assessments apply,
-        and when, still depends on clinical need — this is the shape of a
+        and when, still depends on clinical need. This is the shape of a
         pregnancy, not a fixed schedule.
       </p>
     </section>
@@ -402,8 +402,8 @@ export function PrenatalTeam({ doctors }: { doctors: readonly Doctor[] }) {
           </h2>
           <p className={styles.sectionLead}>
             Pregnancy care at MyStree is led by the clinicians below. The wider
-            team — nutrition, pelvic health — joins the conversation where it is
-            useful.
+            team, including nutrition and pelvic health, joins the conversation
+            where it is useful.
           </p>
         </Reveal>
       </div>

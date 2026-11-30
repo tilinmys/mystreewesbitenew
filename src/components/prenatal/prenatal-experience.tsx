@@ -161,7 +161,7 @@ export function PrenatalHero() {
             Pregnancy care from the first scan to delivery planning.
           </p>
           <p className={styles.heroBody}>
-            From the first heartbeat to the first breath, we&apos;re here in Indiranagar — every step of the way.
+            From the first heartbeat to the first breath, we&apos;re here in Indiranagar, every step of the way.
           </p>
 
           <div className={styles.heroActions}>

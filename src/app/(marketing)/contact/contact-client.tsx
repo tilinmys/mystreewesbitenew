@@ -126,6 +126,7 @@ export function ContactHubClient() {
     date: "",
     time: "",
   });
+  const [consentChecked, setConsentChecked] = useState(false);
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(requestMessage(formData))}`;
@@ -136,14 +137,17 @@ export function ContactHubClient() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!consentChecked) return;
     window.open(whatsappHref, "_blank", "noopener,noreferrer");
-    // Not a conversion (the booking app fires those); a plain event for reporting.
-    window.gtag?.("event", "contact_whatsapp_request", { care_area: formData.area });
+    // Privacy & Google Ads Healthcare compliance: emit generic non-medical
+    // interaction event with zero health-condition / care_area parameters.
+    window.gtag?.("event", "contact_whatsapp_request");
     setIsSubmitted(true);
   };
 
   const handleReset = () => {
     setFormData({ name: "", phone: "", area: "", date: "", time: "" });
+    setConsentChecked(false);
     setIsSubmitted(false);
   };
 
@@ -408,12 +412,24 @@ export function ContactHubClient() {
                   </div>
                 </div>
 
-                <p className={styles.formNote}>
-                  Please do not include medical details. Your request opens in WhatsApp; nothing is sent until
-                  you press send there. See our <Link href="/privacy-policy">privacy policy</Link>.
-                </p>
+                <label className={styles.consentCheckRow} htmlFor="dpdp-consent">
+                  <input
+                    id="dpdp-consent"
+                    type="checkbox"
+                    required
+                    checked={consentChecked}
+                    onChange={(e) => setConsentChecked(e.target.checked)}
+                    className={styles.consentCheckbox}
+                  />
+                  <span>
+                    I consent to MyStree using my name, mobile number, and preferred timing to
+                    respond to this appointment request via WhatsApp or phone, as explained in the{" "}
+                    <Link href="/privacy-policy">Privacy Policy</Link>. I understand nothing is
+                    sent until I press send in WhatsApp and will not include medical details here.
+                  </span>
+                </label>
 
-                <button type="submit" className={styles.submitBtn}>
+                <button type="submit" className={styles.submitBtn} disabled={!consentChecked}>
                   <MessageCircle size={18} aria-hidden="true" /> Send request on WhatsApp
                 </button>
               </form>

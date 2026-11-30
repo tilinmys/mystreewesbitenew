@@ -23,7 +23,7 @@
   align-items: center;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 56px 24px 68px;
+  padding: 40px 24px 48px;
 }
 
 /* Section exception: overrides the global `main h2` scale. */
@@ -279,7 +279,7 @@
 /* Compact phones (17 Nov 2026): tighter spacing and type, same design. */
 @media (max-width: 767px) {
   .inner {
-    padding: 44px 16px 56px;
+    padding: 32px 16px 40px;
   }
 
   .section .heading {

@@ -31,7 +31,7 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
     id: "who-is-it-for",
     question: "Who is MyStree for, and can unmarried women visit confidentially?",
     answer:
-      "MyStree cares for women across every life stage — adolescents, young adults, women planning pregnancy, expectant and new mothers, and women navigating perimenopause or menopause — regardless of marital status. Every consultation is strictly private, confidential, and judgement-free, and any physical examination or ultrasound is performed only after explaining why and obtaining your consent.",
+      "MyStree cares for women across every life stage, regardless of marital status: adolescents, young adults, women planning pregnancy, expectant and new mothers, and women navigating perimenopause or menopause. Every consultation is strictly private, confidential, and judgement-free, and any physical examination or ultrasound is performed only after explaining why and obtaining your consent.",
   },
   {
     id: "pricing-packages",

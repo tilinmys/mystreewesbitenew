@@ -93,7 +93,7 @@ function PortraitTile({
       <Link
         href={`/doctors/${member.slug}`}
         className={`${styles.tile} ${styles[`tone_${member.tone}`]}`}
-        aria-label={`${member.name} — ${member.role}`}
+        aria-label={`${member.name}, ${member.role}`}
       >
         <Image
           src={member.src}
@@ -126,7 +126,7 @@ export function HomeTeam() {
           </h2>
           <p className={styles.lead}>
             MyStree&apos;s clinicians deeply understand women&apos;s health across gynaecology,
-            obstetrics, nutrition, and pelvic care — with the experience and time to support
+            obstetrics, nutrition, and pelvic care, with the experience and time to support
             complex concerns.
           </p>
           <div className={styles.actions}>

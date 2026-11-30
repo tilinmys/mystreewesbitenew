@@ -195,7 +195,10 @@ video.poster {
   margin-bottom: 0.5em;
 }
 
+/* Sign-off reads as a signature through italic + spacing, not a leading dash. */
 .signature {
+  margin-top: 1.25rem;
+  font-style: italic;
   font-weight: 400;
 }
 

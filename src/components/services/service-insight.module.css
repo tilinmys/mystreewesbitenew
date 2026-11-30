@@ -28,24 +28,23 @@
   row-gap: 2rem;
 }
 
-/* Seamless background attachment: zero borders or box lines; multiply on .media
-   melts the pure-white art canvas directly into the alabaster/paper section. */
+/* Crisp framed editorial photograph stage (zero multiply tinting on real photos) */
 .media {
   position: relative;
   grid-area: media;
   width: 100%;
   min-width: 0;
   aspect-ratio: 4 / 3;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  mix-blend-mode: multiply;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle, #E8E1E2);
+  border-radius: 14px;
+  background: var(--surface-mist, #F8F5F5);
+  box-shadow: 0 14px 32px -20px rgb(68 6 24 / 0.22);
 }
 
 .image {
-  object-fit: contain;
-  object-position: center center;
+  object-fit: cover;
+  object-position: center 22%;
 }
 
 /* Quiet light panel until the photograph arrives: mist warmed with a trace
@@ -148,7 +147,7 @@
 
   .media {
     aspect-ratio: 4 / 3;
-    border-radius: 0;
+    border-radius: 12px;
   }
 
   .heading {

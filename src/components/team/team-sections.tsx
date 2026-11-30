@@ -106,7 +106,7 @@ export function TeamHero() {
           transition={{ duration: 0.6, delay: 0.38, ease: EASE }}
         >
           Clinicians across obstetrics, fertility, pelvic health, nutrition and
-          allied care — working to understand the whole picture before deciding
+          allied care who work to understand the whole picture before deciding
           what comes next.
         </motion.p>
 

@@ -3,21 +3,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 
 import { useStillAfterMount } from "@/lib/use-lite-motion";
 import styles from "./home-services-row.module.css";
 
 /*
- * HomeServicesRow — Editorial Two-Band Framed Services Showcase on Pure White.
+ * HomeServicesRow: Editorial Two-Band Framed Services Showcase on Pure White.
  *
  * Band 1 (Core 6 Services): Luminous MyStree Rose-Burgundy panel (#8E1B3A ->
  *   #6E0D28) inside a Pure White outer frame, holding 6 white-mat framed photo
  *   cards (3x2 desktop, 2x3 tablet & mobile) with concise titles, to-the-point
  *   subtitles, and circular Burgundy guide arrows.
- * Band 2 (Supporting 4 Specialties): Harmonized Warm Blush-Alabaster panel
- *   (#F4ECEE) directly underneath, holding 4 compact white cards (4 cols
- *   desktop, 2x2 tablet & mobile) with clear guide arrows.
+ * Band 2 (Supporting 4 Specialties): Compact Warm Alabaster panel (#F8F5F5)
+ *   matching the site's subtle neutral sub-background, holding 4 compact
+ *   numbered editorial cards (01-04) in Fraunces + Plus Jakarta Sans with
+ *   outlined circular Burgundy guide arrows (4-col desktop, 2x2 tablet & mobile).
  */
 
 const CARD_EASE = [0.22, 1, 0.36, 1] as const;
@@ -30,6 +31,14 @@ type Service = {
   imageAlt: string;
 };
 
+type SpecialtyService = {
+  index: string;
+  tone: "burgundy" | "garnet" | "plum" | "oxblood";
+  title: string;
+  text: string;
+  href: string;
+};
+
 const PRIMARY_SERVICES: readonly Service[] = [
   {
     title: "Gynaecology",
@@ -37,7 +46,7 @@ const PRIMARY_SERVICES: readonly Service[] = [
     href: "/services/obgyn-consults",
     imageSrc: "/images/home/services/art-gynaecology-consultation.webp",
     imageAlt:
-      "A smiling woman consulting face-to-face with a female gynaecologist in a warm sunlit room at MyStree clinic in Indiranagar",
+      "A gynaecologist explaining reproductive anatomy using a clinical uterus model during a consultation",
   },
   {
     title: "Pregnancy care",
@@ -45,7 +54,7 @@ const PRIMARY_SERVICES: readonly Service[] = [
     href: "/services/prenatal",
     imageSrc: "/images/home/services/art-pregnancy-care.webp",
     imageAlt:
-      "A smiling expectant mother resting her hand on her baby bump beside a sunlit morning window",
+      "An expectant mother gently cradling her baby bump in calm natural daylight",
   },
   {
     title: "PCOS & hormones",
@@ -53,7 +62,7 @@ const PRIMARY_SERVICES: readonly Service[] = [
     href: "/clinics/pcos",
     imageSrc: "/images/home/services/art-pcos-care.webp",
     imageAlt:
-      "A relaxed young woman smiling with a warm mug of herbal tea beside a wellness journal in soft daylight",
+      "A woman resting on a sofa holding her abdomen during menstrual or PCOS discomfort",
   },
   {
     title: "Menopause care",
@@ -61,7 +70,7 @@ const PRIMARY_SERVICES: readonly Service[] = [
     href: "/services/menopause",
     imageSrc: "/images/home/services/art-menopause-care.webp",
     imageAlt:
-      "A serene woman in her fifties wearing a handloom cotton saree smiling warmly in gentle morning light",
+      "An Indian woman in her fifties smiling warmly beside her daughter in a bright studio portrait",
   },
   {
     title: "Women's health check",
@@ -69,7 +78,7 @@ const PRIMARY_SERVICES: readonly Service[] = [
     href: "/services/womens-health-check",
     imageSrc: "/images/home/services/art-womens-health-check.webp",
     imageAlt:
-      "A female doctor listening attentively to a smiling patient during an annual preventive women's health review",
+      "A clinician collecting a routine preventive blood sample during an annual women's health check",
   },
   {
     title: "Pelvic physiotherapy",
@@ -77,42 +86,38 @@ const PRIMARY_SERVICES: readonly Service[] = [
     href: "/services/pelvic-floor-physiotherapy",
     imageSrc: "/images/home/services/art-pelvic-floor-physiotherapy.webp",
     imageAlt:
-      "A woman breathing calmly with a relaxed smile during a guided pelvic floor physiotherapy session",
+      "A woman performing a guided hip and pelvic floor stretch on a physiotherapy bench",
   },
 ];
 
-const SPECIALTY_SERVICES: readonly Service[] = [
+const SPECIALTY_SERVICES: readonly SpecialtyService[] = [
   {
+    index: "01",
+    tone: "burgundy",
     title: "Nutrition counselling",
     text: "PCOS & pregnancy diet",
     href: "/services/nutrition-counselling",
-    imageSrc: "/images/home/services/art-nutrition-counselling.webp",
-    imageAlt:
-      "Editorial burgundy ink illustration of a balanced Indian thali meal plate beside a clinical nutrition planner chart",
   },
   {
+    index: "02",
+    tone: "garnet",
     title: "Skin & hair dermatology",
     text: "Acne, pigmentation & hair",
     href: "/services/dermatology",
-    imageSrc: "/images/home/services/art-dermatology.webp",
-    imageAlt:
-      "Editorial burgundy ink illustration of a female dermatologist examining a woman's skin and hairline with a dermatoscope",
   },
   {
+    index: "03",
+    tone: "plum",
     title: "Adolescent & teen care",
     text: "Teens, puberty & cycles",
     href: "/services/adolescent-health",
-    imageSrc: "/images/home/services/art-adolescent-health.webp",
-    imageAlt:
-      "Editorial burgundy ink illustration of a teenage girl and her mother consulting warmly with a female doctor",
   },
   {
+    index: "04",
+    tone: "oxblood",
     title: "Psychology & mental health",
     text: "Therapy & psychiatry",
     href: "/services/psychology",
-    imageSrc: "/images/home/services/art-psychology.webp",
-    imageAlt:
-      "Editorial burgundy ink illustration of a calm therapist listening empathetically to a woman in a private counselling room",
   },
 ];
 
@@ -172,18 +177,18 @@ export function HomeServicesRow() {
         </ul>
       </div>
 
-      {/* Band 2: Supporting 4 Specialties in a distinct harmonized Alabaster-Blush band */}
+      {/* Band 2: Compact Numbered Supporting Specialties on Warm Alabaster sub-background */}
       <div className={styles.supportFrame}>
         <div className={styles.supportHead}>
-          <div>
+          <div className={styles.supportHeadCopy}>
             <p className={styles.supportEyebrow}>Supporting Specialties</p>
-            <p className={styles.supportLead}>
+            <h3 className={styles.supportHeading}>
               Coordinated nutrition, skin, teen, and mental health care in the same clinic.
-            </p>
+            </h3>
           </div>
           <Link href="/doctors" className={styles.allDoctorsLink}>
             <span>Find the right doctor</span>
-            <ArrowRight size={15} strokeWidth={1.9} aria-hidden="true" />
+            <ArrowUpRight size={14} strokeWidth={1.9} className={styles.allDoctorsIcon} aria-hidden="true" />
           </Link>
         </div>
 
@@ -192,34 +197,31 @@ export function HomeServicesRow() {
             <motion.li
               key={service.href}
               className={styles.supportItem}
-              initial={still ? false : { opacity: 0, y: 18 }}
+              initial={still ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={
                 still
                   ? { duration: 0 }
-                  : { duration: 0.46, delay: index * 0.075, ease: CARD_EASE }
+                  : { duration: 0.42, delay: index * 0.065, ease: CARD_EASE }
               }
             >
-              <Link href={service.href} className={styles.supportCard}>
-                <span className={styles.supportThumb}>
-                  <Image
-                    src={service.imageSrc}
-                    alt={service.imageAlt}
-                    fill
-                    loading="eager"
-                    decoding="async"
-                    sizes="56px"
-                    quality={88}
-                    className={styles.supportPhoto}
-                  />
+              <Link
+                href={service.href}
+                className={`${styles.supportCard} ${styles[`tone_${service.tone}`]}`}
+              >
+                <span className={styles.supportNum} aria-hidden="true">
+                  {service.index}
                 </span>
                 <span className={styles.supportCopy}>
-                  <h3 className={styles.supportTitle}>{service.title}</h3>
+                  <h4 className={styles.supportTitle}>{service.title}</h4>
                   <span className={styles.supportText}>{service.text}</span>
                 </span>
-                <span className={styles.supportArrow} aria-hidden="true">
-                  <ChevronRight size={15} strokeWidth={2.2} />
+                <span className={styles.supportFoot} aria-hidden="true">
+                  <span className={styles.supportActionLabel}>Explore</span>
+                  <span className={styles.supportArrow}>
+                    <ArrowRight size={13} strokeWidth={2} />
+                  </span>
                 </span>
               </Link>
             </motion.li>

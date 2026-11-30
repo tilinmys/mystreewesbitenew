@@ -124,7 +124,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "loc-6",
         question: "Is My Stree near 100 Feet Road, Indiranagar?",
-        answer: "Yes, My Stree is on 13th Main Road, HAL 2nd Stage, Indiranagar — just off 100 Feet Road. This central location makes it convenient for patients commuting from nearby neighbourhoods such as Domlur, Koramangala, Ulsoor, CV Raman Nagar, and HAL 2nd Stage.",
+        answer: "Yes, My Stree is on 13th Main Road, HAL 2nd Stage, Indiranagar, just off 100 Feet Road. This central location makes it convenient for patients commuting from nearby neighbourhoods such as Domlur, Koramangala, Ulsoor, CV Raman Nagar, and HAL 2nd Stage.",
         internalLink: { label: "Explore clinic access", href: "/contact" },
       },
       {
@@ -174,7 +174,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "ob-3",
         question: "Can I consult My Stree for irregular periods?",
-        answer: "Yes. Irregular periods—whether cycles are unusually long, short, unpredictable, or frequently skipped—are a very common reason for consultation. Our gynaecologists evaluate root causes such as PCOS, thyroid imbalances, hyperprolactinemia, stress, or perimenopause through clinical assessment and targeted hormonal blood tests.",
+        answer: "Yes. Irregular periods, whether cycles are unusually long, short, unpredictable, or frequently skipped, are a very common reason for consultation. Our gynaecologists evaluate root causes such as PCOS, thyroid imbalances, hyperprolactinemia, stress, or perimenopause through clinical assessment and targeted hormonal blood tests.",
         internalLink: { label: "Learn about PCOS clinic", href: "/clinics/pcos" },
       },
       {
@@ -230,7 +230,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "pc-1",
         question: "Does My Stree provide consultation for PCOS and PCOD?",
-        answer: "Yes. My Stree provides specialized, multidisciplinary consultation for Polycystic Ovary Syndrome (PCOS) and PCOD. Rather than simply prescribing oral contraceptive pills to mask symptoms, our gynaecologists and clinical nutritionists work together to address underlying insulin resistance, hormonal imbalances, and chronic inflammation.",
+        answer: "Yes. My Stree provides multidisciplinary consultation for Polycystic Ovary Syndrome (PCOS) and PCOD. Rather than a one-size-fits-all approach, our gynaecologists and clinical nutritionists work together to address underlying insulin resistance, hormonal imbalances, and cycle regularity.",
         internalLink: { label: "Explore PCOS Clinic", href: "/clinics/pcos" },
       },
       {
@@ -242,13 +242,13 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "pc-3",
         question: "Can PCOS cause irregular periods?",
-        answer: "Yes. In PCOS, hormonal imbalances—specifically elevated androgens and dysregulated LH/FSH ratios—often prevent regular ovulation. Without predictable ovulation, the uterine lining does not shed on a consistent schedule, leading to delayed, skipped, or prolonged bleeding episodes.",
+        answer: "Yes. In PCOS, hormonal imbalances (specifically elevated androgens and dysregulated LH/FSH ratios) often prevent regular ovulation. Without predictable ovulation, the uterine lining does not shed on a consistent schedule, leading to delayed, skipped, or prolonged bleeding episodes.",
         internalLink: { label: "Schedule cycle evaluation", href: "/book" },
       },
       {
         id: "pc-4",
         question: "Can PCOS affect fertility?",
-        answer: "PCOS is one of the most common causes of anovulatory infertility, meaning an egg is not released regularly each month. However, with appropriate metabolic management, cycle tracking, nutritional therapy, and ovulation induction when necessary, the vast majority of women with PCOS achieve healthy pregnancies.",
+        answer: "PCOS is one of the most common causes of anovulatory subfertility, meaning an egg is not released regularly each month. With appropriate metabolic management, cycle tracking, nutritional guidance, and medical care advised by a gynaecologist, many women with PCOS go on to have healthy pregnancies.",
         internalLink: { label: "Explore fertility care", href: "/#services" },
       },
       {
@@ -260,7 +260,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "pc-6",
         question: "Can PCOS be associated with weight changes?",
-        answer: "Yes. Approximately 70–80% of women with PCOS experience insulin resistance, where cells do not respond effectively to insulin. This causes excess insulin in the bloodstream, prompting the body to store fat—particularly abdominal visceral fat—and triggering intense carbohydrate cravings.",
+        answer: "Yes. Approximately 70–80% of women with PCOS experience insulin resistance, where cells do not respond effectively to insulin. This causes excess insulin in the bloodstream, prompting the body to store fat, particularly abdominal visceral fat, and triggering intense carbohydrate cravings.",
         internalLink: { label: "Consult our clinical nutritionist", href: "/team" },
       },
       {
@@ -278,13 +278,13 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "pc-9",
         question: "Can PCOS be managed without the same treatment for every patient?",
-        answer: "Yes, personalized care is the cornerstone of My Stree’s approach. Because PCOS presents differently in every woman—ranging from lean PCOS with predominantly ovulatory concerns to metabolic PCOS with insulin resistance—treatments are uniquely customized to individual lab findings, symptoms, and reproductive goals.",
+        answer: "Yes, personalized care is the cornerstone of My Stree’s approach. Because PCOS presents differently in every woman, ranging from lean PCOS with predominantly ovulatory concerns to metabolic PCOS with insulin resistance, treatments are uniquely customized to individual lab findings, symptoms, and reproductive goals.",
         internalLink: { label: "See how we personalize care", href: "/clinics/pcos" },
       },
       {
         id: "pc-10",
         question: "Can My Stree help with hormonal imbalance?",
-        answer: "Yes. Our doctors evaluate a broad spectrum of hormonal conditions, including estrogen dominance, luteal phase defect, elevated prolactin, thyroid dysregulation (hypothyroidism/Hashimoto’s), and hypothalamic amenorrhea caused by high stress or low caloric intake.",
+        answer: "Yes. Our doctors evaluate a broad spectrum of hormonal conditions, including ovarian hormone imbalance, luteal phase concerns, elevated prolactin, thyroid dysregulation, and hypothalamic amenorrhea linked to stress or low caloric intake.",
         internalLink: { label: "Schedule hormone review", href: "/book" },
       },
       {
@@ -376,8 +376,8 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "pr-10",
         question: "Does My Stree provide high-risk pregnancy support?",
-        answer: "Yes. Our senior obstetricians provide expert outpatient monitoring for high-risk pregnancies, including advanced maternal age (over 35), twins or multiple gestations, recurrent pregnancy loss, gestational diabetes, pregnancy-induced hypertension, and pre-existing medical conditions.",
-        internalLink: { label: "Consult high-risk specialist", href: "/book" },
+        answer: "Yes. Our senior obstetricians provide dedicated outpatient monitoring for high-risk pregnancies, including advanced maternal age (over 35), twins or multiple gestations, recurrent pregnancy loss, gestational diabetes, pregnancy-induced hypertension, and pre-existing medical conditions.",
+        internalLink: { label: "Consult high-risk obstetrician", href: "/book" },
       },
       {
         id: "pr-11",
@@ -462,7 +462,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "fe-9",
         question: "Can My Stree guide patients about fertility tests?",
-        answer: "Yes. Our doctors explain which diagnostic tests are medically indicated for your specific situation—such as Anti-Müllerian Hormone (AMH) for ovarian reserve, thyroid antibodies, insulin resistance screening, tubal patency tests, and semen analysis—avoiding unneeded or redundant testing.",
+        answer: "Yes. Our doctors explain which diagnostic tests are medically indicated for your specific situation, such as Anti-Müllerian Hormone (AMH) for ovarian reserve, thyroid antibodies, insulin resistance screening, tubal patency tests, and semen analysis, while avoiding unneeded or redundant testing.",
         internalLink: { label: "Consult a specialist", href: "/book" },
       },
       {
@@ -500,7 +500,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "me-2",
         question: "What is the difference between perimenopause and menopause?",
-        answer: "Perimenopause is the natural transition phase leading up to menopause, often starting in a woman's 40s, during which estrogen and progesterone levels fluctuate unpredictably, causing cycle changes and symptoms. Menopause is officially diagnosed when a woman has had no menstrual periods for 12 consecutive months.",
+        answer: "Perimenopause is the natural transition phase leading up to menopause, often starting in a woman's 40s, during which reproductive hormone levels fluctuate unpredictably, causing cycle changes and symptoms. Menopause is officially diagnosed when a woman has had no menstrual periods for 12 consecutive months.",
         internalLink: { label: "Consult our midlife team", href: "/book" },
       },
       {
@@ -512,13 +512,13 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "me-4",
         question: "Can menopause affect sleep and mood?",
-        answer: "Yes. Fluctuating estrogen and declining progesterone directly impact neurotransmitters like serotonin and dopamine, leading to mood swings, irritability, or depressive feelings. Night sweats also repeatedly interrupt deep sleep cycles, contributing to chronic daytime fatigue and cognitive fog.",
+        answer: "Yes. Fluctuating and declining reproductive hormones directly affect brain chemistry linked to mood and sleep, which can lead to mood swings, irritability, or low mood. Night sweats also interrupt deep sleep cycles, contributing to daytime fatigue and brain fog.",
         internalLink: { label: "Learn about mental wellness", href: "/#services" },
       },
       {
         id: "me-5",
         question: "Can menopause cause hot flashes or night sweats?",
-        answer: "Yes. Hot flashes and night sweats (vasomotor symptoms) occur when dropping estrogen levels disrupt the hypothalamus—the body’s central thermal regulation center—causing sudden sensations of intense heat, flushing, sweating, and rapid heart rate.",
+        answer: "Yes. Hot flashes and night sweats (vasomotor symptoms) occur when shifting midlife hormone levels affect the body’s temperature regulation centre, causing sudden sensations of warmth, flushing, sweating, and a rapid heartbeat.",
         internalLink: { label: "Book a consultation", href: "/book" },
       },
       {
@@ -536,8 +536,8 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "me-8",
         question: "Can My Stree help with bone and joint health during menopause?",
-        answer: "Yes. The decline in protective estrogen accelerates bone mineral loss, increasing osteoporosis risk. Our team provides bone density risk evaluations, calcium and vitamin D optimization, strength and resistance exercise guidance, and medical therapies when necessary.",
-        internalLink: { label: "Consult pelvic & physio specialist", href: "/services/pelvic-floor-physiotherapy" },
+        answer: "Yes. Hormonal shifts around menopause can accelerate bone mineral loss and raise osteoporosis risk. Our team provides bone-health risk reviews, calcium and vitamin D guidance, strength and resistance exercise advice, and doctor-guided care options when appropriate.",
+        internalLink: { label: "Consult pelvic & physio team", href: "/services/pelvic-floor-physiotherapy" },
       },
       {
         id: "me-9",
@@ -553,9 +553,9 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         id: "me-11",
-        question: "What is hormone replacement therapy and is it suitable for everyone?",
-        answer: "Hormone Replacement Therapy (HRT) involves replacing declining estrogen and progesterone to relieve moderate-to-severe hot flashes, sleep disruption, and protect bone density. HRT is not suitable for everyone; suitability depends on individual health history, cardiovascular risk, and family breast health, requiring careful specialist evaluation.",
-        internalLink: { label: "Book an HRT consultation", href: "/book" },
+        question: "How does a doctor decide which menopause treatment options are suitable?",
+        answer: "Menopause care is never one-size-fits-all. Your gynaecologist reviews your symptoms, medical and cardiovascular history, family breast health, and personal preferences before discussing lifestyle, non-hormonal, or doctor-prescribed medical options suited to your stage of life.",
+        internalLink: { label: "Book a menopause consultation", href: "/book" },
       },
       {
         id: "me-12",
@@ -616,7 +616,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "mw-8",
         question: "When may psychiatry or medication management be considered?",
-        answer: "Psychiatric medication management may be considered when psychological symptoms—such as clinical depression, severe panic disorder, OCD, bipolar disorder, or postpartum depression—cause significant impairment that cannot be managed by talk therapy alone. Medications are carefully prescribed and monitored.",
+        answer: "Psychiatric medication management may be considered when psychological symptoms (such as clinical depression, severe panic disorder, OCD, bipolar disorder, or postpartum depression) cause significant impairment that cannot be managed by talk therapy alone. Medications are carefully prescribed and monitored.",
         internalLink: { label: "Consult psychiatry team", href: "/book" },
       },
       {

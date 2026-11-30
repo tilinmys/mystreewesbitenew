@@ -276,8 +276,8 @@ export function Team2MeetProviders({
             Meet our doctors and care team
           </h2>
           <p className={styles.subtitle}>
-            Select a concern below to filter immediately—compare fees, live next available
-            slots, and book directly with your clinician.
+            Select a concern below to filter instantly. Compare fees and live availability,
+            then book directly with your clinician.
           </p>
         </div>
 

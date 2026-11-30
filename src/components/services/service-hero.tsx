@@ -4,15 +4,14 @@ import Link from "next/link";
 import styles from "./service-hero.module.css";
 
 /*
- * ServiceHero — Section 01 of every /services/* and /clinics/* page.
+ * ServiceHero: Section 01 of every /services/* and /clinics/* page.
  *
- * Full-bleed gently faded editorial background artwork behind dead-centered
- * Fraunces 400 display typography, readable lead copy, and balanced primary +
- * secondary actions. Calibrated radial alabaster veil maintains > 11:1 AAA
- * contrast over both flat vector illustrations and clinical photography.
+ * Luminous Soft Rose-White architectural split hero pairing Deep Oxblood
+ * Fraunces 400 typography and MyStree Burgundy CTAs on the left with the
+ * full-clarity editorial clinical illustration on the right (multiply-blended
+ * cleanly onto the light canvas with zero dark overlay or shadowed faces).
  *
- * Server component, zero client JavaScript, zero opacity-0 entrance delay so
- * LCP fires immediately on both desktop and mobile.
+ * Server component, zero client JavaScript, priority LCP image loading.
  */
 
 export type ServiceHeroProps = {
@@ -21,7 +20,7 @@ export type ServiceHeroProps = {
   lead: string;
   primaryCta: { label: string; href: string };
   secondaryCta?: { label: string; href: string; external?: boolean };
-  /** Background editorial illustration or photograph. */
+  /** Editorial illustration or photograph shown alongside the headline. */
   image?: { src: string; alt: string };
   headingId?: string;
 };
@@ -36,25 +35,6 @@ export function ServiceHero({
 }: ServiceHeroProps) {
   return (
     <section className={styles.hero} aria-labelledby={headingId}>
-      <div className={styles.bgMedia} aria-hidden="true">
-        {image ? (
-          <Image
-            src={image.src}
-            alt=""
-            fill
-            priority
-            fetchPriority="high"
-            sizes="100vw"
-            quality={88}
-            className={styles.bgImage}
-          />
-        ) : (
-          <div className={styles.placeholder} />
-        )}
-      </div>
-
-      <div className={styles.bgVeil} aria-hidden="true" />
-
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 id={headingId} className={styles.title}>
@@ -80,6 +60,23 @@ export function ServiceHero({
             ) : null}
           </div>
         </div>
+
+        {image ? (
+          <div className={styles.artStage}>
+            <div className={styles.artFrame}>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                priority
+                fetchPriority="high"
+                sizes="(max-width: 767px) 92vw, (max-width: 1023px) 76vw, 46vw"
+                quality={90}
+                className={styles.artImage}
+              />
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

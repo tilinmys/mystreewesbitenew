@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CookiePreferencesButton } from "@/components/cookie-preferences-button";
 import { clinic } from "@/lib/clinic";
 
 import styles from "./site-footer.module.css";
@@ -176,6 +177,7 @@ export function SiteFooter() {
               {link.label}
             </Link>
           ))}
+          <CookiePreferencesButton className={styles.cookieTrigger} />
         </nav>
         <p className={styles.disclaimer}>
           Information on this website is for awareness only and is not a substitute for medical advice.

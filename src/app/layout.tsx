@@ -6,6 +6,7 @@ import { GoogleTag } from "@/components/google-tag";
 import { ConsentNotice } from "@/components/consent-notice";
 import { SiteFooter } from "@/components/site-footer";
 import { SITE_URL } from "@/lib/clinic";
+import { AGENT_DOCS_URL, AGENT_ENDPOINT_TEMPLATE, AGENT_INSTRUCTIONS } from "@/lib/agent-search";
 
 const fontSerif = Fraunces({
   subsets: ["latin"],
@@ -50,6 +51,12 @@ export const metadata: Metadata = {
     siteName: "MyStree Women's Health Clinic",
   },
   formatDetection: { telephone: true, address: true },
+  other: {
+    "agent:instructions": AGENT_INSTRUCTIONS,
+    "agent:endpoint": AGENT_ENDPOINT_TEMPLATE,
+    "agent:method": "GET",
+    "agent:documentation": AGENT_DOCS_URL,
+  },
 };
 
 export default function RootLayout({

@@ -58,7 +58,7 @@ export const quickAnswers: readonly QAItem[] = [
   {
     question: "When is a pregnancy considered high risk?",
     answer:
-      "A pregnancy is generally considered higher risk when factors such as previous loss, maternal medical conditions (hypertension, diabetes, thyroid), advanced maternal age, or multiple gestation indicate closer monitoring. Many high-risk pregnancies progress smoothly with expert obstetric attention.",
+      "A pregnancy is generally considered higher risk when factors such as previous loss, maternal medical conditions (hypertension, diabetes, thyroid), advanced maternal age, or multiple gestation indicate closer monitoring. Many high-risk pregnancies progress smoothly with attentive obstetric care.",
   },
   {
     question: "Can MyStree care for a pregnancy after IVF or a previous loss?",

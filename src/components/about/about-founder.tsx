@@ -90,7 +90,7 @@ export function AboutFounder({ video }: { video?: FounderVideo }) {
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
             <p className={styles.signature}>
-              &mdash; {FOUNDER}, Founder
+              {FOUNDER}, Founder
             </p>
           </div>
 

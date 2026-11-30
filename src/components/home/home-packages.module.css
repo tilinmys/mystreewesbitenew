@@ -1,17 +1,18 @@
 /*
- * HomePackages — Compact 4-Part Fixed-Price Care Programme Grid.
+ * HomePackages: Two-Stage Sticky Intro & Top-Scroll Care Packages Curtain.
  *
- * Preserves the exact root typography & 4-zone card hierarchy while tightening
- * image ratio (16:10 contain so every editorial engraving fits cleanly with
- * zero cropping), internal rhythm, and overall card height (~335px) so all 4
- * cards fit effortlessly on desktop, laptop, and mobile viewports.
+ * Stage 1 (.introStage): Short sticky Pure White (#FFFFFF) editorial banner
+ *   combining refined Fraunces + Plus Jakarta Sans typography with an enlarged
+ *   copperplate botanical reproductive-health engraving.
+ * Stage 2 (.cardsCurtain): Warm Alabaster (#F8F5F5) rounded architectural sheet
+ *   rising smoothly upward ("top scroll") over Stage 1, presenting 4 crisp
+ *   Pure White cards with inset tinted illustration frames, scannable clinical
+ *   bullets, divider-free baseline pricing, and deep Burgundy full-pill CTAs.
  */
+
 .section {
-  --gutter: clamp(18px, 5.5vw, 96px);
   position: relative;
-  padding: clamp(2.75rem, 4.8vw, 4rem) 0 clamp(3rem, 5.2vw, 4.25rem);
   background: var(--pure-white, #FFFFFF);
-  border-top: 1px solid var(--border-subtle, #E8E1E2);
   color: var(--text-dark, #3E1E26);
 }
 
@@ -19,21 +20,36 @@
   border-top: 0;
 }
 
-.inner {
-  max-width: 1180px;
+/* ============================================================================
+   STAGE 1 — Short Sticky Editorial Intro + Enlarged Botanical Engraving
+   ============================================================================ */
+
+.introStage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  overflow: hidden;
+  padding: clamp(1.6rem, 2.7vw, 2.1rem) 0 clamp(1.8rem, 3vw, 2.3rem);
+  background: var(--pure-white, #FFFFFF);
+}
+
+.introInner {
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0 clamp(18px, 5vw, 72px);
+  transform-origin: center top;
+  will-change: transform, opacity;
 }
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
   align-items: center;
-  column-gap: 24px;
+  column-gap: clamp(20px, 3vw, 40px);
 }
 
 .intro {
-  max-width: 35rem;
+  max-width: 35.5rem;
 }
 
 .eyebrow {
@@ -42,22 +58,25 @@
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--twilight-wine, #800020);
 }
 
-/* Display role: Fraunces 400. */
+/* Display role: Fraunces 400 with elevated editorial presence */
 .section .heading {
   margin: 0;
   font-family: var(--font-serif), serif !important;
-  font-size: clamp(2rem, 3.2vw, 2.85rem) !important;
+  font-size: clamp(2.35rem, 3.85vw, 3.45rem) !important;
   font-weight: 400 !important;
   font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
-  line-height: 1.09 !important;
+  line-height: 1.06 !important;
   letter-spacing: -0.024em !important;
   color: var(--palette-oxblood, #5C0017);
-  text-wrap: balance;
+}
+
+.headingPhrase {
+  display: inline-block;
 }
 
 .accent {
@@ -67,72 +86,145 @@
 
 .lead {
   margin: 10px 0 0;
+  max-width: 46ch;
   font-family: var(--font-sans), sans-serif;
   font-size: 15px;
   font-weight: 400;
-  line-height: 1.56;
+  line-height: 1.55;
   color: var(--text-muted, #5C484D);
   text-wrap: pretty;
 }
 
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlightChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--border-subtle, #E8E1E2);
+  border-radius: 999px;
+  background: var(--surface-mist, #F8F5F5);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-dark, #3E1E26);
+}
+
+/* Enlarged gallery-scale copperplate botanical engraving */
 .art {
   position: relative;
-  width: 100%;
-  height: clamp(160px, 16vw, 220px);
-  opacity: 0.94;
+  width: 112%;
+  height: clamp(250px, 27vw, 332px);
+  margin-right: -12%;
+  opacity: 0.98;
   mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 94%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 94%, transparent 100%);
+  filter: contrast(1.06) brightness(1.03);
+  -webkit-mask-image: radial-gradient(95% 92% at 54% 50%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(95% 92% at 54% 50%, #000 68%, transparent 100%);
   pointer-events: none;
+  will-change: transform;
 }
 
 .artImage {
   object-fit: contain;
-  object-position: center center;
+  object-position: right center;
+}
+
+/* ============================================================================
+   STAGE 2 — Rising Top-Scroll Curtain (Reference Inset-Art Pill Cards)
+   ============================================================================ */
+
+.cardsCurtain {
+  position: relative;
+  z-index: 2;
+  margin-top: -18px;
+  padding: 14px clamp(18px, 5vw, 72px) clamp(2.1rem, 3.4vw, 2.85rem);
+  border-top: 1px solid var(--border-component, #DDD3D5);
+  border-top-left-radius: 26px;
+  border-top-right-radius: 26px;
+  background: var(--surface-mist, #F8F5F5);
+  box-shadow: 0 -22px 46px -20px rgb(68 6 24 / 0.16);
+}
+
+.curtainInner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.curtainHandle {
+  width: 38px;
+  height: 3px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--palette-oxblood, #5C0017) 18%, transparent);
 }
 
 /* --------------------------------------------------------- row guidance bar */
 .rowHead {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px 20px;
-  margin: 14px 0 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-subtle, #E8E1E2);
+  gap: 8px 24px;
+  margin: 0 0 18px;
 }
 
-.kicker {
+/* Editorial Fraunces header matching the reference visual hierarchy */
+.section .curtainHeading {
   margin: 0;
-  font-family: var(--font-sans), sans-serif;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--text-dark, #3E1E26);
+  font-family: var(--font-serif), serif !important;
+  font-size: clamp(1.38rem, 2.05vw, 1.82rem) !important;
+  font-weight: 500 !important;
+  font-variation-settings: "opsz" 72, "SOFT" 0, "WONK" 0;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--palette-oxblood, #5C0017);
 }
 
 .speak {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--palette-oxblood, #5C0017) 58%, transparent);
   font-family: var(--font-sans), sans-serif;
-  font-size: 13.5px;
+  font-size: 13.75px;
   font-weight: 500;
-  color: var(--twilight-wine, #800020);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
+  line-height: 1.25;
+  color: var(--palette-oxblood, #5C0017);
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.speakIcon {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
 }
 
 .speak:hover {
-  color: var(--palette-oxblood, #5C0017);
+  color: var(--twilight-wine, #800020);
+  border-bottom-color: var(--twilight-wine, #800020);
+}
+
+.speak:hover .speakIcon {
+  transform: translate(2px, -2px);
 }
 
 /* ------------------------------------------------------- Compact 4-card grid */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -143,17 +235,18 @@
   min-width: 0;
 }
 
+/* Crisp Pure White card with inset rounded art frame & gentle float shadow */
 .card {
   display: flex;
   flex-direction: column;
   width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle, #E8E1E2);
-  border-radius: 14px;
+  padding: 12px 12px 15px;
+  border: 1px solid var(--border-component, #DDD3D5);
+  border-radius: 16px;
   background: var(--pure-white, #FFFFFF);
   box-shadow:
-    0 1px 2px rgb(92 0 23 / 0.04),
-    0 8px 18px -15px rgb(92 0 23 / 0.14);
+    0 1px 3px rgb(68 6 24 / 0.05),
+    0 12px 26px -18px rgb(68 6 24 / 0.16);
   transition:
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 220ms ease,
@@ -162,30 +255,28 @@
 
 .card:hover {
   transform: translateY(-3px);
-  border-color: var(--palette-crimson, #AD002B);
+  border-color: color-mix(in srgb, var(--palette-burgundy, #800020) 55%, var(--border-component, #DDD3D5));
   box-shadow:
-    0 4px 10px rgb(92 0 23 / 0.06),
-    0 16px 30px -14px rgb(128 0 32 / 0.2);
+    0 4px 10px rgb(68 6 24 / 0.07),
+    0 18px 34px -16px rgb(92 0 23 / 0.22);
 }
 
-/* Compact 16:10 art stage with clean contain fit so zero engraving details crop */
+/* Inset rounded 16:10 photo frame matching 960x600 real photographs cleanly */
 .mediaWrap {
   position: relative;
   display: block;
   aspect-ratio: 16 / 10;
   width: 100%;
   overflow: hidden;
-  border-bottom: 1px solid var(--border-subtle, #E8E1E2);
-  background: #FCF8F8;
+  border-radius: 11px;
+  background: var(--surface-mist, #F8F5F5);
 }
 
 .photo {
   width: 100%;
   height: 100%;
-  padding: 6px;
-  object-fit: contain;
-  object-position: center center;
-  mix-blend-mode: multiply;
+  object-fit: cover;
+  object-position: center 22%;
   transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -195,26 +286,19 @@
 
 .cardBody {
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 10px;
-  padding: 13px 14px 14px;
+  padding: 14px 4px 0;
 }
 
-.titleBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-/* Unified subheading role: Plus Jakarta Sans 600 */
+/* Crisp Plus Jakarta Sans 700 card title matching the reference weight & presence */
 .section .cardTitle {
   margin: 0;
   font-family: var(--font-sans), sans-serif !important;
-  font-size: 1rem !important;
-  font-weight: 600 !important;
-  line-height: 1.28 !important;
-  letter-spacing: -0.014em !important;
+  font-size: 1.125rem !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.02em !important;
   color: var(--palette-oxblood, #5C0017);
 }
 
@@ -227,58 +311,127 @@
   color: var(--twilight-wine, #800020);
 }
 
-.cardSummary {
-  margin: 0;
+/* Scannable 2-3 bullet list matching the reference cadence */
+.bulletList {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bulletItem {
+  position: relative;
+  padding-left: 13px;
   font-family: var(--font-sans), sans-serif;
-  font-size: 12.75px;
+  font-size: 13.5px;
   font-weight: 400;
-  line-height: 1.45;
-  color: var(--text-muted, #5C484D);
+  line-height: 1.46;
+  color: var(--text-dark, #3E1E26);
+}
+
+.bulletItem::before {
+  content: "";
+  position: absolute;
+  top: 0.56em;
+  left: 2px;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--accent-cadet, #8C777C);
+}
+
+/* Footer group aligned to bottom baseline across all cards with zero divider line */
+.cardFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 15px;
 }
 
 .pricingRow {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 5px;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-subtle, #E8E1E2);
+  gap: 6px;
 }
 
 .price {
   font-family: var(--font-sans), sans-serif;
-  font-size: 20.5px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: 22.5px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.026em;
   font-variant-numeric: lining-nums;
   color: var(--palette-oxblood, #5C0017);
 }
 
 .interval {
   font-family: var(--font-sans), sans-serif;
-  font-size: 11.75px;
-  font-weight: 500;
+  font-size: 12.5px;
+  font-weight: 400;
   color: var(--text-muted, #5C484D);
 }
 
-.cta {
-  width: 100%;
-  min-height: 38px !important;
-  padding: 0 14px !important;
-  font-size: 13px !important;
+/* Full-pill deep MyStree Burgundy CTA button */
+.pillCta {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7D0622 0%, #560015 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  box-shadow: 0 6px 14px -8px rgb(92 0 23 / 0.52);
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.pillCtaIcon {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.pillCta:hover {
+  background: linear-gradient(180deg, #AD002B 0%, #7A001E 100%);
+  box-shadow: 0 10px 20px -10px rgb(128 0 32 / 0.55);
+}
+
+.pillCta:hover .pillCtaIcon {
+  transform: translateX(2px);
 }
 
 .cardTitleLink:focus-visible,
-.speak:focus-visible {
-  outline: 2px solid var(--twilight-wine, #800020);
+.speak:focus-visible,
+.pillCta:focus-visible {
+  outline: 2px solid var(--focus-ring, #FF0040);
   outline-offset: 3px;
 }
 
 /* --------------------------------------------------------------- tablet */
 @media (max-width: 1080px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  }
+
+  .art {
+    width: 100%;
+    margin-right: 0;
+    height: clamp(200px, 26vw, 250px);
+  }
+
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
@@ -287,96 +440,151 @@
 
 /* --------------------------------------------------------------- phones */
 @media (max-width: 639px) {
-  .section {
-    padding: 2.25rem 0 2.75rem;
+  .introStage {
+    padding: 1.35rem 0 1.65rem;
+  }
+
+  .introInner {
+    padding: 0 16px;
   }
 
   .top {
     grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .art {
-    height: 130px;
+    gap: 10px;
   }
 
   .section .heading.heading {
-    font-size: 1.75rem !important;
+    font-size: 1.95rem !important;
   }
 
   .lead {
     margin-top: 8px;
-    font-size: 14.5px;
+    font-size: 14.25px;
+    line-height: 1.52;
+  }
+
+  .highlights {
+    margin-top: 12px;
+    gap: 6px;
+  }
+
+  .highlightChip {
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+
+  .art {
+    width: 100%;
+    height: 185px;
+    margin: 2px 0 0;
+  }
+
+  .artImage {
+    object-position: center center;
+  }
+
+  .cardsCurtain {
+    margin-top: -14px;
+    padding: 12px 14px 1.85rem;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
+
+  .curtainHandle {
+    margin-bottom: 10px;
   }
 
   .rowHead {
-    margin: 12px 0 12px;
-    padding-top: 12px;
+    margin-bottom: 14px;
+    gap: 6px 12px;
+  }
+
+  .section .curtainHeading {
+    font-size: 1.32rem !important;
+  }
+
+  .speak {
+    font-size: 12.5px;
   }
 
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 11px;
   }
 
   .card {
     display: grid;
     grid-template-columns: 108px minmax(0, 1fr);
-    align-items: stretch;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px 11px 10px;
+    border-radius: 14px;
   }
 
   .mediaWrap {
     width: 108px;
-    height: 100%;
-    aspect-ratio: auto;
-    border-bottom: 0;
-    border-right: 1px solid var(--border-subtle, #E8E1E2);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
   }
 
   .cardBody {
-    padding: 11px 12px;
-    gap: 8px;
-  }
-
-  .titleBlock {
-    gap: 3px;
+    padding: 2px 0 0;
   }
 
   .section .cardTitle {
-    font-size: 0.95rem !important;
+    font-size: 0.98rem !important;
   }
 
-  .cardSummary {
+  .bulletList {
+    gap: 2.5px;
+    margin-top: 6px;
+  }
+
+  .bulletItem {
+    padding-left: 11px;
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1.38;
   }
 
-  .pricingRow {
-    padding-top: 7px;
+  .bulletItem::before {
+    top: 0.54em;
+    width: 4px;
+    height: 4px;
+  }
+
+  .cardFoot {
+    gap: 8px;
+    padding-top: 10px;
   }
 
   .price {
-    font-size: 18px;
+    font-size: 18.5px;
   }
 
   .interval {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
-  .cta {
-    min-height: 36px !important;
-    font-size: 12.5px !important;
+  .pillCta {
+    min-height: 36px;
+    font-size: 12.5px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .photo {
+  .photo,
+  .speakIcon,
+  .pillCta,
+  .pillCtaIcon {
     transition: none;
   }
 
   .card:hover,
-  .card:hover .photo {
+  .card:hover .photo,
+  .speak:hover .speakIcon,
+  .pillCta:hover .pillCtaIcon {
     transform: none;
   }
 }

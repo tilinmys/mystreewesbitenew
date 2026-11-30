@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { CookiePreferencesButton } from "@/components/cookie-preferences-button";
 import { LegalPage, type LegalSection } from "@/components/legal/legal-page";
 import { SITE_URL, clinic } from "@/lib/clinic";
 
-/*
- * Privacy policy (23 Nov 2026). Replaces the "We are preparing…" placeholder,
- * which blocked Google Ads (health advertisers need a real policy) and fell
- * short of the Digital Personal Data Protection Act, 2023.
- *
- * Written from what the site and booking system actually do: the WhatsApp
- * request form, the booking app at /booking, video consultations, Google
- * Analytics and the Google Ads tag (components/google-tag.tsx). Clinic to
- * have it reviewed by its legal adviser and to name a Grievance Officer.
- */
-const UPDATED = "23 November 2026";
+const UPDATED = "27 November 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -143,13 +134,19 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>
-          This website uses Google Analytics and the Google Ads tag. They set cookies to count visits, show which pages
-          are used and tell us when a visit leads to a booking. They do not receive your medical records or anything
-          you type into our forms.
+          This website uses Google Analytics and the Google Ads tag with Google Consent Mode v2
+          enabled. Advertising storage, ad user data, ad personalisation, and Google Signals are
+          permanently switched off across all pages (<code>ad_storage: denied</code>,{" "}
+          <code>ad_user_data: denied</code>, <code>ad_personalization: denied</code>, and{" "}
+          <code>ads_data_redaction: true</code>). Optional analytics cookies run only if you choose
+          &ldquo;Accept analytics&rdquo; in our privacy notice. Google tags never receive your
+          medical records, symptoms, or health-concern selections.
         </p>
         <p>
-          We do not build advertising audiences from visits to pages about health conditions. You can block or delete
-          cookies in your browser settings, and manage Google advertising at{" "}
+          We do not build remarketing or personalised advertising audiences from visits to health
+          pages. You can change or withdraw your cookie choice at any time using{" "}
+          <CookiePreferencesButton label="Manage cookie preferences" /> or in your browser
+          settings, and manage Google settings at{" "}
           <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
             adssettings.google.com
           </a>
@@ -205,13 +202,35 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "grievances",
-    title: "Grievances",
+    title: "Grievance redressal (DPDP Act, 2023)",
     body: (
-      <p>
-        Send any privacy complaint to our Grievance Officer at <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or by post to
-        MyStree, {clinic.streetAddress}, {clinic.city} {clinic.postalCode}. We will
-        respond within the time the law requires.
-      </p>
+      <>
+        <p>
+          To exercise your rights (access, correction, erasure, nomination, or withdrawal of
+          consent) or raise a privacy complaint, contact our designated Grievance Officer:
+        </p>
+        <ul>
+          <li>
+            <strong>Designation:</strong> Grievance Officer, {clinic.legalName}
+          </li>
+          <li>
+            <strong>Email:</strong> <a href={`mailto:${EMAIL}`}>{EMAIL}</a> (subject: &ldquo;Privacy / DPDP Grievance&rdquo;)
+          </li>
+          <li>
+            <strong>Telephone:</strong> <a href={`tel:${clinic.telephone}`}>{clinic.telephoneDisplay}</a> (Monday to Saturday, 9:00 am to 8:00 pm)
+          </li>
+          <li>
+            <strong>Postal address:</strong> {clinic.legalName}, {clinic.streetAddress},{" "}
+            {clinic.city} {clinic.postalCode}, Karnataka, India
+          </li>
+        </ul>
+        <p>
+          We acknowledge and resolve privacy grievances within the statutory timelines prescribed
+          under the Digital Personal Data Protection Act, 2023 and its Rules. If your grievance is
+          not resolved to your satisfaction, you have the right to escalate the matter to the Data
+          Protection Board of India.
+        </p>
+      </>
     ),
   },
   {

@@ -45,11 +45,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = getPackage((await params).slug);
   if (!pkg) return {};
   const url = `${SITE_URL}/packages/${pkg.slug}`;
+  const isMtp = pkg.slug === "mtp-care";
   return {
     // The root layout appends "| MyStree".
     title: pkg.metaTitle,
     description: pkg.metaDescription,
     alternates: { canonical: url },
+    // Google Ads India Abortion Policy prohibits advertising abortion/MTP
+    // services in India; keep direct patient access intact while excluding
+    // search and ad crawlers from indexing this page.
+    ...(isMtp ? { robots: { index: false, follow: false, noarchive: true } } : {}),
     openGraph: {
       title: `${pkg.name}: ${pkg.priceDisplay}${pkg.priceNote ? ` ${pkg.priceNote}` : ""} | MyStree, Indiranagar`,
       description: pkg.metaDescription,
@@ -259,8 +264,8 @@ export default async function PackagePage({ params }: Props) {
               width={pkg.image.width}
               height={pkg.image.height}
               priority
-              quality={92}
-              sizes="(max-width: 639px) 11rem, (max-width: 1023px) 13rem, 17rem"
+              quality={90}
+              sizes="(max-width: 639px) 92vw, (max-width: 1023px) 70vw, 24rem"
             />
           </div>
         </div>
@@ -328,8 +333,8 @@ export default async function PackagePage({ params }: Props) {
               aria-hidden="true"
               width={pkg.glanceImage.width}
               height={pkg.glanceImage.height}
-              quality={92}
-              sizes="13rem"
+              quality={90}
+              sizes="24rem"
             />
           </div>
         </div>

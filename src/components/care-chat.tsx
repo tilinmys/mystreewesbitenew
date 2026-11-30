@@ -69,8 +69,13 @@ function revealPoint() {
   return 160;
 }
 
-function track(event: string, params?: Record<string, string>) {
-  window.gtag?.("event", event, params);
+/*
+ * Privacy & Google Ads Healthcare compliance: never send medical symptoms,
+ * health intents, or clinical specialty labels to gtag. Only generic
+ * non-health UI interaction counts are emitted.
+ */
+function track(event: string) {
+  window.gtag?.("event", event);
 }
 
 function Mark({ className }: { className?: string }) {
@@ -139,7 +144,7 @@ function BotBubble({
                       className={styles.listCta}
                       href={item.href}
                       {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      onClick={() => track("care_chat_action", { label: item.cta })}
+                      onClick={() => track("care_chat_action")}
                     >
                       {item.cta}
                     </a>
@@ -173,7 +178,7 @@ function BotBubble({
                   className={className}
                   href={action.href}
                   {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  onClick={() => track("care_chat_action", { label: action.label })}
+                  onClick={() => track("care_chat_action")}
                 >
                   {content}
                 </a>
@@ -351,7 +356,7 @@ export function CareChat({ doctors, packages }: { doctors: ChatDoctor[]; package
       setDraft("");
       const reply = respond(text, ctx);
       // Only the matched topic is reported, never what the visitor typed.
-      track("care_chat_reply", { intent: reply.intent });
+      track("care_chat_reply");
       clearTimeout(replyTimer.current);
       // Emergencies answer at once; everything else after a short, readable pause.
       if (still || reply.tone === "emergency") {
@@ -371,7 +376,7 @@ export function CareChat({ doctors, packages }: { doctors: ChatDoctor[]; package
   const showEmergency = useCallback(() => {
     clearTimeout(replyTimer.current);
     setTyping(false);
-    track("care_chat_reply", { intent: "emergency_button" });
+    track("care_chat_urgent_info");
     pushBot(emergencyHelp());
   }, [pushBot]);
 

@@ -244,7 +244,7 @@ const viewpoints = [
     chapter: "Vision",
     statement:
       "Care works better when the person receiving it understands the decisions being made.",
-    support: "Not explained afterwards — shared while the decision is still open.",
+    support: "Not explained afterwards, but shared while the decision is still open.",
   },
   {
     id: "mission",
@@ -362,7 +362,7 @@ export function AboutViewpoint() {
 const continuity = [
   {
     title: "You arrive with a question",
-    body: "Start with what has been happening — not only the symptom that prompted the appointment.",
+    body: "Start with what has been happening, not only the symptom that prompted the appointment.",
     image: "/images/about/mystree-patient-notebook-consultation.webp",
     alt: "A woman setting down a notebook and phone beside a chair before a consultation",
   },

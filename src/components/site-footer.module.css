@@ -177,10 +177,28 @@
   text-underline-offset: 0.3em;
 }
 
-.legalLinks a:focus-visible {
+.legalLinks a:focus-visible,
+.cookieTrigger:focus-visible {
   outline: 2px solid var(--footer-ink);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+.cookieTrigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--footer-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-caption);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.cookieTrigger:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 .copyright {

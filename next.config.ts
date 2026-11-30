@@ -16,6 +16,22 @@ import type { NextConfig } from "next";
  * accept AVIF fall back to WebP automatically via content negotiation.
  */
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/((?!_next/|images/|brand/|favicon\\.ico).*)",
+        headers: [
+          { key: "Content-Signal", value: "ai-train=yes, search=yes, ai-input=yes" },
+          {
+            key: "Link",
+            value:
+              '</.well-known/search?q={query}>; rel="search"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/markdown"',
+          },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

@@ -177,13 +177,73 @@ const CORRECTIONS: readonly (readonly [string, string])[] = [
   ["the Doctor-Doula-Dad trio is the best</span><br />support system you can build", "the Doctor-Doula-Dad trio can be a strong</span><br />support system"],
   ["the Doctor-Doula-Dad trio is the best birth support you can build", "the Doctor-Doula-Dad trio can be a strong birth support"],
   [", because the best guidance always comes from someone who truly understands where you are standing", ""],
+  /*
+   * House style (30 Nov 2026): no em dashes in site copy. Each sentence in the
+   * current posts is rewritten by hand with the punctuation it actually needs;
+   * `withoutEmDashes` below is only a fallback for posts published later.
+   */
+  ["a change in your periods — shorter, longer, heavier, or skipped — often with", "a change in your periods (shorter, longer, heavier, or skipped), often with"],
+  ["It ends — and menopause officially begins — only after", "It ends, and menopause officially begins, only after"],
+  ["do not decline smoothly — they swing.", "do not decline smoothly. They swing."],
+  ["does not automatically mean perimenopause — which is exactly why", "does not automatically mean perimenopause, which is exactly why"],
+  ["they are different stages — and the difference decides", "they are different stages, and the difference decides"],
+  ["do not assume early perimenopause — POI needs prompt", "do not assume early perimenopause. POI needs prompt"],
+  ["almost the same picture — irregular cycles, fatigue, mood changes, weight shifts.", "almost the same picture: irregular cycles, fatigue, mood changes, weight shifts."],
+  ["The diagnosis is primarily clinical — your age,", "The diagnosis is primarily clinical: your age,"],
+  ["only in specific situations — such as suspected POI", "only in specific situations, such as suspected POI"],
+  ["Unexplained bleeding — investigate first.", "Unexplained bleeding: investigate first."],
+  ["Yes — and both directions of this answer matter.", "Yes, and both directions of this answer matter."],
+  ["options quickly — usually within a single cycle.", "options quickly, usually within a single cycle."],
+  ["a beginning, a middle, an end — and at every stage, options.", "a beginning, a middle and an end, with options at every stage."],
+  ["around four years — but the range is wide", "around four years, but the range is wide"],
+  ["rather than an assumption — thyroid disorders", "rather than an assumption, because thyroid disorders"],
+  ["shift where fat is stored — typically toward the abdomen — while falling", "shift where fat is stored, typically toward the abdomen, while falling"],
+  ["It is not universal — a history of", "It is not universal: a history of"],
+  ["the right specialist — ideally one who", "the right specialist, ideally one who"],
+  ["Indiranagar, Bangalore — a proper history,", "Indiranagar, Bangalore, for a proper history,"],
+  ["women's hormonal health — from adolescent cycles to fertility care to the menopause transition — and believes", "women's hormonal health, from adolescent cycles to fertility care to the menopause transition, and believes"],
+  ["and how to prepare — not panic.", "and how to prepare, not panic."],
+  ["the next sensible decision — one step at a time.", "the next sensible decision, one step at a time."],
+  ["is not automatically dangerous — the term", "is not automatically dangerous. The term"],
+  ["blood sugar, thyroid — the preconception baseline", "blood sugar, thyroid: the preconception baseline"],
+  ["part of your risk picture — health matters equally", "part of your risk picture, and health matters equally"],
+  ["built around your health — not just your age.", "built around your health, not just your age."],
+  ["These are possibilities — not predictions.", "These are possibilities, not predictions."],
+  ["It is a stage to prepare for — thoughtfully,", "It is a stage to prepare for: thoughtfully,"],
+  ["will definitely go wrong — it means", "will definitely go wrong. It means"],
+  ["personal and family history — the panel should be", "personal and family history. The panel should be"],
+  ["a history of miscarriage — a preconception visit", "a history of miscarriage. A preconception visit"],
+  ["realistic expectations — and keep emergency contacts", "realistic expectations, and keep emergency contacts"],
+  ["Indiranagar, Bangalore — a full health review,", "Indiranagar, Bangalore, for a full health review,"],
+  ["need closer attention — and believes the calmest", "need closer attention, and believes the calmest"],
 ];
+
+/*
+ * Fallback for em dashes in CMS text the list above does not cover yet: a
+ * paired aside becomes commas; a single dash before a new clause ("— it",
+ * "— the", ...) becomes a full stop; any other single dash becomes a comma.
+ * Never crosses an HTML tag or sentence end. Edit the post in the dashboard
+ * (or add an exact phrase above) when the result reads awkwardly.
+ */
+const NEW_CLAUSE = /^(?:it|this|that|these|those|they|there|you|we|he|she|i|a|an|the)$/i;
+
+function withoutEmDashes(input: string): string {
+  if (!/—|&mdash;|&#8212;/.test(input)) return input;
+  return input
+    .replace(/&mdash;|&#8212;/g, "—")
+    .replace(/\s*—\s*([^—.!?;:<>]+?)\s*—\s*/g, ", $1, ")
+    .replace(/\s*—\s*([A-Za-z]+)/g, (_m, word: string) =>
+      NEW_CLAUSE.test(word) ? `. ${word.charAt(0).toUpperCase()}${word.slice(1)}` : `, ${word}`,
+    )
+    .replace(/\s*—\s*/g, ", ")
+    .replace(/,\s*([.,;:!?])/g, "$1");
+}
 
 function corrected<T>(value: T): T {
   if (typeof value === "string") {
     let text: string = value;
     for (const [from, to] of CORRECTIONS) text = text.split(from).join(to);
-    return text as T;
+    return withoutEmDashes(text) as T;
   }
   if (Array.isArray(value)) return value.map(corrected) as T;
   if (value && typeof value === "object") {

@@ -19,7 +19,7 @@ export const faqs: readonly FaqItem[] = [
   {
     question: "When should I see a gynaecologist about irregular periods?",
     answer:
-      "It is reasonable to get checked when cycles become consistently shorter than 21 days or longer than 35, when periods stop for three months or more without pregnancy, or when bleeding is unusually heavy or prolonged. Irregular cycles have many possible causes — hormonal, thyroid, metabolic and stress-related among them — so the first appointment is usually about history and, where indicated, basic investigations rather than immediate treatment.",
+      "It is reasonable to get checked when cycles become consistently shorter than 21 days or longer than 35, when periods stop for three months or more without pregnancy, or when bleeding is unusually heavy or prolonged. Irregular cycles have many possible causes, including hormonal, thyroid, metabolic and stress-related ones, so the first appointment is usually about history and, where indicated, basic investigations rather than immediate treatment.",
   },
   {
     question: "Can PCOS affect periods, skin and weight at the same time?",
@@ -29,12 +29,12 @@ export const faqs: readonly FaqItem[] = [
   {
     question: "When should a couple consider seeing a fertility specialist?",
     answer:
-      "A common threshold is twelve months of trying without conception, or six months if the woman is over 35. Earlier review is sensible where there are known factors — irregular or absent periods, previous pelvic surgery or infection, endometriosis, or a history of recurrent pregnancy loss. Evaluation usually looks at both partners, since roughly a third of cases involve a male factor.",
+      "A common threshold is twelve months of trying without conception, or six months if the woman is over 35. Earlier review is sensible where there are known factors such as irregular or absent periods, previous pelvic surgery or infection, endometriosis, or a history of recurrent pregnancy loss. Evaluation usually looks at both partners, since roughly a third of cases involve a male factor.",
   },
   {
     question: "What should I bring to a first gynaecology appointment?",
     answer:
-      "Bring any previous scans, blood reports or discharge summaries you already have, a list of current medicines and supplements, and rough dates for your last few periods. It helps to note what you have already tried and what specifically prompted the visit. There is no need to prepare anything formal — the history matters more than the paperwork.",
+      "Bring any previous scans, blood reports or discharge summaries you already have, a list of current medicines and supplements, and rough dates for your last few periods. It helps to note what you have already tried and what specifically prompted the visit. There is no need to prepare anything formal. The history matters more than the paperwork.",
   },
   {
     question: "When should pelvic pain or painful periods be looked at?",
@@ -45,7 +45,7 @@ export const faqs: readonly FaqItem[] = [
     question:
       "Can I consult about menopause or perimenopause symptoms?",
     answer:
-      "Yes. Changes in cycle length, sleep, mood, temperature regulation, and vaginal or urinary symptoms can all begin years before periods stop. A consultation covers what is happening, what is worth investigating, and what the options are — including choosing not to treat, which is a legitimate decision when symptoms are manageable.",
+      "Yes. Changes in cycle length, sleep, mood, temperature regulation, and vaginal or urinary symptoms can all begin years before periods stop. A consultation covers what is happening, what is worth investigating, and what the options are, including choosing not to treat, which is a legitimate decision when symptoms are manageable.",
   },
   {
     question: "How do I choose the right clinician for my concern?",
@@ -55,6 +55,6 @@ export const faqs: readonly FaqItem[] = [
   {
     question: "Does MyStree see patients in Indiranagar, Bengaluru?",
     answer:
-      "Yes — MyStree is a women's health clinic in Indiranagar, Bengaluru, with consultations available in clinic and online. You can reach the team by phone or email to arrange a visit, and the clinician profiles on this page show who covers which area of care.",
+      "Yes. MyStree is a women's health clinic in Indiranagar, Bengaluru, with consultations available in clinic and online. You can reach the team by phone or email to arrange a visit, and the clinician profiles on this page show who covers which area of care.",
   },
 ];

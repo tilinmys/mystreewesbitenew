@@ -58,6 +58,8 @@ export function GoogleTag() {
           ad_user_data: "denied",
           ad_personalization: "denied",
           analytics_storage: choice === "accepted" ? "granted" : "denied",
+          functionality_storage: "granted",
+          security_storage: "granted",
         });
       }
     };
@@ -80,12 +82,26 @@ gtag('consent', 'default', {
   ad_storage: 'denied',
   ad_user_data: 'denied',
   ad_personalization: 'denied',
-  analytics_storage: __mystreeConsent === 'accepted' ? 'granted' : 'denied'
+  analytics_storage: __mystreeConsent === 'accepted' ? 'granted' : 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
 });
+gtag('set', 'ads_data_redaction', true);
 gtag('set', 'allow_ad_personalization_signals', false);
 gtag('set', 'allow_google_signals', false);
-gtag('config', '${GOOGLE_TAG_ID}', { allow_ad_personalization_signals: false, allow_google_signals: false });
-gtag('config', '${ANALYTICS_ID}', { send_page_view: false, allow_ad_personalization_signals: false, allow_google_signals: false });`}
+gtag('set', 'restricted_data_processing', true);
+gtag('config', '${GOOGLE_TAG_ID}', {
+  allow_ad_personalization_signals: false,
+  allow_google_signals: false,
+  restricted_data_processing: true
+});
+gtag('config', '${ANALYTICS_ID}', {
+  send_page_view: false,
+  allow_ad_personalization_signals: false,
+  allow_google_signals: false,
+  restricted_data_processing: true
+});`}
       </Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`} strategy="afterInteractive" />
       <Suspense fallback={null}>

@@ -82,7 +82,7 @@ export const seedDoctors: readonly Doctor[] = [
       {
         heading: "An early passion",
         quote:
-          "My calling in obstetrics began with a simple observation: bringing a child into the world requires more than technical protocol — it demands unhurried listening, genuine emotional safety, and an anchor of trust. When a mother feels heard, her entire birthing journey transforms.",
+          "My calling in obstetrics began with a simple observation: bringing a child into the world requires more than technical protocol. It demands unhurried listening, genuine emotional safety, and an anchor of trust. When a mother feels heard, her entire birthing journey transforms.",
       },
       {
         heading: "Her approach to high-risk pregnancy",
