@@ -3124,3 +3124,7 @@ The radial legibility veil behind the copy and the soft mask hole together read 
 - **Legibility now comes from an even, light print, not local effects.** The drawing is `grayscale(0.8)` only, multiplied onto Rose-Stone at **0.17** opacity (phones 0.4, where the drawing has its own band below the copy). Every line fades by the same amount. The illustrations' ground is pure white (measured), which multiply makes invisible, so no image edge shows. Faint vertical lines near the bottom are the figures' own outlines, not a box. Lowering contrast was rejected because it greys the ground.
 - **Mask:** edges only. A radial ellipse (`62% 78%` on phones and tablets, `34% 80%` from 1024px) is intersected with a vertical fade (`transparent 4%, #000 26%, #000 72%, transparent 98%`). No hole.
 - **Secondary pill:** solid `#FFFFFF` (no transparency, no backdrop blur).
+
+## 03 Dec 2026: care plan section removed from `/services/obgyn-consults`
+
+`ServicePlan` ("A care plan for trying to conceive") is no longer rendered, at the user's request, and its `planNode` JSON-LD entry was removed with it. It was the component's only use, so the component stays in `components/services/`, unused. The OB-GYN page now has the standard service-page rhythm: specialists (white) → conditions (`#F5ECEF`) → fit (white) → FAQ (`#F5ECEF`) → ask (burgundy) → reading (white) → closing (`#F5ECEF`). The `plan + fit` and `plan ~ faq` overrides in `service-page.module.css` are now inert.

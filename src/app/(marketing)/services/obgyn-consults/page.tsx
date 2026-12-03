@@ -6,13 +6,12 @@ import { ServiceConditions } from "@/components/services/service-conditions";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceFit } from "@/components/services/service-fit";
-import { ServicePlan } from "@/components/services/service-plan";
 import { ServiceReading } from "@/components/services/service-reading";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
 import { getArticles } from "@/lib/cms";
 import { SITE_URL, clinic } from "@/lib/clinic";
 import { getDoctors } from "@/lib/doctors-repository";
-import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode, planNode } from "@/lib/service-schema";
+import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
 import styles from "@/components/services/service-page.module.css";
 
 export const revalidate = 300;
@@ -80,15 +79,6 @@ const OBGYN_FAQS = [
 
 const OBGYN_READING_SLUGS = ["pregnancy-after-35-prepare-dont-panic", "perimenopause-symptoms-age-40"] as const;
 
-const CARE_JOURNEY_BASIC = {
-  name: "MyStree Care Journey Basic",
-  items: [
-    { count: "2", label: "Gynaecologist consultations" },
-    { count: "3", label: "Follicular scans" },
-    { count: "1", label: "Nutrition consultation" },
-  ],
-} as const;
-
 const PAGE_PATH = "/services/obgyn-consults";
 
 function generateStructuredData() {
@@ -132,12 +122,6 @@ function generateStructuredData() {
         },
       },
       faqNode(PAGE_PATH, OBGYN_FAQS),
-      planNode(PAGE_PATH, {
-        id: "care-journey-basic",
-        name: CARE_JOURNEY_BASIC.name,
-        description:
-          "For women trying to conceive: two gynaecologist consultations, three follicular scans and one nutrition consultation.",
-      }),
       breadcrumbNode(PAGE_PATH, "OB-GYN Consults"),
     ],
   };
@@ -234,18 +218,6 @@ export default async function ObgynConsultsPage() {
           "Recurrent pregnancy loss",
           "Uterine fibroids",
         ]}
-        cta={{ label: "Book a consultation", href: "/book" }}
-      />
-
-      <ServicePlan
-        headingId="obgyn-plan-heading"
-        heading="A care plan for trying to conceive"
-        lead="Gynaecologist consultations, follicular scans and nutrition advice together in one plan, at our Indiranagar clinic."
-        plan={{
-          name: CARE_JOURNEY_BASIC.name,
-          audience: "For women trying to conceive",
-        }}
-        items={CARE_JOURNEY_BASIC.items}
         cta={{ label: "Book a consultation", href: "/book" }}
       />
 
