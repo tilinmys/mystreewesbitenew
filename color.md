@@ -3298,3 +3298,54 @@ This replaces the earlier dialog panel. Clicking a concern card now opens it ins
   - a white "Book appointment" pill with Oxblood text, full width under 480px.
 - **Close:** the "+" rotates into an "x". Clicking it, or pressing Escape, returns the three cards to their rest state.
 - Every condition stays in the server HTML. Reduced motion turns off all transitions.
+
+## 03 Dec 2026: ServiceConcerns open card, layered typography
+
+The open card now reads in five layers. Each layer rises in after the one above it, about 90 ms apart, and they all leave together on close.
+
+1. **Header:** title and summary, unchanged. A hairline fading to the right separates it from the content.
+2. **Headline:**
+   - Fraunces at 360 weight, 30px on phones up to 42px on desktop, line-height 1.06, balanced wrapping.
+   - The rose italic phrase (`#F6C3CF`, 330 weight) sits on its own line.
+3. **Story:** white at 78%, `--type-body-lg`, 1.65 line-height, at most 34rem wide.
+4. **Conditions tray:**
+   - Set into the card: `rgb(18 2 7 / 0.38)` with a soft inset highlight, so it reads as a layer of the card, not another card.
+   - A rose label above the list, "What we care for", in caps at 0.75rem with 0.14em tracking.
+   - A single-column numbered list on white 8% hairlines.
+5. **Action:** the white "Book appointment" pill now has an arrow that nudges right on hover.
+
+Reduced motion shows every layer at once. Also on the About page, AboutFounders reads "one aim: specialist care", with "unhurried" removed.
+
+## 03 Dec 2026: ServiceConcerns books the right clinician, warmer open card
+
+**Booking:**
+- Each concern group now names its clinician (`doctor` in `lib/service-concerns.ts`), chosen from that page's own "Book with" list.
+- The server component (`service-concerns.tsx`) resolves each clinician from the live booking roster for their photo and name.
+- "Book appointment" goes to `my-stree.com/booking/appointment/{id}`. The view now lives in `service-concerns-view.tsx`.
+- If the booking system is unreachable, the link stays the same, and the name and role come from the data, shown with initials in place of a photo.
+
+**Colour and type in the open card:**
+- **Depth:** a soft rose light from the top right (`rgb(246 195 207 / 0.14)`) and a deeper corner at the bottom left.
+- **Italic and labels:** `#F8C6D2`.
+- **Text:**
+  - The story is warm white, `rgb(255 236 241 / 0.8)`.
+  - Conditions are `#FFF6F8`.
+- **Tray:** the dark well is now light glass, a white 7% → 2.5% gradient with a white 9% border.
+- **Condition markers:** a rose dot with a soft halo replaces the 01/02 numbers.
+
+**Clinician row:**
+- Above a white 10% hairline.
+- A 56px photo with a rose ring.
+- A "Your specialist" label, the name in Fraunces at 1.25rem, and the role in warm white at 70%.
+- The booking pill sits beside it from 640px, and below it, full width, on phones.
+
+## 03 Dec 2026: ServiceConcerns specialist booking bar
+
+The clinician and the booking pill now sit together in one glass bar:
+- white 8% → 3.5% gradient;
+- white 10% border;
+- the hairline above the bar was dropped.
+
+From 640px the bar is a full pill (999px radius) with the booking pill inset on the right, 3rem tall. On phones it is a 20px-radius panel with the booking pill full width below.
+
+The photo has a concentric ring: a 2px rose gradient rim (`#FBD3DC` → `#C2627B`), then a 2px gap in the card colour (`#3A0814`), then the photo. Initials use the same ring when there is no photo.

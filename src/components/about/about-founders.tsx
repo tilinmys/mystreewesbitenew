@@ -30,7 +30,7 @@ export function AboutFounders() {
           <p className={styles.body}>
             <strong>
               MyStree was founded by Dr. Smitha A.P with co-founders Dr. Surbhi Sinha, Ms. Priyanka Savina and
-              Adarsh Vinayak, with one aim: unhurried, specialist care for every woman, from a first period to
+              Adarsh Vinayak, with one aim: specialist care for every woman, from a first period to
               menopause.
             </strong>{" "}
             We set out to build the clinic we would want for ourselves and our families: one where you are heard,

@@ -135,6 +135,11 @@ function languagesFrom(about: string) {
  * and "verified" lines (NMC notice, 06.10.2026), the languages line (shown
  * separately), markdown emphasis and emoji. Paragraph breaks are kept.
  */
+/** The booking system's appointment page for one clinician. */
+export function bookingUrlFor(doctorId: number) {
+  return `${BOOKING_ORIGIN}/booking/appointment/${doctorId}`;
+}
+
 export function cleanAbout(about: string) {
   return about
     .split(/\r?\n/)
@@ -200,7 +205,7 @@ export async function getBookingDoctors(): Promise<BookingDoctor[]> {
             durationMinutes: typeof row.duration_minutes === "number" ? row.duration_minutes : 15,
             imageUrl: image ? `${BOOKING_ORIGIN}${encodeURI(image)}` : null,
             languages: languagesFrom(text(row.about)),
-            bookingUrl: `${BOOKING_ORIGIN}/booking/appointment/${row.id}`,
+            bookingUrl: bookingUrlFor(row.id as number),
             about: text(row.about),
             displayOrder: typeof row.display_order === "number" ? row.display_order : null,
           };

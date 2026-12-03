@@ -25,6 +25,18 @@ export type ConcernGroup = {
   body: string;
   /** The conditions in this group, as people search them. */
   items: readonly string[];
+  /**
+   * The clinician who sees these concerns, chosen from the page's own
+   * "Book with" list. `bookingId` is their id in the booking system
+   * (my-stree.com); name and role are the fallback when it is unreachable.
+   */
+  doctor: ConcernDoctor;
+};
+
+export type ConcernDoctor = {
+  bookingId: number;
+  name: string;
+  role: string;
 };
 
 export type ServiceConcerns = {
@@ -41,6 +53,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "periods",
+        doctor: { bookingId: 14, name: "Dr. Isha Shetty", role: "Gynaecologist" },
         title: "Period problems and PCOS",
         summary: "Irregular, heavy or painful periods, PCOS and PCOD, fibroids",
         headline: ["Periods that feel wrong deserve", "real answers."],
@@ -56,6 +69,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "pregnancy",
+        doctor: { bookingId: 2, name: "Dr. Smitha A.P", role: "High-risk obstetrician" },
         title: "Pregnancy and planning",
         summary: "Planning a pregnancy, high-risk pregnancy, pregnancy loss",
         headline: ["Plan, carry and recover with", "one team beside you."],
@@ -64,6 +78,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "intimate",
+        doctor: { bookingId: 1, name: "Dr. Surbhi Sinha", role: "Gynaecologist and fertility specialist" },
         title: "Intimate and preventive health",
         summary: "Pain during sex, Pap smears, perimenopause",
         headline: ["The questions women rarely", "ask out loud."],
@@ -82,6 +97,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "periods",
+        doctor: { bookingId: 1, name: "Dr. Surbhi Sinha", role: "Gynaecologist and fertility specialist" },
         title: "Periods and fertility",
         summary: "Irregular or missed periods, trying to conceive",
         headline: ["Irregular cycles, explained", "and managed."],
@@ -95,6 +111,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "skin",
+        doctor: { bookingId: 8, name: "Dr. Nivetha", role: "Dermatologist" },
         title: "Skin, hair and weight",
         summary: "Acne, extra hair growth, hair thinning, weight changes",
         headline: ["The changes you see in the mirror,", "taken seriously."],
@@ -103,6 +120,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "metabolic",
+        doctor: { bookingId: 3, name: "Priyanka Savina", role: "Clinical nutritionist" },
         title: "Blood sugar and wellbeing",
         summary: "Insulin resistance, cholesterol, low mood, tiredness",
         headline: ["Care for the PCOS you", "cannot see."],
@@ -122,6 +140,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "flushes",
+        doctor: { bookingId: 2, name: "Dr. Smitha A.P", role: "High-risk obstetrician" },
         title: "Hot flushes, sleep and mood",
         summary: "Night sweats, poor sleep, brain fog, anxiety",
         headline: ["Sleep through the night", "again."],
@@ -135,6 +154,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "perimenopause",
+        doctor: { bookingId: 1, name: "Dr. Surbhi Sinha", role: "Gynaecologist and fertility specialist" },
         title: "Perimenopause and periods",
         summary: "Heavy or irregular periods, early menopause, weight gain",
         headline: ["When your cycle starts", "to change."],
@@ -147,6 +167,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "intimate",
+        doctor: { bookingId: 7, name: "Dr. Jasmine Flora", role: "Pelvic floor physiotherapist" },
         title: "Intimate, bladder and bone health",
         summary: "Vaginal dryness, painful sex, bladder leaks, bone health",
         headline: ["Comfort and strength for", "the years ahead."],
@@ -167,6 +188,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "pcos",
+        doctor: { bookingId: 3, name: "Priyanka Savina", role: "Clinical nutritionist" },
         title: "PCOS, thyroid and weight",
         summary: "PCOS and PCOD, thyroid, weight loss or gain",
         headline: ["Food plans built around", "the meals you cook."],
@@ -180,6 +202,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "pregnancy",
+        doctor: { bookingId: 3, name: "Priyanka Savina", role: "Clinical nutritionist" },
         title: "Pregnancy and after birth",
         summary: "Pregnancy diet, gestational diabetes, breastfeeding",
         headline: ["Eating well for two, and", "for you after."],
@@ -193,6 +216,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "metabolic",
+        doctor: { bookingId: 3, name: "Priyanka Savina", role: "Clinical nutritionist" },
         title: "Blood sugar, gut and heart",
         summary: "Diabetes, cholesterol, bloating, bone health",
         headline: ["Steady energy,", "every day."],
@@ -212,6 +236,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "bladder",
+        doctor: { bookingId: 7, name: "Dr. Jasmine Flora", role: "Pelvic floor physiotherapist" },
         title: "Bladder leaks and prolapse",
         summary: "Leaks when you cough or run, urgency, heaviness",
         headline: ["Laugh, sneeze and run", "without worrying."],
@@ -224,6 +249,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "postnatal",
+        doctor: { bookingId: 7, name: "Dr. Jasmine Flora", role: "Pelvic floor physiotherapist" },
         title: "Recovery after birth",
         summary: "Tummy gap, back pain, C-section scar pain",
         headline: ["Rebuild your core,", "at your pace."],
@@ -236,6 +262,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "pain",
+        doctor: { bookingId: 7, name: "Dr. Jasmine Flora", role: "Pelvic floor physiotherapist" },
         title: "Pelvic pain and painful sex",
         summary: "Painful sex, vaginismus, pelvic and pregnancy pain",
         headline: ["Pain is common.", "It is not normal."],
@@ -257,6 +284,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "planning",
+        doctor: { bookingId: 1, name: "Dr. Surbhi Sinha", role: "Gynaecologist and fertility specialist" },
         title: "Planning and early pregnancy",
         summary: "Pre-conception, pregnancy after 35, twins, past loss",
         headline: ["A calm start to", "your pregnancy."],
@@ -270,6 +298,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "high-risk",
+        doctor: { bookingId: 2, name: "Dr. Smitha A.P", role: "High-risk obstetrician" },
         title: "High-risk pregnancy",
         summary: "Gestational diabetes, high blood pressure, thyroid",
         headline: ["Closer care, without", "living in fear."],
@@ -284,6 +313,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "birth",
+        doctor: { bookingId: 7, name: "Dr. Jasmine Flora", role: "Pelvic floor physiotherapist" },
         title: "Preparing for birth",
         summary: "VBAC counselling, antenatal classes, pregnancy pain",
         headline: ["Ready for the birth", "you want."],
@@ -302,6 +332,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "anxiety",
+        doctor: { bookingId: 16, name: "Dr. Nivedita Sudheer", role: "Psychiatrist" },
         title: "Anxiety, stress and low mood",
         summary: "Anxiety, panic, feeling low, burnout, PMDD",
         headline: ["Room to talk, at", "your own pace."],
@@ -315,6 +346,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "pregnancy",
+        doctor: { bookingId: 12, name: "Jigyasa Thakur", role: "Consultant psychologist" },
         title: "Pregnancy, loss and fertility",
         summary: "Postpartum depression, miscarriage, fertility stress",
         headline: ["Support through the hardest", "parts of the journey."],
@@ -328,6 +360,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "life",
+        doctor: { bookingId: 12, name: "Jigyasa Thakur", role: "Consultant psychologist" },
         title: "Relationships and life changes",
         summary: "Couple difficulties, grief, body image",
         headline: ["For the changes", "life brings."],
@@ -347,6 +380,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "acne",
+        doctor: { bookingId: 8, name: "Dr. Nivetha", role: "Dermatologist" },
         title: "Acne and pigmentation",
         summary: "Hormonal acne, melasma, dark patches, pregnancy skin",
         headline: ["Clearer skin, with the", "cause in mind."],
@@ -360,6 +394,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "hair",
+        doctor: { bookingId: 8, name: "Dr. Nivetha", role: "Dermatologist" },
         title: "Hair fall and scalp",
         summary: "Hair thinning, hair fall after delivery, dandruff",
         headline: ["Understand why your", "hair is falling."],
@@ -373,6 +408,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "rashes",
+        doctor: { bookingId: 8, name: "Dr. Nivetha", role: "Dermatologist" },
         title: "Rashes, itch and infections",
         summary: "Eczema, hives, fungal infections, intimate skin",
         headline: ["Relief for skin that", "will not settle."],
@@ -392,6 +428,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "periods",
+        doctor: { bookingId: 1, name: "Dr. Surbhi Sinha", role: "Gynaecologist and fertility specialist" },
         title: "Periods and puberty",
         summary: "Irregular or painful periods, puberty, PCOS and PCOD",
         headline: ["A first gynaecology visit,", "without the fear."],
@@ -405,6 +442,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "body",
+        doctor: { bookingId: 8, name: "Dr. Nivetha", role: "Dermatologist" },
         title: "Skin, weight and thyroid",
         summary: "Acne, eating concerns, thyroid, sleep",
         headline: ["Support for a", "changing body."],
@@ -418,6 +456,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "private",
+        doctor: { bookingId: 12, name: "Jigyasa Thakur", role: "Consultant psychologist" },
         title: "Feelings and private questions",
         summary: "Anxiety, sexual health questions, discharge, HPV",
         headline: ["Questions you can ask", "in confidence."],
@@ -437,6 +476,7 @@ export const SERVICE_CONCERNS = {
     groups: [
       {
         id: "pap",
+        doctor: { bookingId: 1, name: "Dr. Surbhi Sinha", role: "Gynaecologist and fertility specialist" },
         title: "Pap smear and HPV test",
         summary: "Cervical screening, HPV testing, prevention advice",
         headline: ["The five-minute test that", "protects you."],
@@ -449,6 +489,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "annual",
+        doctor: { bookingId: 2, name: "Dr. Smitha A.P", role: "High-risk obstetrician" },
         title: "Annual gynaecology check-up",
         summary: "Consultation, breast exam, cycle review, scan if needed",
         headline: ["One unhurried visit,", "once a year."],
@@ -463,6 +504,7 @@ export const SERVICE_CONCERNS = {
       },
       {
         id: "tests",
+        doctor: { bookingId: 14, name: "Dr. Isha Shetty", role: "Gynaecologist" },
         title: "Blood tests and life stages",
         summary: "Thyroid, iron, vitamin D, pre-pregnancy, perimenopause",
         headline: ["Checks matched to", "your stage of life."],
