@@ -39,7 +39,7 @@ const groups: readonly FooterGroup[] = [
       { label: "About MyStree", href: "/about" },
       // /team is the canonical URL (/doctors declares it), so link it directly.
       { label: "Our doctors", href: "/team" },
-      { label: "How a visit works", href: "/#how-it-works" },
+      { label: "How a visit works", href: "/faqs#booking" },
       { label: "Address & directions", href: "/contact" },
     ],
   },

@@ -19,7 +19,7 @@ export function AboutMore() {
           <p className={styles.eyebrow}>Keep exploring</p>
           <p className={styles.label}>Learn more about MyStree</p>
         </div>
-        <Link href="/#how-it-works" className={styles.link}>
+        <Link href="/faqs#booking" className={styles.link}>
           How MyStree works
           <ArrowRight className={styles.arrow} size={18} strokeWidth={1.75} aria-hidden="true" />
         </Link>

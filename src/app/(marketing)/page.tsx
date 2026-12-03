@@ -3,7 +3,6 @@ import { preload } from "react-dom";
 
 import { HomeHero } from "@/components/home/home-hero";
 import { HomePackages } from "@/components/home/home-packages";
-import { HomeJourney } from "@/components/home/home-journey";
 import { HomeServicesRow } from "@/components/home/home-services-row";
 import { HomeTeam } from "@/components/home/home-team";
 import { HomeFaq } from "@/components/home/home-faq";
@@ -100,7 +99,6 @@ export default function HomePage() {
       <HomeServicesRow />
       <HomeTeam />
       <HomePackages />
-      <HomeJourney />
       <HomeFaq />
       <HomeClosing />
     </main>

@@ -3128,3 +3128,7 @@ The radial legibility veil behind the copy and the soft mask hole together read 
 ## 03 Dec 2026: care plan section removed from `/services/obgyn-consults`
 
 `ServicePlan` ("A care plan for trying to conceive") is no longer rendered, at the user's request, and its `planNode` JSON-LD entry was removed with it. It was the component's only use, so the component stays in `components/services/`, unused. The OB-GYN page now has the standard service-page rhythm: specialists (white) → conditions (`#F5ECEF`) → fit (white) → FAQ (`#F5ECEF`) → ask (burgundy) → reading (white) → closing (`#F5ECEF`). The `plan + fit` and `plan ~ faq` overrides in `service-page.module.css` are now inert.
+
+## 03 Dec 2026: home journey accordion removed
+
+`HomeJourney` ("We're here to support you" / "Your journey at MyStree" accordion, `#how-it-works`) is no longer rendered on `/`, at the user's request. The component stays in `components/home/`, unused. The two links that pointed at `/#how-it-works` (the About "How MyStree works" pill and the footer "How a visit works") now point to `/faqs#booking`. Home rhythm: services (white) → doctors (`#F8F5F5`) → packages (white) → FAQ (`#F8F5F5`) → closing (burgundy).
