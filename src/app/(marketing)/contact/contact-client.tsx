@@ -192,36 +192,6 @@ export function ContactHubClient() {
           SECTION 2: Contact Info Cards (Reference Image 2)
           ==================================================================== */}
       <section className={styles.cardsSection} aria-label="Clinic Contact Details">
-        {/* Subtle Decorative Topographical Contours */}
-        <svg
-          className={styles.contourVectorBg}
-          viewBox="0 0 800 600"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <path
-            d="M-40,360 C80,290 200,340 260,420 C320,500 290,610 170,680 C50,750 -40,710 -70,590 Z"
-            stroke="currentColor" strokeOpacity="0.14"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M-70,330 C70,250 220,310 290,400 C360,490 330,620 190,710 C50,800 -70,750 -100,620 Z"
-            stroke="currentColor" strokeOpacity="0.10"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M-100,300 C60,210 240,280 320,380 C400,480 370,630 210,740 C50,850 -100,790 -130,650 Z"
-            stroke="currentColor" strokeOpacity="0.07"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M-130,270 C50,170 260,250 350,360 C440,470 410,640 230,770 C50,900 -130,830 -160,680 Z"
-            stroke="currentColor" strokeOpacity="0.05"
-            strokeWidth="1.5"
-          />
-        </svg>
-
         <div className={styles.cardsContainer}>
           <div className={styles.cardsGrid}>
             {/* Card 1: Address */}
@@ -231,12 +201,12 @@ export function ContactHubClient() {
               </div>
               <h3 className={styles.cardTitle}>Address</h3>
               <div className={styles.cardContentBox}>
-                <address className={styles.cardDescription}>
+                <address className={styles.cardAddress}>
                   No. 3366, 13th Main Road,
                   <br />
                   HAL 2nd Stage, Indiranagar,
                   <br />
-                  <span className={styles.cardHighlight}>Bengaluru 560008</span>
+                  Bengaluru 560008
                 </address>
               </div>
             </article>
@@ -249,10 +219,14 @@ export function ContactHubClient() {
               <h3 className={styles.cardTitle}>Phone Number</h3>
               <div className={styles.cardContentBox}>
                 <div className={styles.cardLinkGroup}>
-                  <a href="tel:+916366573772" className={styles.cardLink}>
+                  <a href="tel:+916366573772" className={`${styles.cardLink} ${styles.cardLinkLarge}`}>
                     +91 63665 73772
                   </a>
-                  <span className={styles.cardDescription}>Call or WhatsApp, Mon to Sat, 9 am to 8 pm</span>
+                  <span className={styles.cardDescription}>
+                    Call or WhatsApp
+                    <br />
+                    Mon to Sat, 9&nbsp;am to 8&nbsp;pm
+                  </span>
                 </div>
               </div>
             </article>

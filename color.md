@@ -3505,3 +3505,13 @@ Wording, data and metadata only. No font, size, weight, colour, spacing or layou
 - **Care chat (not mounted).** Abortion-related questions now get a call/WhatsApp handoff only, with no package link, name or price.
 - **Service concern headlines.** Outcome promises become neutral two-part headlines (for example "Help for broken sleep / and night sweats.", "The five-minute test that / checks early.").
 - **Second-person and outcome wording.** Nutrition: "Want help with cravings…"; PCOS FAQ (and its FAQPage JSON-LD): "…and medical treatment can help manage symptoms."
+
+## 04 Dec 2026: Contact page info cards, rose ground and type
+
+- **Ground:** the cards section (`contact.module.css`, `.cardsSection`) is white where the hero wave lands, then a Twilight Wine 6% rose wash (`--contact-rose`) with a faint wine 10% glow behind the cards, back to white before the booking band. The white cards now read as raised paper.
+- **Icons:** the fine-line wine icons sit on a 56px blush disc on desktop too, matching the phone rows.
+- **Labels:** card titles are small wine caps labels (Plus Jakarta 700, 12px, 0.16em tracking; 11px on phones).
+- **Details:** address, phone number and emails are set in Fraunces 400 in Midnight Chamber: 20px, the phone number 24px; 17px and 20px on phones. Links show a wine underline on hover.
+- **Hours:** split onto two balanced muted lines ("Call or WhatsApp" / "Mon to Sat, 9 am to 8 pm") with non-breaking spaces, so "pm" can no longer wrap alone.
+- Checked at 1440px and 375px: no horizontal scroll, 44px tap targets kept, contrast unchanged (muted text on white 9.6:1).
+- **Contour lines removed (same day):** the faint wine topographical rings behind the cards (`contourVectorBg` SVG and its CSS) are deleted at the client's request; the rose ground alone carries the section.
