@@ -7,9 +7,10 @@
  */
 
 .section {
-  --fit-rule: var(--border-subtle);
+  --fit-rule: #E5D6DB;
   padding: var(--svc-pad-y) var(--svc-pad-x);
-  background: var(--svc-paper);
+  border-top: 1px solid #E5D6DB;
+  background: var(--svc-paper, #FFFFFF);
 }
 
 .inner {
@@ -47,9 +48,26 @@
   border-bottom: 1px solid var(--fit-rule);
 }
 
+/* Icon badge (3 Dec 2026, with the v3 duotone icons): a white disc with a
+   fine rose ring, so the icon reads on both the white and the rose-linen
+   ground; the icon fills ~62% of it. */
+.badge {
+  --fit-accent: #F3D5DD;
+
+  display: grid;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow:
+    inset 0 0 0 1px #EBD3DA,
+    0 10px 24px -18px rgb(92 0 23 / 0.45);
+}
+
 .icon {
-  width: 100%;
-  height: 100%;
+  width: 62%;
+  height: 62%;
   color: var(--twilight-wine);
 }
 
@@ -140,25 +158,25 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* GPU-composited opacity + transform only (avoids main-thread SVG stroke-dashoffset repaints during scroll) */
+    /* GPU-composited opacity + transform only (stays readable immediately as it enters viewport) */
     .icon {
       animation: line-draw-icon linear both;
       animation-timeline: view();
-      animation-range: cover 5% cover 26%;
+      animation-range: entry 0% entry 40%;
     }
 
     .label {
       animation: line-draw-words linear both;
       animation-timeline: view();
-      animation-range: cover 8% cover 26%;
+      animation-range: entry 0% entry 40%;
     }
   }
 }
 
 @keyframes line-draw-icon {
   from {
-    opacity: 0;
-    transform: translateY(0.5rem) scale(0.96);
+    opacity: 0.75;
+    transform: translateY(0.3rem) scale(0.98);
   }
 
   to {
@@ -169,8 +187,8 @@
 
 @keyframes line-draw-words {
   from {
-    opacity: 0;
-    transform: translateY(0.5rem);
+    opacity: 0.75;
+    transform: translateY(0.3rem);
   }
 
   to {

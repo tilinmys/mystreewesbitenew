@@ -4,17 +4,11 @@ import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
 import { ServiceConditions } from "@/components/services/service-conditions";
-import { ServiceFacts } from "@/components/services/service-facts";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
-import { ServiceInsight } from "@/components/services/service-insight";
-import { ServiceModel } from "@/components/services/service-model";
-import { ServiceQuestions } from "@/components/services/service-questions";
 import { ServiceReading } from "@/components/services/service-reading";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
-import { ServiceStat } from "@/components/services/service-stat";
-import { ServiceSteps } from "@/components/services/service-steps";
 import styles from "@/components/services/service-page.module.css";
 import { getArticles } from "@/lib/cms";
 import { SITE_URL, clinic } from "@/lib/clinic";
@@ -74,78 +68,29 @@ export const metadata: Metadata = {
 };
 
 /*
- * Local questions: what women ask before booking a psychologist in
- * Indiranagar. Repository and booking-system facts only; crisis help first.
- */
-const LOCAL_QUESTIONS = [
-  {
-    question: "Where can I get help right now if I am in crisis?",
-    answer:
-      "If you are thinking of harming yourself or feel unsafe, call Tele-MANAS on 14416, the Government of India's free mental health helpline, open 24 hours a day, or call 112, or go to the nearest hospital emergency department. Please do not wait for an appointment.",
-  },
-  {
-    question: "What happens at my first session?",
-    answer:
-      "Your first session is a private conversation at your pace. Your psychologist asks what has brought you in, how you are sleeping and coping, and what support you have, and you agree together on what you would like to work on and how often to meet.",
-  },
-  {
-    question: "Can I have sessions online?",
-    answer:
-      "Yes. Sessions with Ms. Jigyasa Thakur and Ms. Priyanka Savina are offered in the clinic in Indiranagar and online by video, so you can choose what feels easier, including in late pregnancy or the early weeks with a new baby.",
-  },
-  {
-    question: "Where is MyStree in Indiranagar?",
-    answer:
-      "MyStree is at No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008, a short distance from 100 Feet Road and easy to reach from Domlur, Jeevan Bhima Nagar, HAL, Ulsoor and Old Airport Road. Book online or message the care team on WhatsApp at +91 63665 73772.",
-  },
-] as const;
-
-/*
- * FAQ: mental health questions women search, answered to current guidance
- * (WHO and NICE CG192 on perinatal mental health; DSM-5-TR on PMDD;
- * Upadhyay et al., WHO Bulletin 2017, on postpartum depression in India;
- * Rehabilitation Council of India on clinical psychologist licensing).
+ * Four high-intent women's mental health FAQs (crisis support, perinatal mood,
+ * therapy vs psychiatry, confidentiality & online care) with strict JSON-LD parity.
  */
 const PSYCHOLOGY_FAQS = [
   {
-    question: "Is it the baby blues or postpartum depression?",
+    question: "What happens at my first therapy session in Indiranagar, and are online sessions available?",
     answer:
-      "The baby blues, tearfulness and mood swings in the first days after birth, usually settle within two weeks. Postpartum depression lasts longer, can begin any time in the first year, and brings persistent low mood, anxiety, poor sleep even when the baby sleeps, or trouble feeling close to your baby. It affects about one in five new mothers in India and responds well to treatment.",
+      "Sessions with Ms. Jigyasa Thakur or Ms. Priyanka Savina are confidential and available at our 13th Main Road clinic or online by video, starting at your pace around sleep, stress and goals. If you are in crisis or feel unsafe right now, call Tele-MANAS free 24/7 on 14416 or 112.",
   },
   {
-    question: "What is PMDD?",
+    question: "How do baby blues differ from postpartum depression or PMDD?",
     answer:
-      "Premenstrual dysphoric disorder is a severe form of premenstrual syndrome. Intense irritability, low mood, anxiety or feeling out of control appear in the week or two before a period and ease within a few days of bleeding starting. Tracking symptoms daily for two cycles helps confirm it, and care combines counselling with treatment from a gynaecologist.",
+      "The baby blues (brief tearfulness right after birth) usually pass within two weeks, whereas postpartum depression persists longer in the first year, affecting roughly one in five new mothers in India and responding well to care. PMDD brings severe irritability or low mood in the 1 to 2 weeks before bleeding that eases once your period starts.",
   },
   {
-    question: "Is it normal to grieve after a miscarriage?",
+    question: "Can counselling help after a miscarriage, during fertility care or with hormone-related mood changes?",
     answer:
-      "Yes. Miscarriage is a real loss, and grief, guilt, anger, anxiety in a later pregnancy and strain between partners are all common, however early the loss. Counselling gives you space to grieve, and support for partners and for the next pregnancy is part of it.",
-  },
-  {
-    question: "Can counselling help during fertility treatment?",
-    answer:
-      "Yes. Fertility treatment brings repeated waiting, hope and disappointment, along with pressure on relationships and work. Counselling helps you cope with uncertainty, make decisions as a couple, and manage stress and low mood through each cycle.",
+      "Yes. Therapy supports grief after miscarriage, coping through fertility treatment cycles, and mood shifts around periods or perimenopause. Because our psychologists work alongside MyStree's gynaecologists, thyroid, iron or hormone factors can be checked at the same clinic.",
   },
   {
     question: "What is the difference between a psychologist and a psychiatrist?",
     answer:
-      "A clinical psychologist assesses and treats emotional difficulties through talking therapies and does not prescribe medicines; in India, clinical psychologists are licensed by the Rehabilitation Council of India. A psychiatrist is a medical doctor who can prescribe. If medicine may help, your psychologist will suggest seeing our psychiatrist, Dr. Nivedita Sudheer.",
-  },
-  {
-    question: "Is counselling confidential?",
-    answer:
-      "Private and confidential, within legal limits. At the first session your psychologist explains what stays confidential and when others may need to be involved, such as a serious risk to your safety or someone else's, and will talk to you about it first wherever possible.",
-  },
-  {
-    question: "How many sessions will I need?",
-    answer:
-      "It depends on what you are dealing with. Some people come for a few sessions to work through one problem, others for longer. You and your psychologist review together how things are going and decide when to space sessions out or stop.",
-  },
-  {
-    question: "Can hormones affect my mood?",
-    answer:
-      "They can. Mood changes are common around periods, in pregnancy, after birth and in perimenopause, and thyroid problems, low iron and poor sleep can look like anxiety or depression. Because your psychologist works in the same clinic as our gynaecologists, physical causes can be checked alongside counselling.",
+      "A licensed clinical psychologist uses structured talking therapies and does not prescribe medicine, whereas a psychiatrist is a medical doctor who can prescribe when clinically indicated. If medication may help, your psychologist coordinates directly with our psychiatrist Dr. Nivedita Sudheer.",
   },
 ] as const;
 
@@ -201,7 +146,7 @@ function generateStructuredData() {
           containsPlace: { "@type": "Place", name: clinic.locality },
         },
       },
-      faqNode(PAGE_PATH, [...PSYCHOLOGY_FAQS, ...LOCAL_QUESTIONS]),
+      faqNode(PAGE_PATH, PSYCHOLOGY_FAQS),
       breadcrumbNode(PAGE_PATH, "Psychology"),
     ],
   };
@@ -276,31 +221,6 @@ export default async function PsychologyPage() {
         cta={{ label: "Book a counselling session", href: "/book" }}
       />
 
-      <ServiceSteps
-        image={{ src: "/images/services/pages/journaling-for-emotional-wellbeing.webp", alt: "A woman writing in a notebook at her desk in the evening" }}
-        headingId="psychology-steps-heading"
-        heading="How counselling works"
-        steps={[
-          {
-            title: "Talk",
-            text: "A private first session about what has brought you in, at your pace.",
-          },
-          {
-            title: "Understand",
-            text: "How your sleep, health, cycle, pregnancy or fertility may be playing a part.",
-          },
-          {
-            title: "Work",
-            text: "Evidence-based therapy towards goals you choose together.",
-          },
-          {
-            title: "Connect",
-            text: "With your consent, with your gynaecologist or our psychiatrist if needed.",
-          },
-        ]}
-        cta={{ label: "Book a counselling session", href: "/book" }}
-      />
-
       <ServiceFit
         headingId="psychology-fit-heading"
         heading="Counselling is right for you if you"
@@ -310,50 +230,6 @@ export default async function PsychologyPage() {
           { icon: "mind", label: "Have anxiety, low mood or stress that is affecting daily life" },
           { icon: "conversation", label: "Want a private space to talk, on your own or as a couple" },
         ]}
-      />
-
-      <ServiceInsight
-        image={{ src: "/images/services/pages/woman-feeling-stressed-and-exhausted.webp", alt: "A tired woman sitting alone on an apartment stairwell" }}
-        headingId="psychology-insight-heading"
-        heading="Why women's emotional health is often overlooked"
-        body="Many women carry low mood, anxiety or grief for months because it is put down to hormones, tiredness or just being a mother."
-        points={[
-          "Low mood in pregnancy or after birth is often brushed off as normal tiredness or the baby blues",
-          "Grief after a miscarriage or unsuccessful fertility treatment is a real loss, yet women are often expected to move on quickly",
-          "Mood changes linked to periods, fertility treatment or menopause need care that understands both body and mind",
-        ]}
-      />
-
-      <ServiceModel
-        headingId="psychology-model-heading"
-        heading="Counselling that works with your medical care"
-        body="Psychology at MyStree is led by Ms. Jigyasa Thakur, an RCI-licensed consultant psychologist with an M.A. in clinical psychology, who supports women and couples through infertility, miscarriage, pregnancy, the months after birth, anxiety, depression, grief and life changes. Psychiatrist Dr. Nivedita Sudheer (MBBS, MD Psychiatry, DPM) sees women who may need medicine for anxiety, depression or sleep problems. Ms. Priyanka Savina, who holds an M.Sc in counselling psychology, also offers counselling. With your permission, your psychologist can work with your gynaecologist, so physical and emotional care fit together."
-        link={{ label: "Meet our team", href: "/doctors" }}
-      />
-
-      <ServiceStat
-        headingId="psychology-stat-heading"
-        heading="Your emotional health deserves the same care as your physical health."
-        figure="RCI"
-        caption="licensed: Ms. Jigyasa Thakur is a clinical psychologist registered with the Rehabilitation Council of India."
-      />
-
-      <ServiceFacts
-        headingId="psychology-facts-heading"
-        eyebrow="At a glance"
-        heading="What counselling at MyStree is built on"
-        facts={[
-          { figure: "RCI", label: "licensed clinical psychologist" },
-          { figure: "5+ years", label: "of clinical psychology practice behind Ms. Jigyasa Thakur's care" },
-          { figure: "2", label: "ways to meet: in the clinic in Indiranagar or online" },
-        ]}
-      />
-
-      <ServiceQuestions
-        image={{ src: "/images/services/pages/mindful-breathing-on-park-bench-bengaluru.webp", alt: "A woman sitting on a park bench under a rain tree, taking a slow breath" }}
-        headingId="psychology-questions-heading"
-        heading="Counselling in Indiranagar"
-        questions={LOCAL_QUESTIONS}
       />
 
       <ServiceFaq

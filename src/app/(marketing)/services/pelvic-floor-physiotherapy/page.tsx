@@ -4,17 +4,10 @@ import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
 import { ServiceConditions } from "@/components/services/service-conditions";
-import { ServiceFacts } from "@/components/services/service-facts";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
-import { ServiceInsight } from "@/components/services/service-insight";
-import { ServiceModel } from "@/components/services/service-model";
-import { ServiceQuestions } from "@/components/services/service-questions";
-import { ServiceQuote } from "@/components/services/service-quote";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
-import { ServiceStat } from "@/components/services/service-stat";
-import { ServiceSteps } from "@/components/services/service-steps";
 import styles from "@/components/services/service-page.module.css";
 import { SITE_URL, clinic } from "@/lib/clinic";
 import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
@@ -80,78 +73,29 @@ export const metadata: Metadata = {
 };
 
 /*
- * Local questions: what women ask before their first pelvic physiotherapy
- * visit in Indiranagar. Repository facts only.
- */
-const LOCAL_QUESTIONS = [
-  {
-    question: "What happens at my first pelvic floor physiotherapy appointment?",
-    answer:
-      "It starts with a conversation, in a private room, about your symptoms, bladder and bowel habits, births, surgeries and what you want to get back to. Dr. Jasmine Flora then looks at your posture, breathing and tummy muscles. A pelvic floor examination is offered only if it will help, is explained first, and happens only with your consent. You leave with exercises and a plan.",
-  },
-  {
-    question: "What should I wear or bring?",
-    answer:
-      "Wear comfortable clothes you can move in. Bring any scan or surgery reports, your discharge summary if you have had a baby recently, and a list of your medicines. If you are troubled by leaks or urgency, noting how often you pass urine for two or three days is very useful.",
-  },
-  {
-    question: "Do I need a doctor's referral for physiotherapy?",
-    answer:
-      "No, you can book directly. If you are pregnant, recently delivered or have symptoms such as bleeding or a new lump, Dr. Jasmine works with obstetrician Dr. Smitha A.P and gynaecologist Dr. Surbhi Sinha in the same clinic, so a medical check can be arranged quickly.",
-  },
-  {
-    question: "Where is MyStree in Indiranagar?",
-    answer:
-      "MyStree is at No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008, a short distance from 100 Feet Road and easy to reach from Domlur, Jeevan Bhima Nagar, HAL, Ulsoor and Old Airport Road. Book online or message the care team on WhatsApp at +91 63665 73772.",
-  },
-] as const;
-
-/*
- * FAQ: questions women search about pelvic physiotherapy, answered to
- * current evidence (Cochrane review of pelvic floor muscle training, 2018;
- * NICE NG210, 2021; RCOG patient information on pelvic girdle pain; the
- * 2019 return-to-running postnatal guideline).
+ * Four high-intent pelvic floor physiotherapy FAQs (NICE NG210, Cochrane,
+ * postnatal recovery & Indiranagar booking) with strict JSON-LD parity.
  */
 const PHYSIO_FAQS = [
   {
-    question: "What is pelvic floor physiotherapy?",
+    question: "What happens at my first pelvic floor physiotherapy appointment in Indiranagar?",
     answer:
-      "Pelvic floor physiotherapy treats the muscles that support your bladder, bowel and uterus. A women's health physiotherapist checks whether these muscles are weak, too tight or not working in time with your breathing and tummy muscles, then retrains them with exercises, hands-on therapy and advice on daily habits.",
+      "You can book directly without a referral at our 13th Main Road clinic. Dr. Jasmine Flora starts in a private room with your symptoms, bladder, bowel and birth history, then assesses your posture, breathing and tummy muscles; any internal check is optional, explained first and done only with your consent.",
   },
   {
-    question: "Can physiotherapy stop urine leakage without surgery?",
+    question: "Are Kegel exercises right for everyone, or can they worsen pelvic pain?",
     answer:
-      "Supervised pelvic floor muscle training is the recommended first treatment for leakage on coughing, sneezing or exercise. NICE advises at least three months of it before surgery is considered, and your physiotherapist and gynaecologist will discuss what suits you.",
+      "No. Kegels help when pelvic floor muscles are weak, but if your pelvic floor is overly tight (common with pelvic pain, painful sex or vaginismus), extra squeezing can worsen symptoms. Those muscles first need guided relaxation, which is why an assessment precedes any exercise plan.",
   },
   {
-    question: "Are Kegel exercises right for everyone?",
+    question: "Can physiotherapy treat urine leakage or vaginismus without surgery?",
     answer:
-      "No. Kegels strengthen the pelvic floor, which helps when the muscles are weak. But if your pelvic floor is already too tight, which is common with pelvic pain, painful sex or vaginismus, more squeezing can make symptoms worse. Those muscles first need to learn to relax, which is why an assessment comes before an exercise plan.",
+      "Supervised pelvic floor muscle training is NICE's recommended first treatment for stress urine leakage before surgery is considered. For vaginismus, gentle pacing, breathing, hands-on release of tight muscles and gradual dilator work help most women progress to comfortable intimacy and exams.",
   },
   {
-    question: "Does a pelvic floor assessment include an internal examination?",
+    question: "When can I exercise after childbirth, and does it help diastasis recti or pregnancy pelvic pain?",
     answer:
-      "Only if it will help and only with your consent. An internal check gives the most accurate picture of muscle tone and strength, but it is always optional. Much can be assessed externally, you can stop at any time, and you are welcome to bring someone with you.",
-  },
-  {
-    question: "How does a physiotherapist treat vaginismus?",
-    answer:
-      "Vaginismus is an involuntary tightening of the pelvic floor muscles that makes penetration painful or impossible. Treatment is gentle and goes at your pace: understanding the body's protective response, breathing and relaxation, hands-on release of tight muscles, and gradual use of vaginal dilators at home. Most women improve, and many go on to comfortable intimacy and gynaecological examinations.",
-  },
-  {
-    question: "When can I exercise after a normal delivery or a C-section?",
-    answer:
-      "Gentle breathing, pelvic floor exercises and short walks can usually begin within days of birth if you feel comfortable. A full pelvic floor and tummy check is helpful from about six weeks, and high-impact exercise such as running is generally best left until at least three months after birth, once your pelvic floor and core are ready.",
-  },
-  {
-    question: "Will diastasis recti close on its own?",
-    answer:
-      "Often it improves without treatment. About 60 percent of women have some separation of the tummy muscles six weeks after birth, and around a third still do a year later. Physiotherapy that combines breathing, deep core and pelvic floor work helps the muscles manage load, which matters more than the size of the gap. Surgery is rarely needed.",
-  },
-  {
-    question: "Is pelvic girdle pain in pregnancy normal?",
-    answer:
-      "It is common, affecting about one in five pregnant women, but it is not something you simply have to put up with. Pain at the pubic bone, hips or lower back that is worse on stairs, getting out of a car or turning in bed usually eases with physiotherapy, movement advice and sometimes a support belt. It does not harm your baby.",
+      "Gentle breathing, walking and pelvic floor exercises can start within days if comfortable, with a postnatal core check at six weeks and high-impact exercise generally from three months onward. Physiotherapy also trains deep core load management for diastasis recti and relieves pregnancy pelvic girdle pain.",
   },
 ] as const;
 
@@ -205,7 +149,7 @@ function generateStructuredData() {
           containsPlace: { "@type": "Place", name: clinic.locality },
         },
       },
-      faqNode(PAGE_PATH, [...PHYSIO_FAQS, ...LOCAL_QUESTIONS]),
+      faqNode(PAGE_PATH, PHYSIO_FAQS),
       breadcrumbNode(PAGE_PATH, "Pelvic Floor Physiotherapy"),
     ],
   };
@@ -264,36 +208,6 @@ export default function PelvicFloorPhysiotherapyPage() {
         cta={{ label: "Book a pelvic health assessment", href: "/book" }}
       />
 
-      <ServiceSteps
-        image={{ src: "/images/services/pages/glute-bridge-pelvic-floor-exercise-at-home.webp", alt: "A woman doing a glute bridge exercise on a cotton rug at home" }}
-        headingId="physio-steps-heading"
-        heading="How physiotherapy works"
-        steps={[
-          {
-            title: "Assess",
-            text: "Your history, posture, breathing, tummy gap and, with consent, pelvic floor.",
-          },
-          {
-            title: "Release",
-            text: "Relaxing tight muscles and freeing stiff C-section or episiotomy scars.",
-          },
-          {
-            title: "Retrain",
-            text: "Pelvic floor and deep core control, bladder training and breathing.",
-          },
-          {
-            title: "Return",
-            text: "Back to lifting, carrying your baby, running and the activities you love.",
-          },
-        ]}
-        cta={{ label: "Book a pelvic health assessment", href: "/book" }}
-      />
-
-      <ServiceQuote
-        quote="Pelvic health is often overlooked. After childbirth or with conditions like vaginismus, women are sometimes told their pain is normal. It is worth having it assessed."
-        name="Dr. Jasmine Flora"
-      />
-
       <ServiceFit
         headingId="physio-fit-heading"
         heading="Pelvic floor physiotherapy is right for you if you"
@@ -303,50 +217,6 @@ export default function PelvicFloorPhysiotherapyPage() {
           { icon: "monitor", label: "Leak when you laugh, sneeze or exercise, or rush to reach the toilet" },
           { icon: "pregnancy", label: "Are pregnant and have pubic bone, hip or lower back pain" },
         ]}
-      />
-
-      <ServiceInsight
-        image={{ src: "/images/services/pages/postpartum-back-pain-lifting-toddler.webp", alt: "A mother bracing her lower back as she lifts her toddler" }}
-        headingId="physio-insight-heading"
-        heading="Why pelvic floor problems are often missed"
-        body="Many women are told that leaking after children, or pain during sex, is just part of life. Both are common, and both can be assessed and treated."
-        points={[
-          "“Do more Kegels” is given as blanket advice, but a pelvic floor that is already too tight needs to relax first",
-          "C-section scars can stay stiff and sensitive for months, and are rarely checked after the six-week visit",
-          "Crunches and planks too soon after birth can strain a healing core and pelvic floor",
-        ]}
-      />
-
-      <ServiceModel
-        headingId="physio-model-heading"
-        heading="Physiotherapy that works with your gynaecologist"
-        body="Pelvic health care at MyStree is led by Dr. Jasmine Flora, an obstetric and gynaecological physiotherapist with a master's in obstetric and gynaecological physiotherapy and 21 years of experience. Sessions are one-to-one and private. For pregnancy, recovery after birth and menopause changes, she works closely with obstetrician Dr. Smitha A.P and gynaecologist Dr. Surbhi Sinha, so your treatment is planned together with your doctor."
-        link={{ label: "Meet our team", href: "/doctors" }}
-      />
-
-      <ServiceStat
-        headingId="physio-stat-heading"
-        heading="Leaks and pelvic pain are common. They are not something to live with."
-        figure="21 years"
-        caption="of obstetric and gynaecological physiotherapy behind Dr. Jasmine Flora's care."
-      />
-
-      <ServiceFacts
-        headingId="physio-facts-heading"
-        eyebrow="At a glance"
-        heading="What pelvic health care at MyStree is built on"
-        facts={[
-          { figure: "21 years", label: "of obstetric and gynaecological physiotherapy behind Dr. Jasmine Flora's care" },
-          { figure: "1:1", label: "private sessions with your physiotherapist" },
-          { figure: "Mon–Sat", label: "9 am to 8 pm at the Indiranagar clinic" },
-        ]}
-      />
-
-      <ServiceQuestions
-        image={{ src: "/images/services/pages/mother-with-baby-carrier-on-stairs.webp", alt: "A mother carrying her baby in a carrier as she climbs the stairs" }}
-        headingId="physio-questions-heading"
-        heading="Pelvic floor physiotherapy in Indiranagar"
-        questions={LOCAL_QUESTIONS}
       />
 
       <ServiceFaq

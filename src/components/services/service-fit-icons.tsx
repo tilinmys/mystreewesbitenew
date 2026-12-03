@@ -1,14 +1,18 @@
 /*
- * Line drawings for ServiceFit — v2, the "fine line" set.
+ * Icons for ServiceFit, v3 (3 Dec 2026): the duotone set.
  *
- * Style (after the user's reference): abstract and geometric rather than
- * literal; one hairline stroke, round ends, no fills, no badge behind them;
- * small accents — tiny crosses, satellite circles, a ground line — carry the
- * meaning. Drawn on a 64-unit grid, centred, using roughly the middle 44
- * units so every drawing has the same optical weight.
- *
- * Every element carries pathLength={1} for the LINE DRAW animation.
- * Colour comes from `currentColor`.
+ * v2's hairline abstractions (1.1 stroke on a 64 grid, drawn small in the
+ * middle) were too faint to read and too cryptic to mean anything at a
+ * glance. v3 is one consistent family:
+ *   - 48-unit grid, drawn inside a 4-unit margin, so every icon has the
+ *     same optical size;
+ *   - one 1.6 stroke, round caps and joins, in currentColor (burgundy);
+ *   - a soft rose accent shape (`--fit-accent`) under the line work, which
+ *     gives each icon presence without a second ink colour;
+ *   - literal, recognisable subjects: a cycle arrow round a drop, a uterus,
+ *     a seedling, a calendar with a heart, a head with a heart, and so on.
+ * Names are unchanged, so no page needs editing. Line elements keep
+ * pathLength={1} for the section's LINE DRAW animation.
  */
 
 import type { ReactNode } from "react";
@@ -27,177 +31,175 @@ export type ServiceFitIconName =
   | "monitor"
   | "pregnancy";
 
-const STROKE = {
+const LINE = {
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.1,
+  strokeWidth: 1.6,
   strokeLinecap: "round",
   strokeLinejoin: "round",
   pathLength: 1,
 } as const;
 
-/** A small x, as in the reference's diamond. */
-const cross = (x: number, y: number, r = 1.6) =>
-  `M${x - r} ${y - r} L${x + r} ${y + r} M${x + r} ${y - r} L${x - r} ${y + r}`;
+/* Soft rose shape under the line work. */
+const ACCENT = { fill: "var(--fit-accent, #F3D5DD)", stroke: "none" } as const;
 
-/* ------------------------------------------------------- women's health */
-
-/* The monthly cycle: an orbit with three phases travelling round it. */
+/* Periods and the monthly cycle: a cycle arrow round a drop. */
 function Cycle() {
   return (
     <>
-      <circle cx="32" cy="32" r="15" {...STROKE} />
-      <circle cx="32" cy="17" r="3.6" {...STROKE} />
-      <circle cx="45" cy="39.5" r="3" {...STROKE} />
-      <circle cx="21.4" cy="42.6" r="2.3" {...STROKE} />
-      <circle cx="32" cy="32" r="1.1" {...STROKE} />
+      <circle cx="24" cy="24" r="12.5" {...ACCENT} />
+      <path d="M38 24A14 14 0 1 1 33.9 14.1" {...LINE} />
+      <path d="M29.6 13.1L33.9 14.1L33 9.8" {...LINE} />
+      <path d="M24 16.5c3.2 4.2 5 6.9 5 9.4a5 5 0 0 1-10 0c0-2.5 1.8-5.2 5-9.4z" {...LINE} />
     </>
   );
 }
 
-/* The uterus, reduced to a soft vessel with its two ovaries. */
+/* Gynaecology: a uterus with tubes and ovaries. */
 function Uterus() {
   return (
-    <>
-      <path d="M22.5 23 Q32 18.5 41.5 23 Q42 33.5 36 39.5 L35 46 H29 L28 39.5 Q22 33.5 22.5 23 Z" {...STROKE} />
-      <path d="M22.5 24 C18 21.5 14.5 23 13.8 27.2 M41.5 24 C46 21.5 49.5 23 50.2 27.2" {...STROKE} />
-      <circle cx="13.6" cy="30.3" r="2.8" {...STROKE} />
-      <circle cx="50.4" cy="30.3" r="2.8" {...STROKE} />
-      <circle cx="32" cy="30" r="1.1" {...STROKE} />
-    </>
+    // Scaled up slightly: its thin tubes make it read smaller than the set.
+    <g transform="translate(24 24) scale(1.12) translate(-24 -24)">
+      <path d="M17 17c0-2 1.6-3.2 3.6-3.2h6.8c2 0 3.6 1.2 3.6 3.2v5.5c0 4.4-2.4 7.4-5 8.9V36h-4v-4.6c-2.6-1.5-5-4.5-5-8.9z" {...ACCENT} />
+      <path d="M17 17c0-2 1.6-3.2 3.6-3.2h6.8c2 0 3.6 1.2 3.6 3.2v5.5c0 4.4-2.4 7.4-5 8.9V36h-4v-4.6c-2.6-1.5-5-4.5-5-8.9z" {...LINE} />
+      <path d="M17 18c-3.2-1.6-6.6-.8-8.6 2.4" {...LINE} />
+      <path d="M31 18c3.2-1.6 6.6-.8 8.6 2.4" {...LINE} />
+      <circle cx="8.6" cy="24" r="2.6" {...LINE} />
+      <circle cx="39.4" cy="24" r="2.6" {...LINE} />
+      <path d="M21 20.5c1 1.6 2 2.4 3 2.4s2-.8 3-2.4" {...LINE} />
+    </g>
   );
 }
 
-/* A sprout on a ground line: growth, a plan for later. */
+/* Plans for pregnancy, steady growth: a seedling. */
 function Seedling() {
   return (
     <>
-      <path d="M16 49 Q32 46 48 49" {...STROKE} />
-      <path d="M32 47.5 V22.5" {...STROKE} />
-      <path d="M32 39 C27.5 39 25 36.5 24.5 32.5 C28.5 32.5 31.5 35 32 39 Z" {...STROKE} />
-      <path d="M32 32.5 C32.5 28.5 35 26 39 25.5 C39 29.5 36.5 32 32 32.5 Z" {...STROKE} />
-      <path d="M32 24.5 C30 22.5 29.5 20 30.5 17.5 C32.5 19 33.2 21.5 32 24.5 Z" {...STROKE} />
+      <ellipse cx="24" cy="38" rx="12" ry="3.2" {...ACCENT} />
+      <path d="M24 27.5c-6.2 0-9.3-3.2-9.8-8.4 5.3 0 9.3 2.7 9.8 8.4z" {...ACCENT} />
+      <path d="M24 22.5c.6-5.8 4.2-9 9.8-9-.4 5.7-4.2 9-9.8 9z" {...ACCENT} />
+      <path d="M24 38V20" {...LINE} />
+      <path d="M24 27.5c-6.2 0-9.3-3.2-9.8-8.4 5.3 0 9.3 2.7 9.8 8.4z" {...LINE} />
+      <path d="M24 22.5c.6-5.8 4.2-9 9.8-9-.4 5.7-4.2 9-9.8 9z" {...LINE} />
+      <path d="M11 38h26" {...LINE} />
     </>
   );
 }
 
-/* A branch letting one leaf go: change, met calmly. */
+/* Change over the years: a leafy branch letting a leaf fall. */
 function Branch() {
   return (
     <>
-      <path d="M17 46 C25 40 33 31.5 42.5 20" {...STROKE} />
-      <path d="M24.5 41 C21 38.5 20.5 34.5 22 31.5 C25 34 26 37.5 24.5 41 Z" {...STROKE} />
-      <path d="M30.5 34.8 C34 36.3 37.5 35.8 40 33.3 C37 30.8 33 31.3 30.5 34.8 Z" {...STROKE} />
-      <path d="M36 28 C33 25 32.5 21.5 34 18.5 C37 21 38 24.5 36 28 Z" {...STROKE} />
-      <path d="M42.5 49 C44 45.8 47 44.4 50 44.8 C49 48 46 49.4 42.5 49 Z" {...STROKE} />
-      <circle cx="45.4" cy="31" r="0.5" {...STROKE} />
-      <circle cx="46.6" cy="35.6" r="0.5" {...STROKE} />
-      <circle cx="47.1" cy="40" r="0.5" {...STROKE} />
+      <path d="M17.5 32.5c-1.2-4.2.6-7.6 4.8-8.9 1.2 4.2-.6 7.6-4.8 8.9z" {...ACCENT} />
+      <path d="M24.5 25.5c3-3.2 6.8-3.8 9.6-2.1-2.6 3.2-6.4 3.8-9.6 2.1z" {...ACCENT} />
+      <path d="M33.2 37.6c.5-3.1 2.9-4.8 5.8-4.7-.6 3-2.9 4.6-5.8 4.7z" {...ACCENT} />
+      <path d="M11 38c8-5.5 15-13 22-25" {...LINE} />
+      <path d="M17.5 32.5c-1.2-4.2.6-7.6 4.8-8.9 1.2 4.2-.6 7.6-4.8 8.9z" {...LINE} />
+      <path d="M24.5 25.5c3-3.2 6.8-3.8 9.6-2.1-2.6 3.2-6.4 3.8-9.6 2.1z" {...LINE} />
+      <path d="M28.6 19c-1.3-4 .3-7.4 4.4-9 1.3 4.1-.3 7.4-4.4 9z" {...LINE} />
+      <path d="M33.2 37.6c.5-3.1 2.9-4.8 5.8-4.7-.6 3-2.9 4.6-5.8 4.7z" {...LINE} />
     </>
   );
 }
 
-/* --------------------------------------------------------------- fertility */
-
-/* A month of trying: the reference's diamond, days crossed off, one ringed. */
+/* Planning and timing: a calendar with a heart. */
 function Calendar() {
   return (
     <>
-      <path d="M32 12.5 L51.5 32 L32 51.5 L12.5 32 Z" {...STROKE} />
-      <path d={[cross(32, 23.5), cross(23.5, 32), cross(40.5, 32), cross(32, 40.5)].join(" ")} {...STROKE} />
-      <circle cx="32" cy="32" r="2.6" {...STROKE} />
+      <rect x="10" y="12" width="28" height="26" rx="4" {...ACCENT} />
+      <rect x="10" y="12" width="28" height="26" rx="4" {...LINE} />
+      <path d="M10 19.5h28" {...LINE} />
+      <path d="M17 9v6M31 9v6" {...LINE} />
+      <path d="M24 33s-5.5-3.2-5.5-6.8a3 3 0 0 1 5.5-1.6 3 3 0 0 1 5.5 1.6C29.5 29.8 24 33 24 33z" {...LINE} />
     </>
   );
 }
 
-/* A closer look: a lens over an early four-cell embryo. */
+/* Embryology and scans: a lens over a cell. */
 function EmbryoLens() {
   return (
     <>
-      <circle cx="28.5" cy="28.5" r="12.5" {...STROKE} />
-      <path d="M37.4 37.4 L48 48" {...STROKE} />
-      <circle cx="28.5" cy="28.5" r="7.6" {...STROKE} />
-      <circle cx="26.2" cy="26.2" r="2.3" {...STROKE} />
-      <circle cx="30.8" cy="26.2" r="2.3" {...STROKE} />
-      <circle cx="26.2" cy="30.8" r="2.3" {...STROKE} />
-      <circle cx="30.8" cy="30.8" r="2.3" {...STROKE} />
+      <circle cx="21" cy="21" r="11" {...ACCENT} />
+      <circle cx="21" cy="21" r="11" {...LINE} />
+      <path d="M29 29l9 9" {...LINE} />
+      <circle cx="18.5" cy="19.5" r="3" {...LINE} />
+      <circle cx="24" cy="23.5" r="2.4" {...LINE} />
+      <circle cx="18.8" cy="25.4" r="1.4" {...LINE} />
     </>
   );
 }
 
-/* Ovarian reserve: follicles as a cluster of circles, one maturing. */
+/* Hormones and PCOS: an ovary with follicles and its tube. */
 function Ovary() {
   return (
     <>
-      <circle cx="26" cy="37" r="9" {...STROKE} />
-      <circle cx="39" cy="25" r="6.5" {...STROKE} />
-      <circle cx="39" cy="25" r="2.8" {...STROKE} />
-      <circle cx="42" cy="40.5" r="2.6" {...STROKE} />
-      <circle cx="21.5" cy="22.5" r="1.6" {...STROKE} />
+      <ellipse cx="24" cy="27" rx="13" ry="9.5" {...ACCENT} />
+      <ellipse cx="24" cy="27" rx="13" ry="9.5" {...LINE} />
+      <circle cx="18" cy="26" r="2.6" {...LINE} />
+      <circle cx="25" cy="30.5" r="2.2" {...LINE} />
+      <circle cx="29.5" cy="24.5" r="2.8" {...LINE} />
+      <circle cx="22.5" cy="22" r="1.4" {...LINE} />
+      <path d="M13 21c2-6.5 7-10 13-10 4.6 0 8.2 1.9 10.6 4.8" {...LINE} />
+      <path d="M36.6 15.8l2.4-1.6M36.8 15.9l2.8.6" {...LINE} />
     </>
   );
 }
 
-/* Egg freezing: an egg cell held still, a small frost star beside it. */
+/* Egg freezing: an egg with a snowflake. */
 function FrozenEgg() {
   return (
     <>
-      <circle cx="29" cy="35" r="13" {...STROKE} />
-      <circle cx="29" cy="35" r="8.6" {...STROKE} />
-      <circle cx="26.5" cy="32.5" r="2" {...STROKE} />
-      <path d="M48 11 V21 M43.7 13.5 L52.3 18.5 M43.7 18.5 L52.3 13.5" {...STROKE} />
+      <path d="M24 9.5c6.5 0 12 9.4 12 17a12 12 0 0 1-24 0c0-7.6 5.5-17 12-17z" {...ACCENT} />
+      <path d="M24 9.5c6.5 0 12 9.4 12 17a12 12 0 0 1-24 0c0-7.6 5.5-17 12-17z" {...LINE} />
+      <path d="M24 20.5v12M18.8 23.5l10.4 6M18.8 29.5l10.4-6" {...LINE} />
+      <path d="M22.4 21.6l1.6 1.4 1.6-1.4M22.4 31.4l1.6-1.4 1.6 1.4" {...LINE} />
     </>
   );
 }
 
-/* ------------------------------------------------------------ adolescent */
-
-/* Questions asked out loud: two speech shapes, one answering the other. */
+/* Time to talk: two speech bubbles. */
 function Conversation() {
   return (
     <>
-      <path d="M14 18 H36 A3 3 0 0 1 39 21 V32 A3 3 0 0 1 36 35 H23 L17 40 V35 H14 A3 3 0 0 1 11 32 V21 A3 3 0 0 1 14 18 Z" {...STROKE} />
-      <path d="M43 26 H50 A3 3 0 0 1 53 29 V40 A3 3 0 0 1 50 43 H48 V48 L42 43 H31 A3 3 0 0 1 28 40 V38.5" {...STROKE} />
-      <circle cx="19" cy="26.5" r="0.7" {...STROKE} />
-      <circle cx="25" cy="26.5" r="0.7" {...STROKE} />
-      <circle cx="31" cy="26.5" r="0.7" {...STROKE} />
+      <path d="M22 10h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-1v4.5L30 26h-8a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" {...ACCENT} />
+      <path d="M22 10h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-1v4.5L30 26h-8a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" {...LINE} />
+      <path d="M14 20h-2a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h1v4.5l5-4.5h8a4 4 0 0 0 4-4v-2" {...LINE} />
+      <path d="M24.5 18h.01M29 18h.01M33.5 18h.01" {...LINE} strokeWidth={2.4} />
     </>
   );
 }
 
-/* Wellbeing: a head in profile, a sprout growing where thoughts sit. */
+/* Mind and mood: a head in profile holding a heart. */
 function Mind() {
   return (
     <>
-      <path d="M24 52 V44 C17 41 13.5 34.5 14.5 27 C16 17 24 11 33 11.5 C42 12 49 19 49 28 C49 31 50.5 33 52 35.5 C52.6 36.5 52 37.5 51 37.7 L48.5 38.2 V43 C48.5 45.5 46.5 47 44 47 H39.5 V52" {...STROKE} />
-      <path d="M32 35 C32 31 32 27.5 33 24" {...STROKE} />
-      <path d="M33 26.5 C29 26.5 26 24 25.5 20 C29.5 19.8 32.5 22.5 33 26.5 Z" {...STROKE} />
-      <path d="M33.5 24 C34.5 20.5 37.5 18.5 41 18.5 C40.5 22 37.5 24.2 33.5 24 Z" {...STROKE} />
+      <path d="M24 28s-5.2-3.1-5.2-6.6a2.8 2.8 0 0 1 5.2-1.5 2.8 2.8 0 0 1 5.2 1.5C29.2 24.9 24 28 24 28z" {...ACCENT} />
+      <path d="M17 39v-6.6c-2.9-2.3-4.6-5.6-4.6-9.4 0-6.9 5.6-12.2 12.6-12.2 6.7 0 12 4.7 12 11.3 0 1.5.8 2.6 2 4 .5.6.2 1.4-.5 1.6l-1.5.5v3.7c0 1.6-1.3 2.9-2.9 2.9H31V39" {...LINE} />
+      <path d="M24 28s-5.2-3.1-5.2-6.6a2.8 2.8 0 0 1 5.2-1.5 2.8 2.8 0 0 1 5.2 1.5C29.2 24.9 24 28 24 28z" {...LINE} />
     </>
   );
 }
 
-/* ------------------------------------------------------------ prenatal */
-
-/* Closer monitoring: a soft screen with a steady trace across it. */
+/* Ongoing checks: a heart with a pulse line. */
 function Monitor() {
   return (
     <>
-      <path d="M14 16 H50 A3 3 0 0 1 53 19 V41 A3 3 0 0 1 50 44 H14 A3 3 0 0 1 11 41 V19 A3 3 0 0 1 14 16 Z" {...STROKE} />
-      <path d="M16 31 H24 L27.5 23.5 L32 38 L35.5 28 L38 31 H48" {...STROKE} />
-      <path d="M26 50 H38 M32 44 V50" {...STROKE} />
+      <path d="M24 38S9.5 29.6 9.5 19.6A7 7 0 0 1 24 15.4a7 7 0 0 1 14.5 4.2C38.5 29.6 24 38 24 38z" {...ACCENT} />
+      <path d="M24 38S9.5 29.6 9.5 19.6A7 7 0 0 1 24 15.4a7 7 0 0 1 14.5 4.2C38.5 29.6 24 38 24 38z" {...LINE} />
+      <path d="M12 25h6.5l2.5-4.5 4 9 2.8-4.5H36" {...LINE} />
     </>
   );
 }
 
-/* Pregnancy: a profile curving round the bump, a small circle within. */
+/* Pregnancy: a woman in profile, the bump in rose. */
 function Pregnancy() {
   return (
     <>
-      <circle cx="29" cy="13.5" r="4.5" {...STROKE} />
-      <path d="M27 20 C24 25 24 31 26.5 35.5 L25.5 52" {...STROKE} />
-      <path d="M28.5 23.5 C38 25 43.5 31.5 42 39 C40.8 45 35 47.5 29.5 45.5" {...STROKE} />
-      <circle cx="34" cy="36" r="3" {...STROKE} />
+      <circle cx="27.5" cy="28.5" r="7" {...ACCENT} />
+      <circle cx="21" cy="10.5" r="3.8" {...LINE} />
+      <path d="M19 16c-2 2.3-2.7 5.5-2 8.7l1.6 6.4-.9 8.9" {...LINE} />
+      <path d="M22.8 16c1.1 1.3 1.8 2.8 2 4.5 5.6.7 9 4.5 9 8.8 0 4-2.8 6.6-6.8 7.2l.4 3.5" {...LINE} />
+      <path d="M17.6 24.5c2.6.2 4.8 1.6 6.4 4" {...LINE} />
     </>
   );
 }
@@ -220,7 +222,7 @@ const ICONS: Record<ServiceFitIconName, () => ReactNode> = {
 export function ServiceFitIcon({ name, className }: { name: ServiceFitIconName; className?: string }) {
   const Drawing = ICONS[name];
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
       <Drawing />
     </svg>
   );

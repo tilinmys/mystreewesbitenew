@@ -4,18 +4,11 @@ import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
 import { ServiceConditions } from "@/components/services/service-conditions";
-import { ServiceFacts } from "@/components/services/service-facts";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
-import { ServiceInsight } from "@/components/services/service-insight";
-import { ServiceModel } from "@/components/services/service-model";
-import { ServiceQuestions } from "@/components/services/service-questions";
-import { ServiceQuote } from "@/components/services/service-quote";
 import { ServiceReading } from "@/components/services/service-reading";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
-import { ServiceStat } from "@/components/services/service-stat";
-import { ServiceSteps } from "@/components/services/service-steps";
 import styles from "@/components/services/service-page.module.css";
 import { getArticles } from "@/lib/cms";
 import { SITE_URL, clinic } from "@/lib/clinic";
@@ -69,88 +62,29 @@ export const metadata: Metadata = {
 };
 
 /*
- * Section 11 (local questions): what expecting mothers ask before choosing
- * an obstetrician in Indiranagar. Repository facts only; safety first on
- * urgent symptoms.
- */
-const LOCAL_QUESTIONS = [
-  {
-    question: "What happens at the first pregnancy visit at MyStree?",
-    answer:
-      "Your obstetrician reviews your medical and pregnancy history, works out your due date, checks your blood pressure and weight, goes through nutrition and any medicines, and plans an early viability scan and your first blood and urine tests. It is also the time to ask every question you have.",
-  },
-  {
-    question: "Where will my baby be delivered?",
-    answer:
-      "MyStree is an outpatient clinic, so your antenatal visits happen in Indiranagar and the birth takes place in hospital. Your obstetrician plans the delivery with you, well before your due date, at a hospital in Bengaluru suited to your pregnancy and any extra care it may need.",
-  },
-  {
-    question: "How is a high-risk pregnancy looked after?",
-    answer:
-      "A pregnancy is treated as higher risk when there is, for example, maternal age over 35, diabetes, high blood pressure, a thyroid disorder, twins, an IVF pregnancy or a history of pregnancy loss. Care then includes more frequent visits, growth and Doppler scans where needed, and nutrition support, led by high-risk obstetrician Dr. Smitha A.P.",
-  },
-  {
-    question: "What should I do if I have urgent symptoms in pregnancy?",
-    answer:
-      "Go to the nearest hospital emergency department straight away for heavy bleeding, fluid leaking from the vagina, a severe headache or blurred vision, sudden swelling of the face or hands, severe tummy pain, fits, or if your baby is moving less than usual. For non-urgent questions, call or message the clinic on +91 63665 73772.",
-  },
-  {
-    question: "Do you offer pregnancy nutrition and physiotherapy?",
-    answer:
-      "Yes. Nutrition consultant Priyanka Savina supports eating well in pregnancy, gestational diabetes and breastfeeding, and women's health physiotherapist Dr. Jasmine Flora helps with pelvic girdle pain, posture and preparing the body for birth.",
-  },
-  {
-    question: "Where is MyStree in Indiranagar?",
-    answer:
-      "MyStree is at No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008, a short distance from 100 Feet Road and easy to reach from Domlur, Jeevan Bhima Nagar, HAL and Old Airport Road. Book online or message the care team on WhatsApp at +91 63665 73772.",
-  },
-] as const;
-
-/*
- * Section 08 FAQ: pregnancy questions women search, answered to current
- * guidance (FMF and ISUOG on scan timing, the Government of India's GDM
- * guideline on the 75 g OGTT, WHO on antenatal care, RCOG on VBAC).
+ * Four high-intent antenatal, high-risk, scan schedule & safety FAQs with
+ * strict JSON-LD parity.
  */
 const PRENATAL_FAQS = [
   {
-    question: "When is the NT scan done?",
+    question: "How does pregnancy care and hospital delivery work at MyStree in Indiranagar?",
     answer:
-      "The NT (nuchal translucency) scan is done between 11 weeks and 13 weeks 6 days of pregnancy. It measures the fluid at the back of the baby's neck and, combined with a blood test (the double marker), estimates the chance of conditions such as Down syndrome.",
+      "Antenatal consultations, high-risk pregnancy care led by Dr. Smitha A.P, nutrition support with Priyanka Savina and pregnancy physiotherapy with Dr. Jasmine Flora take place at our 13th Main Road clinic. Birth takes place in a Bengaluru hospital planned well before your due date to suit your medical needs.",
   },
   {
-    question: "What is the anomaly scan and when is it done?",
+    question: "When are the NT scan, anomaly scan and gestational diabetes test done?",
     answer:
-      "The anomaly scan, also called the level II or TIFFA scan, is a detailed ultrasound done at about 18 to 20 weeks. It checks the baby's brain, face, spine, heart, abdomen and limbs, the placenta and the fluid around the baby. Sex determination of the foetus is prohibited by law in India and is never done.",
+      "The NT scan is done between 11 weeks and 13 weeks 6 days, the detailed anomaly (level II/TIFFA) scan at 18 to 20 weeks, and India's 75 g oral glucose tolerance test at the first antenatal visit and again at 24 to 28 weeks. Foetal sex determination is prohibited by law in India and is never done.",
   },
   {
-    question: "When is the test for gestational diabetes done?",
+    question: "How often are prenatal check-ups scheduled, and do you support VBAC or pregnancy after 35?",
     answer:
-      "In India, a 75 g oral glucose tolerance test is recommended at the first antenatal visit and repeated at 24 to 28 weeks if the first result is normal. A two-hour value of 140 mg/dL or more means gestational diabetes, which is managed with diet, activity and, if needed, medicine.",
+      "Routine visits are typically monthly until 28 weeks, every two weeks until 36 weeks and weekly until birth, with closer monitoring for maternal age 35+, twins, diabetes, blood pressure or prior loss. Many women with one previous caesarean can discuss VBAC based on scar type and current pregnancy findings.",
   },
   {
-    question: "How often will I see my obstetrician during pregnancy?",
+    question: "Which pregnancy symptoms require urgent hospital emergency care?",
     answer:
-      "Typically about once a month until 28 weeks, every two weeks until 36 weeks, and then every week until birth. Higher-risk pregnancies are seen more often, depending on what needs watching.",
-  },
-  {
-    question: "Is pregnancy after 35 high risk?",
-    answer:
-      "Pregnancy after 35 carries a higher chance of chromosomal conditions, gestational diabetes and high blood pressure, so it is monitored more closely. Most women over 35 have healthy pregnancies, and screening options such as the combined test or NIPT are discussed early.",
-  },
-  {
-    question: "Can I have a normal delivery after a caesarean?",
-    answer:
-      "Often, yes. Many women with one previous caesarean can plan a vaginal birth after caesarean (VBAC), depending on why the caesarean was done, the type of scar, the time since that birth and how this pregnancy is going. Your obstetrician discusses the benefits and risks with you during pregnancy.",
-  },
-  {
-    question: "When should pre-pregnancy nutrition guidance start?",
-    answer:
-      "Ideally three months, and at least one month, before trying to conceive. Your doctor will advise which supplements you need and the right dose for you, which can differ with diabetes, epilepsy or a previous pregnancy affected by a neural tube defect.",
-  },
-  {
-    question: "Which symptoms in pregnancy should never be ignored?",
-    answer:
-      "Bleeding, fluid leaking, severe headache, blurred vision, sudden swelling, severe abdominal pain, fever, fits and reduced baby movements all need urgent medical attention. Go to the nearest hospital emergency department rather than waiting for your next appointment.",
+      "Go straight to the nearest hospital emergency department for heavy bleeding, fluid leaking, a severe headache or blurred vision, sudden swelling of face or hands, severe abdominal pain, fever, fits or reduced baby movements rather than waiting for your clinic visit.",
   },
 ] as const;
 
@@ -200,7 +134,7 @@ function generateStructuredData() {
           containsPlace: { "@type": "Place", name: clinic.locality },
         },
       },
-      faqNode(PAGE_PATH, [...PRENATAL_FAQS, ...LOCAL_QUESTIONS]),
+      faqNode(PAGE_PATH, PRENATAL_FAQS),
       breadcrumbNode(PAGE_PATH, "Pre-Natal Clinic"),
     ],
   };
@@ -282,36 +216,6 @@ export default async function PrenatalPage() {
         cta={{ label: "Book a pregnancy consultation", href: "/book" }}
       />
 
-      <ServiceSteps
-        image={{ src: "/images/services/pages/antenatal-blood-pressure-check.webp", alt: "A nurse checks a pregnant woman's blood pressure" }}
-        headingId="prenatal-steps-heading"
-        heading="Your pregnancy, stage by stage"
-        steps={[
-          {
-            title: "Weeks 0 to 12",
-            text: "Dating and NT scans, screening blood tests, blood pressure and thyroid checks.",
-          },
-          {
-            title: "Weeks 13 to 27",
-            text: "The anomaly scan, a gestational diabetes test, nutrition and pelvic floor care.",
-          },
-          {
-            title: "Weeks 28 to 36",
-            text: "Growth and Doppler scans as needed, closer care if higher risk, a birth plan.",
-          },
-          {
-            title: "Weeks 37 to 40",
-            text: "Readiness checks, hospital planning, and a plan for recovery and feeding.",
-          },
-        ]}
-        cta={{ label: "Book a pregnancy consultation", href: "/book" }}
-      />
-
-      <ServiceQuote
-        quote="A high-risk diagnosis should never mean living in fear. At our Indiranagar clinic, scans and evidence-based medicine come with clear explanations, and clinical decisions are made openly and together."
-        name="Dr. Smitha A.P"
-      />
-
       <ServiceFit
         headingId="prenatal-fit-heading"
         heading="Our pregnancy care is right for you if you have"
@@ -321,50 +225,6 @@ export default async function PrenatalPage() {
           { icon: "conversation", label: "Questions that need more than a rushed appointment" },
           { icon: "pregnancy", label: "A wish for physiotherapy and nutrition alongside your obstetric care" },
         ]}
-      />
-
-      <ServiceInsight
-        image={{ src: "/images/services/pages/pregnant-woman-reading-scan-report.webp", alt: "A pregnant woman reads her scan report at home" }}
-        headingId="prenatal-insight-heading"
-        heading="Why pregnancy concerns are sometimes missed"
-        body="Pregnancy changes every system in the body, and short appointments leave little time to talk through results, symptoms and worries."
-        points={[
-          "Small rises in blood pressure, slower growth or rising sugar levels are easier to catch with time to review trends",
-          "Pelvic pain, nutrition and the emotional weight of a high-risk pregnancy deserve care alongside the scans",
-          "A delivery plan works best when it is built around your own medical history",
-        ]}
-      />
-
-      <ServiceModel
-        headingId="prenatal-model-heading"
-        heading="A physician-led approach to pregnancy"
-        body="Pregnancy care at MyStree is led by high-risk obstetrician Dr. Smitha A.P, with Dr. Surbhi Sinha for early pregnancy, nutritionist Priyanka Savina and pelvic physiotherapist Dr. Jasmine Flora. Every scan, result and milestone is reviewed with you, and your delivery is planned at a hospital suited to your pregnancy."
-        link={{ label: "Meet our doctors", href: "/doctors" }}
-      />
-
-      <ServiceStat
-        headingId="prenatal-stat-heading"
-        heading="Pregnancy care in Indiranagar, step by step."
-        figure="23 years"
-        caption="of obstetric experience behind Dr. Smitha A.P's care, 15 of them in obstetrics and gynaecology."
-      />
-
-      <ServiceFacts
-        headingId="prenatal-facts-heading"
-        eyebrow="At a glance"
-        heading="What every pregnancy visit at MyStree is built on"
-        facts={[
-          { figure: "40 weeks", label: "of care, from the first scan to delivery planning" },
-          { figure: "4", label: "disciplines in one clinic: obstetrics, early pregnancy, nutrition and pelvic physiotherapy" },
-          { figure: "Mon–Sat", label: "9 am to 8 pm at the Indiranagar clinic" },
-        ]}
-      />
-
-      <ServiceQuestions
-        image={{ src: "/images/services/pages/pregnant-woman-walking-in-park-bengaluru.webp", alt: "A pregnant woman walking in a park with her husband in the morning" }}
-        headingId="prenatal-questions-heading"
-        heading="Pregnancy care in Indiranagar"
-        questions={LOCAL_QUESTIONS}
       />
 
       <ServiceFaq

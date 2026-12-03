@@ -1,87 +1,106 @@
 /*
- * ServiceHero: Luminous Soft Rose-White Split Editorial Hero.
+ * ServiceHero: Centered Editorial Architecture + Seamless Background Scene.
+ * Revised 3 Dec 2026: the illustration is a desaturated, masked tonal
+ * print in the rose-stone ground (see .bgMedia), and the type is back on
+ * the ladder. Recorded in color.md.
  *
- * Replaces the darkened overlay backdrop with an airy, high-clarity MyStree
- * Soft Rose-White surface (#FFF6F8 -> #FCEEF2) where typography and full-color
- * 4:3 clinical artwork sit side-by-side cleanly (zero overlap, zero dark veil,
- * zero shadowed silhouettes). Every illustration's pure #FFFFFF canvas melts
- * seamlessly into the light ground via mix-blend-mode: multiply.
+ * Centered copy flows cleanly above an attached, zero-opacity background
+ * illustration sharing the solid Warm Rose-Stone ground (#E8DCDF):
+ *   - Zero whitish radial wash, zero translucent fog, zero box borders.
+ *   - Normal-flow geometry guarantees long leads (e.g., Psychology, PCOS)
+ *     never overlap characters or illustrations at any viewport width.
+ *   - Bottom padding preserves clearance above the -1.75rem rising curtain
+ *     of ServiceSpecialists so floor lines and feet sit completely unclipped.
  */
 
 .hero {
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Content centred in a first-screen-height band (3 Dec 2026): the
+     illustration is a background layer now, so nothing sits below it. */
+  justify-content: center;
   width: 100%;
+  /* 9rem: announcement strip + navbar (~120px) + a ~24px peek of the next
+     section's rising curtain. */
+  min-height: clamp(30rem, calc(100svh - 9rem), 44rem);
   overflow: hidden;
-  background:
-    radial-gradient(54% 72% at 80% 48%, rgb(255 255 255 / 0.88) 0%, transparent 72%),
-    radial-gradient(46% 64% at 14% 18%, rgb(255 235 240 / 0.72) 0%, transparent 70%),
-    linear-gradient(155deg, #FFF7F9 0%, #FDF1F4 58%, #F9E8ED 100%);
+  background: linear-gradient(180deg, #E4D5D9 0%, #E9DCDE 56%, #EDE2E4 100%);
   color: var(--text-dark, #3E1E26);
 }
 
+/* ---- centered foreground editorial typography ---- */
+
 .inner {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  row-gap: 1.75rem;
   width: 100%;
-  max-width: 78rem;
+  max-width: 68rem;
   margin: 0 auto;
-  padding: 2.25rem var(--svc-pad-x, 1.25rem) 3.5rem;
+  padding: 3rem var(--svc-pad-x, 1.25rem) 3.5rem;
 }
-
-/* ---- editorial copy column ---- */
 
 .copy {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center;
+  text-align: center;
   min-width: 0;
+  width: 100%;
+  max-width: 44rem;
 }
 
-/* Fraunces 400 display headline in Deep Oxblood (#5C0017, > 13:1 contrast) */
+/* Fraunces 400, Deep Oxblood. The display cut (opsz 144) is already
+   condensed, so tracking stays near neutral (-0.012em): at -0.025em the
+   letters of "Gynaecology" touched. SOFT 50 rounds the terminals, which
+   suits a care page. Sizes are the --type-display-title curve. */
 .title {
-  max-width: 17ch;
-  margin: 0;
+  max-width: 21ch;
+  margin: 0 auto;
   color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-serif), Georgia, serif !important;
-  font-size: clamp(2.05rem, 4vw, 3.45rem) !important;
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem) !important;
   font-weight: 400 !important;
-  font-variation-settings: "opsz" 144, "SOFT" 12, "WONK" 0;
-  line-height: 1.08 !important;
-  letter-spacing: -0.025em !important;
+  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+  line-height: 1.1 !important;
+  letter-spacing: -0.012em !important;
   text-wrap: balance;
 }
 
+/* On the type ladder: 16px on phones, 18px (--type-lead) from 640px. */
 .lead {
-  max-width: 44ch;
-  margin: 1rem 0 0;
-  color: var(--text-muted, #5C484D);
+  max-width: 52ch;
+  margin: 1rem auto 0;
+  color: var(--text-dark, #3E1E26);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: clamp(0.97rem, 1.15vw, 1.09rem);
+  font-size: var(--type-body-lg);
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.6;
+  letter-spacing: 0;
   text-wrap: pretty;
 }
 
-/* ---- primary & secondary actions ---- */
+/* ---- centered primary & secondary actions ---- */
 
 .actions {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.7rem;
+  justify-content: center;
+  gap: 0.75rem;
   width: 100%;
-  max-width: 22rem;
-  margin-top: 1.55rem;
+  max-width: 21rem;
+  margin: 1.35rem auto 0;
 }
 
 .actions > :global(.cta-book) {
   width: 100%;
-  min-height: 3.1rem;
+  min-height: 3.05rem;
   justify-content: center;
 }
 
@@ -89,17 +108,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.1rem;
-  padding: 0 1.45rem;
-  border: 1px solid var(--border-component, #DDD3D5);
+  min-height: 3.05rem;
+  padding: 0 1.5rem;
+  border: 1.5px solid rgb(92 0 23 / 0.34);
   border-radius: 9999px;
-  background: var(--pure-white, #FFFFFF);
+  /* Solid white: a transparent pill let drawing lines run behind its
+     label, and a frosted one read as a blur patch. */
+  background: #FFFFFF;
   color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 0.925rem;
+  font-size: var(--type-ui);
   font-weight: 600;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  box-shadow: 0 2px 8px -4px rgb(92 0 23 / 0.1);
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
@@ -110,7 +131,7 @@
 
 .secondary:hover {
   border-color: var(--palette-burgundy, #800020);
-  background: #FFFDFD;
+  background: #FFFFFF;
   color: var(--palette-burgundy, #800020);
   box-shadow: 0 8px 18px -10px rgb(92 0 23 / 0.18);
   transform: translateY(-1px);
@@ -121,43 +142,80 @@
   outline-offset: 3px;
 }
 
-/* ---- crisp full-clarity artwork stage (zero dimming, zero shadow) ---- */
-
-.artStage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-}
-
-.artFrame {
-  position: relative;
-  width: 100%;
-  max-width: 24rem;
-  aspect-ratio: 4 / 3;
+/* ---- illustration as a background print (3 Dec 2026) ----
+   The illustration is a layer behind the content, not a block below it:
+   anchored bottom-centre and sized to the hero's height, so the figures
+   stand to either side of the centred text. Desaturated (the drawings
+   carry lilac, pink and sage blocks that belong to no MyStree colour) and
+   multiplied onto the rose-stone gradient, it takes the ground's rose as
+   its ink; printed evenly light it reads as a watermark in the paper. A radial mask
+   dissolves every edge, so the image never shows a boundary. */
+.bgMedia {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
   mix-blend-mode: multiply;
+  opacity: 0.17;
+  /* The mask only dissolves the image's outer edges. Legibility comes from
+     printing the whole drawing evenly light (see .bgImage), not from a
+     local glow or hole: those left a hazy "cloud" over the drawing. */
+  -webkit-mask-image:
+    radial-gradient(ellipse 62% 78% at 50% 62%, #000 52%, transparent 100%),
+    linear-gradient(to bottom, transparent 4%, #000 26%, #000 72%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 62% 78% at 50% 62%, #000 52%, transparent 100%),
+    linear-gradient(to bottom, transparent 4%, #000 26%, #000 72%, transparent 98%);
+  mask-composite: intersect;
 }
 
-.artImage {
+.bgImage {
   object-fit: contain;
-  object-position: center center;
+  object-position: center bottom;
+  /* Desaturated only. The illustrations' ground is pure white (measured),
+     which multiply makes invisible, so no image edge shows. Lightness of
+     the line work comes from the layer's opacity, which fades every line
+     by the same amount. */
+  filter: grayscale(0.8);
+}
+
+/* Phones: a narrow screen has no room for figures beside the copy, so the
+   copy leads at the top and the drawing gets its own band beneath it,
+   still a background print (never behind a button). */
+@media (max-width: 639px) {
+  .hero {
+    justify-content: flex-start;
+    min-height: 0;
+  }
+
+  .inner {
+    padding: 2.25rem var(--svc-pad-x, 1.25rem) min(64vw, 15rem);
+  }
+
+
+  .bgMedia {
+    opacity: 0.4;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 55%, #000 70%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 55%, #000 70%, #000 92%, transparent 100%);
+  }
 }
 
 /* ------------------------------------------------- tablet  >= 640px */
 
 @media (min-width: 640px) {
   .inner {
-    padding: 2.75rem var(--svc-pad-x, 2rem) 4rem;
+    padding: 3.5rem var(--svc-pad-x, 2rem) 4rem;
   }
 
   .actions {
     flex-direction: row;
     align-items: center;
+    justify-content: center;
     width: auto;
     max-width: none;
     gap: 0.9rem;
-    margin-top: 1.75rem;
+    margin-top: 1.45rem;
   }
 
   .actions > :global(.cta-book) {
@@ -165,59 +223,52 @@
     padding-inline: 1.75rem;
   }
 
-  .artFrame {
-    max-width: 30rem;
+  .lead {
+    font-size: var(--type-lead);
   }
+
 }
 
 /* ------------------------------------------------ desktop  >= 1024px */
 
 @media (min-width: 1024px) {
-  .hero {
-    display: flex;
-    align-items: center;
-    min-height: clamp(440px, 60svh, 540px);
+  .inner {
+    padding: 3.5rem var(--svc-pad-x, 2.5rem) 4.5rem;
   }
 
-  .inner {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-    column-gap: clamp(2rem, 4.5vw, 4.5rem);
-    row-gap: 0;
-    padding: 2.75rem var(--svc-pad-x, 2.5rem) 4.25rem;
+  /* Wide screens: the illustrations carry their own pale tinted ground, so
+     the mask must fade out before the image's side edges (~26% of the band
+     either side of centre) or its rectangle shows. */
+  .bgMedia {
+    -webkit-mask-image:
+      radial-gradient(ellipse 34% 80% at 50% 60%, #000 40%, transparent 100%),
+      linear-gradient(to bottom, transparent 4%, #000 26%, #000 72%, transparent 98%);
+    mask-image:
+      radial-gradient(ellipse 34% 80% at 50% 60%, #000 40%, transparent 100%),
+      linear-gradient(to bottom, transparent 4%, #000 26%, #000 72%, transparent 98%);
   }
 
   .actions {
-    margin-top: 1.9rem;
+    margin-top: 1.5rem;
     gap: 1rem;
   }
 
   .actions > :global(.cta-book),
   .secondary {
-    min-height: 3.2rem;
-    font-size: 0.94rem;
+    min-height: 3.1rem;
+    font-size: var(--type-body);
   }
 
-  .artStage {
-    justify-content: flex-end;
-  }
-
-  .artFrame {
-    max-width: 35rem;
-  }
 }
 
 /* Standard & compact laptops (1280x720, 1366x768, 1536x864 @ 125%) */
 @media (min-width: 1024px) and (max-height: 780px) {
-  .hero {
-    min-height: clamp(390px, 56svh, 460px);
-  }
-
   .inner {
-    padding: 2rem var(--svc-pad-x, 2rem) 3.5rem;
+    padding-block: 2.5rem 3.25rem;
   }
 
-  .artFrame {
-    max-width: 31rem;
+  .actions {
+    margin-top: 1.25rem;
   }
 }
 

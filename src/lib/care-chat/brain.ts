@@ -36,7 +36,8 @@ export type ChatDoctor = {
   bookingUrl: string;
 };
 
-export type ChatPackage = { slug: string; name: string; priceDisplay: string; priceFor: string };
+/** No price: package fees are not published (3 Dec 2026). */
+export type ChatPackage = { slug: string; name: string; priceFor: string };
 
 export type ChatContext = { doctors: ChatDoctor[]; packages: ChatPackage[] };
 
@@ -527,8 +528,8 @@ export function respond(raw: string, ctx: ChatContext): BotReply {
       intent: wantsMtp ? "packages_mtp" : "packages",
       text: wantsMtp
         ? ["MyStree offers confidential MTP care under the MTP Act, with a gynaecologist consultation, scans and follow-up. Your doctor explains your options first."]
-        : ["Our care packages bring planned care together at one clear price:"],
-      list: pkgs.map((p) => ({ title: p.name, meta: `${p.priceDisplay} · ${p.priceFor}`, href: `/packages/${p.slug}`, cta: "View" })),
+        : ["Our care packages bring planned care together in one place:"],
+      list: pkgs.map((p) => ({ title: p.name, meta: p.priceFor, href: `/packages/${p.slug}`, cta: "View" })),
       actions: [A.whatsapp],
     };
   }

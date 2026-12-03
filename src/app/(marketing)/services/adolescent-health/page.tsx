@@ -4,17 +4,10 @@ import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
 import { ServiceConditions } from "@/components/services/service-conditions";
-import { ServiceFacts } from "@/components/services/service-facts";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
-import { ServiceInsight } from "@/components/services/service-insight";
-import { ServiceModel } from "@/components/services/service-model";
-import { ServiceQuestions } from "@/components/services/service-questions";
-import { ServiceQuote } from "@/components/services/service-quote";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
-import { ServiceStat } from "@/components/services/service-stat";
-import { ServiceSteps } from "@/components/services/service-steps";
 import styles from "@/components/services/service-page.module.css";
 import { SITE_URL, clinic } from "@/lib/clinic";
 import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
@@ -71,84 +64,30 @@ export const metadata: Metadata = {
  * first gynaecologist visit", "will my parents be told", "teen gynaecologist
  * Bangalore"). First sentence answers; privacy answered truthfully.
  */
-const LOCAL_QUESTIONS = [
-  {
-    question: "At what age should a girl first see a gynaecologist?",
-    answer:
-      "A first visit between the ages of 13 and 15 is a good time, even without any problem. It is usually just a conversation about periods, growth, skin, mood and any questions, and it means there is a doctor to turn to later. Come sooner for painful, heavy or irregular periods, or for any worry about your body.",
-  },
-  {
-    question: "Will my parents be told what I say?",
-    answer:
-      "Private consultations. Your doctor will explain what stays confidential and what the law requires us to report. Treatment for anyone under 18 usually needs a parent or guardian's consent.",
-  },
-  {
-    question: "Will I need an internal examination?",
-    answer:
-      "Almost never at a first visit. Most teen concerns are sorted out by talking, and if a scan is needed it is usually an abdominal ultrasound over the tummy. Any examination is explained first, and you can ask to stop at any time.",
-  },
-  {
-    question: "Can a parent come into the consultation?",
-    answer:
-      "Yes. A consultation can start with a parent or guardian in the room and then continue with the doctor alone. Private consultations. Your doctor will explain what stays confidential and what the law requires us to report.",
-  },
-  {
-    question: "Who will we see at MyStree?",
-    answer:
-      "Teen care is led by obstetrician and gynaecologist Dr. Surbhi Sinha and obstetrician Dr. Smitha A.P, with nutrition advice from nutritionist Priyanka Savina and psychological support from consultant psychologist Jigyasa Thakur. Live appointment times for each are shown on this page.",
-  },
-  {
-    question: "Where is MyStree in Indiranagar?",
-    answer:
-      "MyStree is at No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008, a short distance from 100 Feet Road and easy to reach from Domlur, Jeevan Bhima Nagar, HAL and Old Airport Road. Book online or message the care team on WhatsApp at +91 63665 73772.",
-  },
-] as const;
-
 /*
- * Section 13 FAQ: clinical questions teens and parents ask, answered to
- * current guidance (ACOG on adolescent menstruation, the 2023 International
- * PCOS Guideline on adolescents, WHO on HPV vaccination, AASM on sleep).
+ * Four high-intent teen and parent FAQs matching clinical guidance (ACOG,
+ * International PCOS Guideline, WHO) and strict JSON-LD parity.
  */
 const ADOLESCENT_FAQS = [
   {
-    question: "Is it normal for periods to be irregular in the first few years?",
+    question: "At what age should a girl first see a gynaecologist, and is an internal exam needed?",
     answer:
-      "Yes, cycles are often irregular for the first two to three years after the first period. See a doctor if periods come more often than every 21 days or more than 90 days apart, last longer than seven days, soak a pad every hour or two, or have not started by the age of 15.",
+      "A first conversation between ages 13 and 15 is a good baseline, or sooner for severe pain, heavy bleeding or missed periods. Internal examinations are almost never needed at a first visit; if imaging helps, it is usually an abdominal ultrasound over the tummy, always explained first.",
   },
   {
-    question: "When is period pain not normal?",
+    question: "Can a parent join the visit, and how is confidentiality handled?",
     answer:
-      "Period pain is not normal if it makes you miss school or activities, does not ease with regular pain relief, or gets worse over time. Severe pain can be a sign of a condition such as endometriosis, and it can be treated, so it is worth seeing a gynaecologist rather than putting up with it.",
+      "Consultations at our clinic on 13th Main Road, Indiranagar can start with a parent or guardian in the room and continue one-on-one if you prefer. Your doctor explains clearly what stays confidential and what the law requires us to report; medical treatment under 18 usually needs a parent's consent.",
   },
   {
-    question: "What are the signs of PCOS in teenagers?",
+    question: "Is it normal for periods to be irregular or painful in the first few years?",
     answer:
-      "In teenagers, PCOS is diagnosed when periods are still irregular well after they have settled for most girls, together with signs of raised androgens such as excess facial or body hair or persistent acne. An ovarian ultrasound is not used to diagnose PCOS in the first eight years after periods start, because many healthy teens have ovaries that look polycystic.",
+      "Cycles can stay irregular for two to three years after the first period. See a doctor if periods come oftener than every 21 days or more than 90 days apart, last over seven days, have not started by age 15, or cause pain that keeps you out of school or worsens over time.",
   },
   {
-    question: "When should a girl get advice on cervical cancer prevention?",
+    question: "How are teenage acne and PCOS checked without unnecessary scans?",
     answer:
-      "Advice on preventing cervical cancer is most useful in the early teens. Your doctor can explain the ways to lower the risk and when cervical screening should begin.",
-  },
-  {
-    question: "Is teenage acne linked to hormones?",
-    answer:
-      "Yes. Rising androgen hormones at puberty increase oil production in the skin, which leads to acne. Most teenage acne responds to the right skincare and treatment, but severe acne, or acne with irregular periods and excess hair growth, is worth checking for PCOS.",
-  },
-  {
-    question: "How much sleep does a teenager need?",
-    answer:
-      "Teenagers need 8 to 10 hours of sleep a night. Regular short sleep affects mood, concentration, appetite and skin, and late-night screen use is one of the commonest reasons teens fall short.",
-  },
-  {
-    question: "What are the warning signs of an eating disorder?",
-    answer:
-      "Warning signs include skipping meals, strict food rules, fear of gaining weight, rapid weight change, excessive exercise, missed periods, and hiding food or eating in secret. Eating disorders are serious and treatable, and early help makes a real difference.",
-  },
-  {
-    question: "When should a teenager get help for low mood or anxiety?",
-    answer:
-      "Get help if low mood, worry or irritability lasts more than two weeks or starts to affect school, sleep, eating or friendships. Thoughts of self-harm need help the same day: in India, Tele-MANAS offers free, confidential support at 14416.",
+      "Rising puberty hormones often cause acne, but severe acne with persistent irregular cycles or excess facial hair warrants checking for PCOS. Following international guidelines, doctors do not rely on ovarian ultrasounds or AMH tests in the first eight years after periods begin.",
   },
 ] as const;
 
@@ -194,7 +133,7 @@ function generateStructuredData() {
           containsPlace: { "@type": "Place", name: clinic.locality },
         },
       },
-      faqNode(PAGE_PATH, [...LOCAL_QUESTIONS, ...ADOLESCENT_FAQS]),
+      faqNode(PAGE_PATH, ADOLESCENT_FAQS),
       breadcrumbNode(PAGE_PATH, "Adolescent Health Clinic"),
     ],
   };
@@ -274,36 +213,6 @@ export default function AdolescentHealthPage() {
         cta={{ label: "Book a teen consultation", href: "/book" }}
       />
 
-      <ServiceSteps
-        image={{ src: "/images/services/pages/mother-and-daughter-clinic-registration.webp", alt: "A mother fills in a clinic form at reception with her teenage daughter beside her" }}
-        headingId="adolescent-steps-heading"
-        heading="Four steps to your first visit"
-        steps={[
-          {
-            title: "Book your visit",
-            text: "Book online or on WhatsApp, and decide whether a parent comes along.",
-          },
-          {
-            title: "Come as you are",
-            text: "No preparation needed. Bring your questions and the date of your last period.",
-          },
-          {
-            title: "Talk it through",
-            text: "Start together, then take one-on-one time with your doctor if you want it.",
-          },
-          {
-            title: "Leave with a plan",
-            text: "Know what is happening, what to do next and how to reach us with questions.",
-          },
-        ]}
-        cta={{ label: "Book a teen consultation", href: "/book" }}
-      />
-
-      <ServiceQuote
-        quote="Every woman deserves a doctor who explains her options plainly, without jargon or judgement."
-        name="Dr. Surbhi Sinha"
-      />
-
       <ServiceFit
         headingId="adolescent-fit-heading"
         heading="Our teen care is right for you if you have"
@@ -313,50 +222,6 @@ export default function AdolescentHealthPage() {
           { icon: "conversation", label: "Questions about your body you would rather not Google" },
           { icon: "mind", label: "Stress, low mood or trouble sleeping" },
         ]}
-      />
-
-      <ServiceInsight
-        image={{ src: "/images/services/pages/teenager-period-pain-at-home.webp", alt: "A teenager resting on her bed with a hot-water bag and a schoolbook" }}
-        headingId="adolescent-insight-heading"
-        heading="Why teen health concerns are often missed"
-        body="Painful or irregular periods, acne and low mood are often brushed off as just growing up, and many teens find them hard to raise in front of family."
-        points={[
-          "Period pain bad enough to miss school is not something to put up with",
-          "Cycles that stay irregular years after the first period can point to PCOS or thyroid problems",
-          "Low mood, anxiety and eating concerns often appear alongside physical symptoms",
-        ]}
-      />
-
-      <ServiceModel
-        headingId="adolescent-model-heading"
-        heading="Consultations that start together"
-        body="For teens who feel awkward seeing a gynaecologist, a visit can begin with a parent in the room and then continue with the doctor alone. Private consultations. Your doctor will explain what stays confidential and what the law requires us to report."
-        link={{ label: "Meet our doctors", href: "/doctors" }}
-      />
-
-      <ServiceStat
-        headingId="adolescent-stat-heading"
-        heading="Your body, your questions, answered without judgement."
-        figure="13 to 15"
-        caption="is a good age for a first visit to a gynaecologist, even when nothing is wrong."
-      />
-
-      <ServiceFacts
-        headingId="adolescent-facts-heading"
-        eyebrow="At a glance"
-        heading="What every teen visit at MyStree is built on"
-        facts={[
-          { figure: "2", label: "ways to be seen: together with a parent, or one-on-one" },
-          { figure: "4", label: "areas of teen care: gynaecology, nutrition, skin and mental health" },
-          { figure: "Mon–Sat", label: "9 am to 8 pm at the Indiranagar clinic" },
-        ]}
-      />
-
-      <ServiceQuestions
-        image={{ src: "/images/services/pages/mother-and-teen-daughter-walking-indiranagar.webp", alt: "A mother and her teenage daughter walking along a leafy street in Indiranagar" }}
-        headingId="adolescent-questions-heading"
-        heading="Seeing a teen gynaecologist in Indiranagar"
-        questions={LOCAL_QUESTIONS}
       />
 
       <ServiceFaq

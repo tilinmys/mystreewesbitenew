@@ -26,7 +26,6 @@ const CUTOUTS = new Set([
   "dr-smitha-ap",
   "dr-surbhi-sinha",
   "priyanka-savina",
-  "dr-chaitra-nayak",
   "dr-jasmine-flora",
   "dr-sitaram-m",
   "jigyasa-thakur",
@@ -74,12 +73,6 @@ const PROVIDER_METADATA: Record<string, ProviderMeta> = {
     location: "Indiranagar Clinic",
     shortDesignation: "Nutritionist & Counsellor",
     badges: ["PCOS Diet", "Pregnancy Nutrition", "Gestational Diabetes"],
-  },
-  "dr-chaitra-nayak": {
-    providerType: "Reproductive Medicine",
-    location: "Indiranagar Clinic",
-    shortDesignation: "Reproductive Endocrinologist & Gynaecologist",
-    badges: ["PCOS Care", "Endometriosis", "Fertility Evaluation"],
   },
   "dr-jasmine-flora": {
     providerType: "Pelvic Health & Physiotherapy",

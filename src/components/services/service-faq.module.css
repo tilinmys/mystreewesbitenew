@@ -6,17 +6,12 @@
  */
 
 .section {
-  --q-rule: var(--border-subtle);
+  --q-rule: #DED0D5;
 
   padding: var(--svc-pad-y) var(--svc-pad-x);
-  background: var(--svc-paper);
+  border-top: 1px solid #E5D6DB;
+  background: #F5ECEF;
   scroll-margin-top: 6rem;
-}
-
-/* On compact pages where Questions is omitted (e.g. fertility-clinic),
-   Faq immediately follows Facts (#FFFFFF) and flips cleanly to Porcelain Rose. */
-:global([data-svc-band="facts"]) + .section {
-  background: var(--svc-mist);
 }
 
 .inner {

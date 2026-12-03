@@ -6,10 +6,11 @@ import styles from "./service-hero.module.css";
 /*
  * ServiceHero: Section 01 of every /services/* and /clinics/* page.
  *
- * Luminous Soft Rose-White architectural split hero pairing Deep Oxblood
- * Fraunces 400 typography and MyStree Burgundy CTAs on the left with the
- * full-clarity editorial clinical illustration on the right (multiply-blended
- * cleanly onto the light canvas with zero dark overlay or shadowed faces).
+ * Centered editorial composition anchored directly into an unwashed Warm
+ * Rose-Stone (#E8DCDF) canvas. Headline, lead, and CTAs sit cleanly centered
+ * along the optical axis while the 4:3 clinical illustration attaches
+ * seamlessly underneath in the shared background plane (opacity: 1,
+ * mix-blend-mode: multiply, zero scrim or whitish overlay wash).
  *
  * Server component, zero client JavaScript, priority LCP image loading.
  */
@@ -20,7 +21,7 @@ export type ServiceHeroProps = {
   lead: string;
   primaryCta: { label: string; href: string };
   secondaryCta?: { label: string; href: string; external?: boolean };
-  /** Editorial illustration or photograph shown alongside the headline. */
+  /** Full-bleed background editorial illustration. */
   image?: { src: string; alt: string };
   headingId?: string;
 };
@@ -34,7 +35,7 @@ export function ServiceHero({
   headingId = "service-hero-heading",
 }: ServiceHeroProps) {
   return (
-    <section className={styles.hero} aria-labelledby={headingId}>
+    <section className={styles.hero} data-svc-band="hero" aria-labelledby={headingId}>
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 id={headingId} className={styles.title}>
@@ -60,24 +61,22 @@ export function ServiceHero({
             ) : null}
           </div>
         </div>
-
-        {image ? (
-          <div className={styles.artStage}>
-            <div className={styles.artFrame}>
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                priority
-                fetchPriority="high"
-                sizes="(max-width: 767px) 92vw, (max-width: 1023px) 76vw, 46vw"
-                quality={90}
-                className={styles.artImage}
-              />
-            </div>
-          </div>
-        ) : null}
       </div>
+
+      {image ? (
+        <div className={styles.bgMedia} aria-hidden="true">
+          <Image
+            src={image.src}
+            alt=""
+            fill
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 767px) 96vw, 720px"
+            quality={90}
+            className={styles.bgImage}
+          />
+        </div>
+      ) : null}
     </section>
   );
 }

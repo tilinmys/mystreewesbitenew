@@ -251,10 +251,10 @@ export function TeamIntro() {
             }}
           >
             <Image
-              src="/images/about/mystree-listen-deeply-womens-health-consultation.webp"
-              alt="A clinician listening as a patient describes her symptoms during a women's health consultation"
+              src="/images/about/mystree-founders-reception.webp"
+              alt="Dr. Surbhi Sinha, Dr. Smitha A.P and Ms. Priyanka Savina smiling by the MyStree reception logo in Indiranagar"
               fill
-              quality={88}
+              quality={90}
               sizes="(max-width: 900px) 92vw, 44vw"
               className={styles.introImage}
               loading="lazy"
@@ -450,24 +450,24 @@ const chapters = [
     label: "Time to ask questions",
     title: "Time changes the conversation.",
     body: "Appointments should leave enough room to understand what brought you in, what has already been tried, and what needs to happen next.",
-    image: "/images/team/mystree-consultation-time.webp",
-    alt: "A clinician listening as a patient describes her symptoms across a consultation table",
+    image: "/images/home/mystree-consultation-room-indiranagar.webp",
+    alt: "Dr. Surbhi Sinha listening and taking notes with a patient across her MyStree consultation desk",
   },
   {
     number: "02",
     label: "More than one view",
     title: "One concern rarely exists in isolation.",
     body: "Women's health can cross reproductive, metabolic, pelvic and lifestyle concerns. The right next step may involve more than one clinical perspective.",
-    image: "/images/team/mystree-clinical-collaboration.webp",
-    alt: "Two clinicians reviewing case notes together at a consultation desk",
+    image: "/images/about/mystree-founders-doorway.webp",
+    alt: "Dr. Surbhi Sinha, Dr. Smitha A.P and nutritionist Ms. Priyanka Savina working together at MyStree Indiranagar",
   },
   {
     number: "03",
     label: "Clarity first",
     title: "Clarity before complexity.",
     body: "You should understand what was found, what remains uncertain, and why a particular next step is being recommended.",
-    image: "/images/team/mystree-shared-decision.webp",
-    alt: "A doctor and patient seated side by side reading a report together",
+    image: "/images/home/mystree-mother-newborn-care.webp",
+    alt: "Dr. Surbhi Sinha holding a newborn baby alongside a smiling new mother after birth",
   },
 ];
 

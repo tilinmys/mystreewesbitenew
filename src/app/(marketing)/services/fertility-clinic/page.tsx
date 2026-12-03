@@ -3,11 +3,9 @@ import type { Metadata } from "next";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceFacts } from "@/components/services/service-facts";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceHero } from "@/components/services/service-hero";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
-import { ServiceSteps } from "@/components/services/service-steps";
 import styles from "@/components/services/service-page.module.css";
 import { SITE_URL, clinic } from "@/lib/clinic";
 import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
@@ -43,38 +41,23 @@ export const metadata: Metadata = {
 
 const QUESTIONS = [
   {
-    question: "What happens at a first fertility consultation at MyStree?",
-    answer:
-      "A first fertility consultation is a 15-minute appointment. The doctor reviews both partners' medical histories, the menstrual cycle pattern and any earlier test reports, and may advise an ultrasound scan of the uterus and ovaries.",
+    question: "What happens at a first fertility consultation at MyStree in Indiranagar?",
+    answer: `A first fertility consultation at our clinic on ${clinic.streetAddress} is a 15-minute visit where both partners are reviewed together. Your doctor goes through your medical history, cycle pattern and earlier reports, and advises a pelvic ultrasound or initial blood and semen tests if needed.`,
   },
   {
-    question: "When should we see a doctor about fertility?",
+    question: "When should a couple see a doctor about delayed conception?",
     answer:
-      "See a doctor after 12 months of regular unprotected sex without a pregnancy if the woman is under 35, or after 6 months if she is 35 or older. Go sooner if periods are irregular or absent, or if there is known PCOS, endometriosis, previous pelvic surgery or a known problem with the semen.",
+      "See a doctor after 12 months of regular unprotected sex without a pregnancy if the woman is under 35, or after 6 months if she is 35 or older. Go sooner if periods are irregular or absent, or if there is known PCOS, endometriosis, past pelvic surgery or semen concerns.",
   },
   {
-    question: "Should my partner be tested too?",
+    question: "What fertility tests are done for both partners?",
     answer:
-      "Yes. Fertility depends on both partners, so a semen analysis is usually part of the first set of tests, and both partners are seen together from the first consultation.",
+      "Initial evaluation usually includes a pelvic ultrasound to assess the uterus and ovaries, an AMH ovarian reserve blood test, cycle-day hormone, thyroid and prolactin checks, tubal patency testing and a semen analysis for the male partner. Only tests suited to your history are advised.",
   },
   {
-    question: "What tests are done to check female fertility?",
+    question: "What does a low AMH level mean, and how much does a consultation cost?",
     answer:
-      "Common tests include a pelvic ultrasound to check the uterus and ovaries, an AMH blood test for ovarian reserve, day 2 or 3 hormone tests, thyroid and prolactin levels, and a test to check that the fallopian tubes are open. Your doctor advises which tests are needed for you.",
-  },
-  {
-    question: "What does a low AMH level mean?",
-    answer:
-      "A low AMH means fewer eggs remain in the ovaries than expected for your age. It does not show whether you can conceive naturally and does not measure egg quality. Your doctor explains what the result means for you.",
-  },
-  {
-    question: "How much does a fertility consultation cost at MyStree?",
-    answer:
-      "The consultation fee depends on the doctor you choose and is shown before you confirm your booking.",
-  },
-  {
-    question: "Where is MyStree in Indiranagar?",
-    answer: `MyStree is at ${clinic.streetAddress}, ${clinic.city}. Book online or message the clinic on WhatsApp at +91 63665 73772.`,
+      "A low AMH suggests fewer eggs remain for your age, but it does not measure egg quality or predict whether natural conception is possible. Exact consultation fees depend on the doctor you select and are shown clearly on the booking page before confirmation.",
   },
 ] as const;
 
@@ -101,9 +84,9 @@ function generateStructuredData() {
         serviceType: ["Fertility consultation for both partners", "Pelvic ultrasound", "Hormone blood tests", "Semen analysis"],
         provider: { "@id": CLINIC_ID },
         employee: [
-          clinicianRef("dr-chaitra-nayak", "Dr. Chaitra Nayak"),
           clinicianRef("dr-surbhi-sinha", "Dr. Surbhi Sinha"),
           clinicianRef("dr-smitha-ap", "Dr. Smitha A.P"),
+          clinicianRef("dr-raksha-m", "Dr. Raksha M"),
         ],
         areaServed: {
           "@type": "City",
@@ -142,32 +125,9 @@ export default function FertilityClinicPage() {
         lead="Times shown are live from the MyStree booking system. Choose the doctor and time that suit you."
         consultationLabel="Clinic consultation"
         specialists={[
-          { bookingId: 4, tag: "Reproductive medicine", focus: ["PCOS", "Endometriosis"], profileHref: "/doctors/dr-chaitra-nayak" },
           { bookingId: 1, tag: "Obstetrics and gynaecology", focus: ["Fertility consultations", "Gynaecology"], profileHref: "/doctors/dr-surbhi-sinha" },
           { bookingId: 2, tag: "High-risk obstetrics", focus: ["Recurrent pregnancy loss", "High-risk pregnancy"], profileHref: "/doctors/dr-smitha-ap" },
-        ]}
-      />
-
-      <ServiceSteps
-        image={{ src: "/images/services/pages/follicular-scan-ultrasound-room.webp", alt: "A nurse prepares the ultrasound room while a patient waits" }}
-        headingId="fertility-steps-heading"
-        heading="What a consultation covers"
-        steps={[
-          { title: "Meet as a couple", text: "A 15-minute consultation on both partners' health and any earlier tests." },
-          { title: "Tests, if advised", text: "An ultrasound scan, blood tests and a semen analysis, as your doctor advises." },
-          { title: "Your results", text: "Your doctor explains the results and the options, including a referral where needed." },
-        ]}
-        cta={{ label: "Book a consultation", href: "/book" }}
-      />
-
-      <ServiceFacts
-        headingId="fertility-facts-heading"
-        eyebrow="At a glance"
-        heading="About a fertility consultation at MyStree"
-        facts={[
-          { figure: "15 min", label: "for the first consultation" },
-          { figure: "2", label: "partners seen together, from the first visit" },
-          { figure: "Mon–Sat", label: "9 am to 8 pm at the Indiranagar clinic" },
+          { bookingId: 15, tag: "Obstetrics and gynaecology", focus: ["Laparoscopic evaluation", "PCOS and cycle care"], profileHref: "/doctors/dr-raksha-m" },
         ]}
       />
 

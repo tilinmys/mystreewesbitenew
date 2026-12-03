@@ -1,17 +1,17 @@
 /*
- * HomeHero: Luminous High-Key Editorial Hero calibrated for human brightness
- * perception and balanced Fraunces + Plus Jakarta Sans font weights.
+ * HomeHero — Full-Bleed Clear Studio Background Hero (Zero Opaqueness).
  *
- * Instead of dimming a bright white-studio photograph into murky mid-grey,
- * the hero keeps the studio airy and sunlit behind a localized porcelain mist
- * veil so Deep Oxblood (#5C0017) and Classic Burgundy (#800020) typography
- * achieves > 11:1 AAA legibility with zero dark gloom.
+ * Calibrated by font hierarchy & loaded font axes (src/app/layout.tsx):
+ * - JetBrains Mono 500 eyebrow & metadata labels (no synthetic 600 weight)
+ * - Fraunces 400 Display (opsz 144, SOFT 0, WONK 0) matching HomeTeam / HomeClosing
+ * - Plus Jakarta Sans 400 editorial lead prose paired with 500 UI actions
+ * - Zero horizontal dash rules (---), zero frosted mist layers, crisp grid axis
  */
 .hero {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--pure-white, #FFFFFF);
+  background: #BAC6CD;
   color: var(--palette-oxblood, #5C0017);
 }
 
@@ -19,20 +19,16 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: calc(100svh - 120px);
-  min-height: 480px;
-  max-height: 840px;
+  align-items: center;
+  min-height: clamp(560px, calc(100svh - 120px), 730px);
   overflow: hidden;
-  background: #F4F5F7;
+  background: #BAC6CD;
 }
 
 .media {
   position: absolute;
   inset: 0;
-  z-index: -2;
-  will-change: transform;
+  z-index: -1;
 }
 
 .media picture {
@@ -43,77 +39,47 @@
 
 .image {
   object-fit: cover;
-  object-position: center 62%;
-  filter: brightness(1.03) contrast(1.01) saturate(1.04);
+  object-position: right center;
 }
 
-/* Perceptually luminous porcelain mist: preserves crisp bright white studio
-   edges & vibrant rose/terracotta/slate fabrics while lifting central ground
-   luminance so Deep Oxblood typography reads effortlessly (> 11:1 contrast). */
-.shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(
-      62% 58% at 50% 48%,
-      rgb(255 251 252 / 0.88) 0%,
-      rgb(255 249 250 / 0.72) 52%,
-      rgb(255 249 250 / 0.14) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.42) 0%,
-      rgb(255 255 255 / 0.06) 24%,
-      rgb(255 255 255 / 0.06) 76%,
-      rgb(255 255 255 / 0.36) 100%
-    );
-}
-
-.copy {
+.container {
   position: relative;
   width: 100%;
-  max-width: 62rem;
+  max-width: 1340px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(28px, 5svh, 64px) 24px clamp(36px, 6svh, 76px);
-  text-align: center;
-  will-change: transform;
+  padding: clamp(32px, 5svh, 58px) clamp(20px, 5vw, 56px) clamp(52px, 7svh, 82px);
 }
 
-/* Crisp JetBrains Mono 600 eyebrow in MyStree Classic Burgundy */
-.hero .eyebrow {
-  font-family: var(--font-mono), monospace !important;
-  font-size: clamp(0.72rem, 0.86vw, 0.82rem) !important;
-  font-weight: 600 !important;
-  line-height: 1.45 !important;
-  letter-spacing: 0.19em !important;
+/* ------------------------------------------- Sequential Editorial Text Column */
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 32.5rem;
+  text-align: left;
 }
 
 .eyebrow {
-  margin: 0 0 clamp(14px, 2.4svh, 24px);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.19em;
+  margin: 0 0 clamp(14px, 2.1svh, 20px);
+  font-family: var(--font-mono), monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.16em !important;
   text-transform: uppercase;
   color: var(--palette-burgundy, #800020);
 }
 
-/* Balanced Fraunces 500 display headline in Deep Oxblood (#5C0017) so strokes
-   stay crisp and substantial over bright photography; paired with Fraunces 400
-   italic accent for refined editorial weight contrast. */
+/* Fraunces 400 Display Serif matching the site-wide editorial serif register */
 .hero .display {
   margin: 0;
   font-family: var(--font-serif), serif !important;
-  font-size: clamp(2.75rem, min(5.8vw, 9svh), 5.4rem) !important;
-  font-weight: 500 !important;
-  font-variation-settings: "opsz" 96, "SOFT" 14, "WONK" 0;
-  line-height: 1.06 !important;
-  letter-spacing: -0.026em !important;
+  font-size: clamp(2.65rem, 4.4vw, 4.25rem) !important;
+  font-weight: 400 !important;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  line-height: 1.08 !important;
+  letter-spacing: -0.022em !important;
   color: var(--palette-oxblood, #5C0017);
   text-wrap: balance;
 }
@@ -121,8 +87,8 @@
 .mask {
   display: block;
   overflow: hidden;
-  padding: 0 0.12em 0.08em;
-  margin-bottom: -0.06em;
+  padding: 0 0.08em 0.1em 0;
+  margin-bottom: -0.08em;
 }
 
 .line {
@@ -132,29 +98,31 @@
 .accent {
   font-style: italic;
   font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
   color: var(--palette-burgundy, #800020);
 }
 
-/* Plus Jakarta Sans 500 subtitle for crisp, authoritative readability */
+/* Plus Jakarta Sans 400 regular lead prose contrasting cleanly against serif 400 */
 .subtitle {
-  margin: clamp(16px, 2.6svh, 24px) auto 0;
-  max-width: 48ch;
+  margin: clamp(18px, 2.5svh, 24px) 0 0;
+  max-width: 41ch;
   font-family: var(--font-sans), sans-serif;
-  font-size: clamp(0.98rem, 1.22vw, 1.125rem);
-  font-weight: 500;
-  line-height: 1.56;
+  font-size: clamp(1rem, 1.12vw, 1.075rem);
+  font-weight: 400;
+  line-height: 1.64;
+  letter-spacing: 0.004em;
   color: var(--text-dark, #3E1E26);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
-/* --------------------------------------------------------------- actions */
+/* ------------------------------------------- Actions */
+
 .ctas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 14px 16px;
-  margin-top: clamp(22px, 3.8svh, 36px);
+  gap: 12px 14px;
+  margin-top: clamp(24px, 3.2svh, 32px);
 }
 
 .bookShort {
@@ -162,28 +130,28 @@
 }
 
 .book {
+  font-weight: 500;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 26%),
-    0 12px 26px -10px rgb(92 0 23 / 0.42);
+    0 12px 24px -10px rgb(92 0 23 / 0.42);
 }
 
 .secondary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 3.45rem;
-  padding: 0 1.7rem;
+  min-height: 3.35rem;
+  padding: 0 1.55rem;
   border: 1px solid color-mix(in srgb, var(--palette-oxblood, #5C0017) 30%, transparent);
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--pure-white, #FFFFFF);
   color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-sans), sans-serif;
   font-size: var(--type-body);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  box-shadow: 0 8px 20px -12px rgb(92 0 23 / 0.22);
+  box-shadow: 0 8px 18px -12px rgb(61 0 15 / 0.22);
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
@@ -192,7 +160,7 @@
 }
 
 .secondary:hover {
-  background: #FFFFFF;
+  background: var(--surface-mist, #FFF5F7);
   border-color: var(--palette-burgundy, #800020);
   color: var(--palette-burgundy, #800020);
   transform: translateY(-1px);
@@ -203,76 +171,110 @@
   outline-offset: 3px;
 }
 
-/* Phones: full-bleed luminous portrait sitting cleanly above the bottom dock */
+/* ------------------------------------------- Clean Borderless Clinic Metadata */
+
+.metaStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px 28px;
+  margin-top: clamp(24px, 3.4svh, 34px);
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metaLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--palette-burgundy, #800020);
+}
+
+.metaValue {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-dark, #3E1E26);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------- Tablet Narrowing (768–1099px) */
+
+@media (max-width: 1099px) {
+  .copyCol {
+    max-width: 28rem;
+  }
+
+  .hero .display {
+    font-size: clamp(2.4rem, 4.4vw, 3.35rem) !important;
+  }
+
+  .metaStrip {
+    gap: 12px 22px;
+  }
+}
+
+/* ------------------------------------------- Mobile Full-Bleed (<= 767px) */
+
 @media (max-width: 767px) {
   .stage {
-    height: calc(100svh - 94px);
-    min-height: 520px;
-    max-height: none;
-    padding-bottom: 84px;
-    justify-content: center;
+    align-items: flex-end;
+    min-height: 760px;
+    height: auto;
+    padding-top: 290px;
+    background: #D6DFE4;
   }
 
   .image {
     object-position: center top;
   }
 
-  .shade {
-    background:
-      radial-gradient(
-        82% 58% at 50% 48%,
-        rgb(255 251 252 / 0.9) 0%,
-        rgb(255 249 250 / 0.74) 58%,
-        rgb(255 249 250 / 0.24) 100%
-      ),
-      linear-gradient(
-        180deg,
-        rgb(255 255 255 / 0.34) 0%,
-        rgb(255 255 255 / 0.08) 28%,
-        rgb(255 255 255 / 0.45) 100%
-      );
+  .container {
+    padding: 0 18px 86px;
   }
 
-  .copy {
-    padding: 24px 18px 24px;
-  }
-
-  .hero .eyebrow {
-    font-size: 10.75px !important;
-    letter-spacing: 0.16em !important;
+  .copyCol {
+    max-width: none;
+    align-items: flex-start;
   }
 
   .eyebrow {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
+    font-size: 10px !important;
+    letter-spacing: 0.14em !important;
   }
 
   .hero .display {
-    font-size: clamp(2.45rem, 11vw, 3.35rem) !important;
-    line-height: 1.07 !important;
+    font-size: clamp(2.25rem, 9.8vw, 2.95rem) !important;
+    line-height: 1.08 !important;
   }
 
   .subtitle {
-    margin-top: 14px;
-    font-size: 14.75px;
-    line-height: 1.54;
-    max-width: 34ch;
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.56;
   }
 
   .ctas {
     flex-wrap: nowrap;
     width: 100%;
-    max-width: 24rem;
     gap: 10px;
-    margin-top: 24px;
+    margin-top: 20px;
   }
 
   .hero .ctas > * {
     flex: 1 1 0;
     min-width: 0;
     justify-content: center;
-    min-height: 3.05rem;
-    padding: 0 0.85rem;
-    font-size: 14.25px;
+    min-height: 3rem;
+    padding: 0 0.75rem;
+    font-size: 14px;
   }
 
   .ctas svg,
@@ -283,18 +285,9 @@
   .bookShort {
     display: inline;
   }
-}
 
-@media (max-width: 767px), (hover: none) and (pointer: coarse) {
-  .secondary {
-    background: rgb(255 255 255 / 0.94);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .media,
-  .copy {
-    will-change: auto;
+  .metaStrip {
+    display: none;
   }
 }
 

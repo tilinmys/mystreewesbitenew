@@ -23,7 +23,7 @@ export type ServiceAskProps = {
 
 export function ServiceAsk({ heading, note, whatsapp, faqs, headingId = "service-ask-heading" }: ServiceAskProps) {
   return (
-    <section className={styles.section} aria-labelledby={headingId}>
+    <section className={styles.section} data-svc-band="ask" aria-labelledby={headingId}>
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h2 id={headingId} className={styles.heading}>

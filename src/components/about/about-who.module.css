@@ -1,0 +1,243 @@
+/*
+ * AboutWho: "Who we are" on /about. Recorded in color.md
+ * ("03 Dec 2026: About 'Who we are' band").
+ *
+ * Proportions from the reference (1900px wide, composition 1402px):
+ *   bracket   vertical line from the band's top padding down the left;
+ *             horizontal line along the bottom, ending ~3.5% short of the
+ *             text column's right edge
+ *   photo     3:2, inset 44px from the vertical line and 35px from its top
+ *   block     flat colour, from 4% left of the photo and 3% below its top,
+ *             stopping 2% short of its right edge, dropping 15% below it
+ *   columns   photo 625 : text 670, 63px apart; text top-aligned with photo
+ *   text      regular sans ~20px, line height 1.75, ~60px between paras
+ *
+ * Colours: ground Soft Rose-Linen #F5ECEF (the page's S03 tone), block flat
+ * Burgundy #800020 (the reference's yellow), line Oxblood #5C0017 (its navy),
+ * text #3E1E26.
+ */
+
+.section.section {
+  border-top: 0;
+  padding: clamp(3rem, 2rem + 2.5vw, 4.5rem) var(--svc-pad-x, 1.25rem);
+  background: #F5ECEF;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The bracket is drawn on .inner: ::before is the vertical stroke, ::after
+   the horizontal one. */
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 0 2.25rem 1.25rem;
+}
+
+.inner::before,
+.inner::after {
+  position: absolute;
+  left: 0;
+  background: var(--palette-oxblood, #5C0017);
+  content: "";
+}
+
+.inner::before {
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+}
+
+.inner::after {
+  right: 3.5%;
+  bottom: 0;
+  height: 1.5px;
+}
+
+/* ------------------------------------------------ photograph */
+
+.media {
+  position: relative;
+  min-width: 0;
+  /* Room for the block, which drops 15% of the photo's height below it
+     (10% of the width, since the photo is 3:2). */
+  margin: 0 0 10% 0;
+}
+
+.media::before {
+  position: absolute;
+  z-index: 0;
+  top: 3%;
+  right: 2%;
+  bottom: -15%;
+  left: -0.75rem;
+  background: var(--palette-burgundy, #800020);
+  content: "";
+}
+
+.photoWrap {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #EBD9DE;
+}
+
+/* The source is a portrait; this window keeps heads and shoulders. */
+.photo {
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+/* ------------------------------------------------ text */
+
+.copy {
+  min-width: 0;
+  padding-right: 0.25rem;
+}
+
+.copy p {
+  margin: 0;
+  color: var(--text-dark, #3E1E26);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+}
+
+.copy p + p {
+  margin-top: 1.25em;
+}
+
+/* Founder names: links that read as text, as the reference has none. */
+.link {
+  /* A name never breaks across lines ("Dr. Smitha / A.P"). */
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(92 0 23 / 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 180ms ease, color 180ms ease;
+}
+
+.link:hover {
+  color: var(--palette-burgundy, #800020);
+  text-decoration-color: currentColor;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--focus-ring, #FF0040);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------ tablet */
+
+@media (min-width: 640px) {
+  .inner {
+    padding: 2rem 0 2.75rem 2rem;
+  }
+
+  /* Tablet: the photo stops at a comfortable width instead of running
+     the full column. */
+  .media {
+    max-width: 34rem;
+  }
+
+  .media::before {
+    left: -1rem;
+  }
+}
+
+/* ------------------------------------------------ side by side */
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 625fr) minmax(0, 670fr);
+    align-items: start;
+    column-gap: clamp(2.5rem, 4.6%, 4rem);
+    /* 35px top and 44px left inset from the bracket, at the reference's
+       1402px composition, scaled. */
+    padding: clamp(1.5rem, 2.5%, 2.25rem) 0 clamp(2.25rem, 2.7%, 2.5rem) clamp(1.75rem, 3.1%, 2.75rem);
+  }
+
+  .media {
+    max-width: none;
+    margin: 0;
+    /* The block drops 15% of the photo's height below it. Padding
+       percentages resolve against width, and the photo is 3:2, so
+       15% of the height is 10% of the width. */
+    padding-bottom: 10%;
+  }
+
+  .media::before {
+    top: 2%;
+    right: 2%;
+    bottom: 0;
+    left: -4%;
+  }
+
+  .copy {
+    padding-right: 0;
+  }
+
+  .copy p {
+    font-size: clamp(1.0625rem, 0.8rem + 0.45vw, 1.25rem);
+  }
+
+  .copy p + p {
+    margin-top: 1.25em;
+  }
+
+  /* Lift the first line by its half-leading so its capitals align with
+     the photo's top edge, as in the reference. */
+  .copy {
+    margin-top: -0.375em;
+    font-size: clamp(1.0625rem, 0.8rem + 0.45vw, 1.25rem);
+  }
+}
+
+/* ------------------------------------------------ scroll reveal
+   Progressive, as in the sections above. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .media,
+    .copy {
+      animation: who-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+
+    .copy {
+      animation-range: entry 10% entry 60%;
+    }
+  }
+}
+
+@keyframes who-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
-import { AboutCare } from "@/components/about/about-care";
 import { AboutFinale } from "@/components/about/about-finale";
 import { AboutFounder } from "@/components/about/about-founder";
-import { AboutInquiries } from "@/components/about/about-inquiries";
-import { AboutIntro } from "@/components/about/about-intro";
+import { AboutMeet } from "@/components/about/about-meet";
 import { AboutMore } from "@/components/about/about-more";
-import { AboutFigures, AboutTeam } from "@/components/about/about-team";
+import { AboutWho } from "@/components/about/about-who";
+import { AboutPurpose } from "@/components/about/about-purpose";
+import { AboutTeam } from "@/components/about/about-team";
 import { SITE_URL, clinic } from "@/lib/clinic";
 import { CLINIC_ID, clinicNode, clinicianRef } from "@/lib/service-schema";
 
@@ -15,8 +15,8 @@ import { CLINIC_ID, clinicNode, clinicianRef } from "@/lib/service-schema";
  *
  * Sections, in the reference page's order (brief of 15 Oct 2026): the
  * AboutIntro statement, the founder's note (AboutFounder), the team
- * (AboutTeam), the figure tiles (AboutFigures), the "Learn more" band
- * (AboutMore), the concern grid (AboutCare), Inquiries (AboutInquiries) and
+ * (AboutTeam), mission, vision and values (AboutPurpose, 3 Dec 2026, replaced the AboutFigures tiles), the "Learn more" band
+ * (AboutMore), "Who we are" (AboutWho, 3 Dec 2026, replaced the AboutCare concern grid), (Inquiries removed 3 Dec 2026) and
  * the closing doorway (AboutFinale). The earlier sections (belief, philosophy, people,
  * continuity, outcomes, visit, closing) are no longer rendered; their
  * components stay in components/about/ unused.
@@ -70,6 +70,7 @@ export default function AboutPage() {
           name: clinic.city,
           containsPlace: { "@type": "Place", name: clinic.locality },
         },
+        founder: [clinicianRef("dr-smitha-ap", "Dr. Smitha A.P"), clinicianRef("dr-surbhi-sinha", "Dr. Surbhi Sinha")],
         employee: TEAM.map(([slug, name]) => clinicianRef(slug, name)),
       },
       {
@@ -101,13 +102,12 @@ export default function AboutPage() {
         // Serialized from typed literals above, not from user input.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <AboutIntro />
+      <AboutMeet />
       <AboutFounder />
-      <AboutCare />
-      <AboutFigures />
+      <AboutWho />
+      <AboutPurpose />
       <AboutTeam />
       <AboutMore />
-      <AboutInquiries />
       <AboutFinale />
     </main>
   );

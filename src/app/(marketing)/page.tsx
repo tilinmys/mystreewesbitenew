@@ -74,7 +74,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  preload("/images/hero/mystree-hero-everyday-desktop.webp", {
+  preload("/images/hero/mystree-hero-fullbleed-desktop.webp", {
     as: "image",
     fetchPriority: "high",
     media: "(min-width: 768px)",

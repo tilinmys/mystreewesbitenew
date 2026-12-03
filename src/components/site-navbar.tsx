@@ -555,7 +555,6 @@ export function SiteNavbar() {
 
               {[
                 { label: "Learn", href: "/blog", active: pathname?.startsWith("/blog") },
-                { label: "FAQs", href: "/faqs", active: pathname === "/faqs" || pathname === "/faq" },
                 { label: "Contact", href: "/contact", active: pathname === "/contact" },
               ].map((item) => (
                 <div className={styles.navItem} key={item.href}>
@@ -749,7 +748,6 @@ export function SiteNavbar() {
 
                 {[
                   { label: "Learn", href: "/blog", active: pathname?.startsWith("/blog") },
-                  { label: "FAQs", href: "/faqs", active: pathname === "/faqs" },
                   { label: "Contact", href: "/contact", active: pathname === "/contact" },
                 ].map((item) => (
                   <Link

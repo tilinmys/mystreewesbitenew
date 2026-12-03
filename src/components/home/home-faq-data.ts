@@ -37,7 +37,7 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
     id: "pricing-packages",
     question: "How much does a consultation or care package cost at MyStree?",
     answer:
-      "Individual clinician consultation fees are shown transparently before you confirm a slot, starting from ₹600 for clinical nutrition, ₹700 for gynaecology and obstetrics, and ₹900 for dermatology. For ongoing needs, MyStree also offers fixed-price care programmes such as MyStree Care Journey Basic at ₹2,999 covering gynaecologist visits, follicular scans, and nutrition guidance.",
+      "Individual clinician consultation fees are shown transparently before you confirm a slot, starting from ₹600 for clinical nutrition, ₹700 for gynaecology and obstetrics, and ₹900 for dermatology. For ongoing needs, MyStree also offers care packages such as MyStree Care Journey Basic, covering gynaecologist visits, follicular scans and nutrition guidance.",
   },
   {
     id: "ultrasound-same-visit",

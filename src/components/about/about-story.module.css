@@ -38,15 +38,15 @@
 
 .beliefFigure {
   position: relative;
-  /* Matches the source frame: both subjects sit near the edges, so anything
-     narrower than 3:2 clips one of them out of the shot. */
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 5;
+  max-height: 600px;
   overflow: hidden;
+  border-radius: 16px;
 }
 
 .beliefImage {
   object-fit: cover;
-  object-position: center;
+  object-position: center 20%;
 }
 
 .beliefCopy {
@@ -193,6 +193,7 @@
 
 .philosophyImage {
   object-fit: cover;
+  object-position: center 18%;
   /* Incoming frame settles from a clipped, slightly scaled state. */
   clip-path: inset(10% 0 0 0);
   opacity: 0;

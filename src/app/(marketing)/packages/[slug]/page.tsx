@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // search and ad crawlers from indexing this page.
     ...(isMtp ? { robots: { index: false, follow: false, noarchive: true } } : {}),
     openGraph: {
-      title: `${pkg.name}: ${pkg.priceDisplay}${pkg.priceNote ? ` ${pkg.priceNote}` : ""} | MyStree, Indiranagar`,
+      title: `${pkg.name} | MyStree, Indiranagar`,
       description: pkg.metaDescription,
       url,
       type: "website",
@@ -102,14 +102,15 @@ function structuredData(pkg: CarePackage) {
         serviceType: pkg.schema.serviceType,
         provider: { "@id": CLINIC_ID },
         areaServed: { "@type": "City", name: clinic.city, containsPlace: { "@type": "Place", name: clinic.locality } },
+        // No price in the Offer: package fees are not published (user
+        // instruction, 3 Dec 2026), and Google requires structured-data
+        // prices to match the page.
         offers: {
           "@type": "Offer",
-          price: String(pkg.price),
-          priceCurrency: "INR",
           availability: "https://schema.org/InStock",
           url,
           seller: { "@id": CLINIC_ID },
-          description: [pkg.priceNote, ...pkg.terms].filter(Boolean).join(". "),
+          description: pkg.terms.join(" "),
         },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -273,12 +274,12 @@ export default async function PackagePage({ params }: Props) {
 
       <div className={s.body}>
         <div className={s.bodyInner}>
-          <aside className={s.side} aria-label="Price and booking">
+          <aside className={s.side} aria-label="Package and booking">
             <div className={s.priceCard}>
-              <p className={s.priceRow}>
-                <span className={s.price}>{pkg.priceDisplay}</span>
-                {pkg.priceNote ? <span className={s.priceNote}>{pkg.priceNote}</span> : null}
-              </p>
+              {/* No price (user instruction, 3 Dec 2026): the card leads with
+                  the package name and what it is for. */}
+              <p className={s.cardEyebrow}>What&apos;s included</p>
+              <p className={s.priceCardName}>{pkg.name}</p>
               <p className={s.priceFor}>{pkg.priceFor}</p>
               <ul className={s.covers}>
                 {pkg.items.map((item) => (

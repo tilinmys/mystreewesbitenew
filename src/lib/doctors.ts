@@ -161,30 +161,6 @@ export const seedDoctors: readonly Doctor[] = [
     ],
   },
   {
-    slug: "dr-chaitra-nayak",
-    category: "Reproductive Medicine",
-    name: "Dr. Chaitra Nayak",
-    title: "Reproductive Endocrinologist & Gynaecologist",
-    specialty: "Fertility",
-    image: "/DrChaitraNayak.webp",
-    bio: "Dr. Chaitra Nayak is a reproductive endocrinologist and gynaecologist who consults at MyStree. She is the founder of Kalpa Clinic, and her clinical work covers PCOS, endometriosis and fertility evaluation.",
-    credentials: ["MBBS, MS (OBG), FNB (Reproductive Medicine), Fellowship in Reproductive Medicine", "24 years experience"],
-    languages: ["English", "Hindi", "Kannada", "Tamil"],
-    bookingUrl: "https://my-stree.com/booking/appointment/4",
-    stories: [
-      {
-        heading: "An early passion",
-        quote:
-          "Over 24 years in reproductive medicine, my focus has been hormonal conditions such as PCOS, and making sure women who felt unheard have their questions answered.",
-      },
-      {
-        heading: "Her clinical philosophy",
-        quote:
-          "Reproductive medicine needs careful evidence and patience. Insulin resistance, ovulation and metabolic health are assessed step by step, and the options are explained plainly.",
-      },
-    ],
-  },
-  {
     slug: "dr-jasmine-flora",
     category: "Physiotherapy",
     name: "Dr. Jasmine Flora",

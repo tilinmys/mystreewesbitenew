@@ -1,10 +1,9 @@
 "use client";
 
-import type React from "react";
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, Clock } from "lucide-react";
+import { CalendarDays, Stethoscope } from "lucide-react";
 
 import type { BookingDoctor, NextSlot } from "@/lib/booking";
 import { useLiveAvailabilityById } from "@/lib/use-live-availability";
@@ -42,75 +41,59 @@ export function ServiceSpecialistsGrid({
 
   const { slots, isSyncing } = useLiveAvailabilityById(doctorIds, initialSlots);
 
-  const colCount = Math.min(rows.length, 4);
+  const count = Math.min(rows.length, 4);
 
   return (
-    <ul
-      className={styles.cards}
-      data-count={colCount}
-      style={{ "--cols": colCount } as React.CSSProperties}
-    >
+    <ul className={styles.cards} data-count={count}>
       {rows.map(({ entry, doctor }) => {
         const slot = slots[doctor.id] ?? null;
-        const expShort = doctor.experienceYears
-          ? doctor.experienceYears.replace(/\byears\b/i, "yrs exp")
-          : null;
-        const focusText = entry.focus.join(" · ");
-        const availabilityLabel = slot
-          ? slot.dayLabel === "Today"
-            ? "Available today"
-            : "Next available"
+        const isVideo = slot?.mode === "online";
+        const modeLabel = isVideo ? "Video" : "In clinic";
+        const slotText = slot
+          ? `${slot.dayLabel}, ${slot.time}`
           : isSyncing
-            ? "Checking slots"
-            : "Online booking";
+            ? "Checking times"
+            : "See all timings";
+        const portrait = doctor.imageUrl ? (
+          <Image
+            src={doctor.imageUrl}
+            alt={`Portrait of ${doctor.name}`}
+            fill
+            sizes="(max-width: 639px) 112px, 160px"
+            loading="lazy"
+            decoding="async"
+            className={styles.portraitImage}
+          />
+        ) : (
+          <span className={styles.monogram} aria-hidden="true">
+            {initialsOf(doctor.name)}
+          </span>
+        );
 
         return (
           <li key={doctor.id} className={styles.card}>
-            <div className={styles.profileRow}>
+            {/* Zone 1, white: portrait and who she is. */}
+            <div className={styles.top}>
               {entry.profileHref ? (
                 <Link
                   href={entry.profileHref}
                   className={styles.portrait}
                   aria-label={`View profile of ${doctor.name}`}
                 >
-                  {doctor.imageUrl ? (
-                    <Image
-                      src={doctor.imageUrl}
-                      alt={`Portrait of ${doctor.name}`}
-                      fill
-                      sizes="72px"
-                      loading="lazy"
-                      decoding="async"
-                      className={styles.portraitImage}
-                    />
-                  ) : (
-                    <span className={styles.monogram} aria-hidden="true">
-                      {initialsOf(doctor.name)}
-                    </span>
-                  )}
+                  {portrait}
+                  <span className={styles.portraitBar} aria-hidden="true">
+                    View profile
+                  </span>
                 </Link>
               ) : (
-                <div className={styles.portrait}>
-                  {doctor.imageUrl ? (
-                    <Image
-                      src={doctor.imageUrl}
-                      alt={`Portrait of ${doctor.name}`}
-                      fill
-                      sizes="72px"
-                      loading="lazy"
-                      decoding="async"
-                      className={styles.portraitImage}
-                    />
-                  ) : (
-                    <span className={styles.monogram} aria-hidden="true">
-                      {initialsOf(doctor.name)}
-                    </span>
-                  )}
-                </div>
+                <div className={styles.portrait}>{portrait}</div>
               )}
 
-              <div className={styles.profileMeta}>
-                <span className={styles.specialtyLabel}>{entry.tag}</span>
+              <div className={styles.info}>
+                <span className={styles.badge}>
+                  <Stethoscope size={14} strokeWidth={1.8} aria-hidden="true" />
+                  {entry.tag}
+                </span>
                 <h3 className={styles.name}>
                   {entry.profileHref ? (
                     <Link href={entry.profileHref} className={styles.nameLink}>
@@ -120,56 +103,58 @@ export function ServiceSpecialistsGrid({
                     doctor.name
                   )}
                 </h3>
-              </div>
-            </div>
-
-            <div className={styles.feeExpRow}>
-              <p className={styles.feeLine}>
-                {doctor.fee > 0 ? (
-                  <>
-                    <span className={styles.feeAmount}>₹{doctor.fee.toLocaleString("en-IN")}</span>
-                    <span className={styles.feeDuration}>/ {doctor.durationMinutes} min</span>
-                  </>
-                ) : (
-                  <span className={styles.feeDuration}>{doctor.durationMinutes} min visit</span>
-                )}
-              </p>
-              {expShort ? <span className={styles.expTag}>{expShort}</span> : null}
-            </div>
-
-            {focusText ? <p className={styles.focusLine}>{focusText}</p> : null}
-
-            <div className={styles.slotSection}>
-              <div className={styles.slotHeader}>
-                <span className={styles.slotStatus}>
-                  <span className={styles.statusDot} aria-hidden="true" />
-                  <span className={styles.slotTitle}>{availabilityLabel}</span>
-                </span>
-                {slot?.mode ? (
-                  <span className={styles.slotMode}>
-                    {slot.mode === "online" ? "Video" : "In clinic"}
-                  </span>
+                {doctor.experienceYears ? (
+                  <p className={styles.experience}>{doctor.experienceYears} of experience</p>
+                ) : null}
+                <p className={styles.fee}>
+                  <span className={styles.label}>Consultation</span>{" "}
+                  <strong className={styles.feeValue}>
+                    {doctor.fee > 0
+                      ? `₹${doctor.fee.toLocaleString("en-IN")} for ${doctor.durationMinutes} mins`
+                      : `${doctor.durationMinutes} mins`}
+                  </strong>
+                </p>
+                {entry.focus.length ? (
+                  <div className={styles.row}>
+                    <span className={styles.label}>Expertise:</span>
+                    <ul className={styles.chips}>
+                      {entry.focus.map((area) => (
+                        <li key={area} className={styles.chip}>
+                          {area}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {doctor.languages.length ? (
+                  <p className={styles.row}>
+                    <span className={styles.label}>Speaks:</span>
+                    <span className={styles.languages}>{doctor.languages.join(", ")}</span>
+                  </p>
                 ) : null}
               </div>
-
-              <a href={doctor.bookingUrl} className={styles.slotPills}>
-                <span className={styles.slotPill}>
-                  <CalendarDays size={13} strokeWidth={1.9} aria-hidden="true" />
-                  <span>{slot ? slot.dayLabel : isSyncing ? "Loading..." : "Check schedule"}</span>
-                </span>
-                <span className={styles.slotPill}>
-                  <Clock size={13} strokeWidth={1.9} aria-hidden="true" />
-                  <span>{slot ? `${slot.time} IST` : isSyncing ? "Live time" : "All timings"}</span>
-                </span>
-                <span className={styles.srOnly}> for {doctor.name}, on the booking page</span>
-              </a>
             </div>
 
-            <div className={styles.footer}>
-              <a href={doctor.bookingUrl} className={styles.book}>
-                Book Appointment
-                <span className={styles.srOnly}> with {doctor.name}</span>
-              </a>
+            {/* Zone 2, tinted: how and when to see her, and the booking action. */}
+            <div className={styles.bottom}>
+              <span className={styles.mode}>{modeLabel}</span>
+              <div className={styles.bookRow}>
+                <div className={styles.metaItem}>
+                  <span className={styles.metaLabel}>Available in:</span>
+                  <span className={styles.metaValue}>Indiranagar, Bengaluru</span>
+                </div>
+                <div className={styles.metaItem}>
+                  <span className={styles.metaLabel}>Next {isVideo ? "video" : "in-clinic"} slot:</span>
+                  <span className={styles.slot}>
+                    <CalendarDays size={16} strokeWidth={1.8} aria-hidden="true" />
+                    {slotText}
+                  </span>
+                </div>
+                <a href={doctor.bookingUrl} className={styles.book}>
+                  Book
+                  <span className={styles.srOnly}> an appointment with {doctor.name}</span>
+                </a>
+              </div>
             </div>
           </li>
         );

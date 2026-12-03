@@ -263,14 +263,13 @@
   position: relative;
   overflow: hidden;
   border-radius: 14px;
-  /* Ratio reserves the box before decode — no shift as it loads. */
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 5;
   background: color-mix(in srgb, var(--navy-slate) 12%, var(--soft-neutral));
 }
 
 .introImage {
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 18%;
   will-change: transform;
 }
 
@@ -746,6 +745,7 @@
 
 .storyImage {
   object-fit: cover;
+  object-position: center 18%;
 }
 
 .storyNav {

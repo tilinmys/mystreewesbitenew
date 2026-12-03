@@ -107,7 +107,7 @@ export function faqNode(path: string, items: readonly QA[]) {
   };
 }
 
-export function planNode(path: string, plan: { id: string; name: string; description: string; price: string }) {
+export function planNode(path: string, plan: { id: string; name: string; description: string }) {
   return {
     "@type": "Service",
     "@id": `${SITE_URL}${path}#${plan.id}`,
@@ -115,10 +115,9 @@ export function planNode(path: string, plan: { id: string; name: string; descrip
     description: plan.description,
     provider: { "@id": CLINIC_ID },
     areaServed: { "@type": "City", name: clinic.city },
+    // No price: package fees are not published (3 Dec 2026).
     offers: {
       "@type": "Offer",
-      price: plan.price,
-      priceCurrency: "INR",
       availability: "https://schema.org/InStock",
       url: `${SITE_URL}${path}`,
     },

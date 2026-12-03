@@ -4,18 +4,11 @@ import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
 import { ServiceConditions } from "@/components/services/service-conditions";
-import { ServiceFacts } from "@/components/services/service-facts";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
-import { ServiceInsight } from "@/components/services/service-insight";
-import { ServiceModel } from "@/components/services/service-model";
-import { ServiceQuestions } from "@/components/services/service-questions";
-import { ServiceQuote } from "@/components/services/service-quote";
 import { ServiceReading } from "@/components/services/service-reading";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
-import { ServiceStat } from "@/components/services/service-stat";
-import { ServiceSteps } from "@/components/services/service-steps";
 import styles from "@/components/services/service-page.module.css";
 import { getArticles } from "@/lib/cms";
 import { SITE_URL, clinic } from "@/lib/clinic";
@@ -70,82 +63,29 @@ export const metadata: Metadata = {
 };
 
 /*
- * Local questions: what women ask before choosing a menopause doctor in
- * Indiranagar. Repository facts only.
- */
-const LOCAL_QUESTIONS = [
-  {
-    question: "What happens at a menopause consultation at MyStree?",
-    answer:
-      "Your gynaecologist goes through your periods, symptoms, sleep, mood, medical and family history and current medicines, checks your blood pressure and weight, and advises which tests, if any, you need. You leave with a plan that may include lifestyle and nutrition changes and other treatment options, and a date to review how it is working.",
-  },
-  {
-    question: "Do I need blood tests before my first visit?",
-    answer:
-      "No. Bring any recent reports you already have, such as thyroid, blood sugar, cholesterol, vitamin D, a pap smear, mammogram or bone density scan. Your doctor will advise which tests are useful for you rather than ordering a fixed panel.",
-  },
-  {
-    question: "Who will I see for menopause care?",
-    answer:
-      "Menopause care is led by gynaecologists Dr. Smitha A.P and Dr. Surbhi Sinha, with nutritionist Priyanka Savina for weight, diet and bone health, and women's health physiotherapist Dr. Jasmine Flora for pelvic floor, bladder and joint concerns.",
-  },
-  {
-    question: "Which symptoms after menopause need urgent attention?",
-    answer:
-      "Any vaginal bleeding a year or more after your last period should be checked promptly, as should a new breast lump. Chest pain, sudden breathlessness or one-sided weakness need the nearest hospital emergency department straight away. For non-urgent questions, call or message the clinic on +91 63665 73772.",
-  },
-  {
-    question: "Where is MyStree in Indiranagar?",
-    answer:
-      "MyStree is at No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008, a short distance from 100 Feet Road and easy to reach from Domlur, Jeevan Bhima Nagar, HAL, Koramangala and Old Airport Road. Book online or message the care team on WhatsApp at +91 63665 73772.",
-  },
-] as const;
-
-/*
- * FAQ: the menopause questions women search, answered to current guidance
- * (Indian Menopause Society; IMS 2016 and NAMS 2022 hormone therapy
- * statements; NICE NG23, 2024; FSRH on contraception).
+ * Four high-intent local and clinical menopause FAQs (Indian Menopause Society,
+ * NICE NG23, FSRH) with strict JSON-LD parity.
  */
 const MENOPAUSE_FAQS = [
   {
-    question: "What is the average age of menopause in India?",
+    question: "What happens at a menopause consultation in Indiranagar, and do I need tests first?",
     answer:
-      "Menopause is usually recognised when you have had no period for 12 months in a row, though hormonal contraception or some treatments can hide this, so your doctor will look at your whole history. Indian women reach it at an average age of about 46 to 47, a few years earlier than women in Western countries. Menopause before 40 is called premature menopause (premature ovarian insufficiency), and before 45 early menopause; both need a doctor's assessment.",
+      "Your gynaecologist reviews your periods, hot flushes, sleep, mood, blood pressure, weight and family history at our 13th Main Road clinic, alongside nutrition and pelvic physiotherapy support if needed. Bring any recent thyroid, sugar, vitamin D, mammogram or DEXA reports; blood tests are only ordered if needed.",
   },
   {
-    question: "What are the first signs of perimenopause?",
+    question: "What is the average age of menopause in India, and what are early perimenopause signs?",
     answer:
-      "Perimenopause usually begins in your 40s and can last four to ten years. Early signs include periods that become irregular, heavier or closer together, hot flushes and night sweats, poor sleep, mood changes or anxiety, brain fog, joint aches, vaginal dryness and lower libido. You can still get pregnant during perimenopause.",
+      "Menopause (12 consecutive months without a period) occurs at an average age of 46 to 47 in Indian women. Perimenopause often starts in the 40s with irregular or heavier cycles, hot flushes, night sweats, disrupted sleep, mood shifts, brain fog, joint aches and vaginal dryness.",
   },
   {
-    question: "What treatment options are there for menopause symptoms?",
+    question: "What hormonal and non-hormonal treatments help menopause symptoms?",
     answer:
-      "Options range from lifestyle and nutrition changes to medical treatments, some with hormones and some without. Every treatment has benefits and risks that depend on your age, health and family history, so your gynaecologist reviews these with you and explains each option before you decide.",
+      "Options range from nutrition, regular strength exercise, CBT and local vaginal moisturisers or pelvic floor physiotherapy to hormonal or non-hormonal medicines. Your gynaecologist weighs the benefits and risks against your age, health and family history before recommending a plan.",
   },
   {
-    question: "Are there non-hormonal treatments for hot flushes?",
+    question: "When should I get a bone density (DEXA) scan, and which symptoms need urgent care?",
     answer:
-      "Yes. Cognitive behavioural therapy and changes such as regular exercise, weight management, limiting alcohol and caffeine and keeping the bedroom cool help many women, and your gynaecologist can explain non-hormonal medical options for women who cannot or prefer not to take hormones.",
-  },
-  {
-    question: "Which blood tests are done for menopause?",
-    answer:
-      "Over 45, menopause is usually diagnosed from your symptoms and periods, without a hormone test. FSH and other hormone levels are useful if you are under 45 or symptoms are unclear. Thyroid function, blood sugar, cholesterol, vitamin D and a blood count are often checked because they can cause similar symptoms or matter more after menopause.",
-  },
-  {
-    question: "When should I have a bone density (DEXA) scan?",
-    answer:
-      "A DEXA scan is recommended for women from 65, and earlier after menopause if you have risk factors such as early menopause, low body weight, smoking, long-term steroid use, a previous fracture or a parent who broke a hip. Calcium, vitamin D, protein and weight-bearing exercise all help protect bones.",
-  },
-  {
-    question: "What helps vaginal dryness and painful sex after menopause?",
-    answer:
-      "Vaginal moisturisers and lubricants help many women, and your gynaecologist can explain treatments that act locally. Pelvic floor physiotherapy also helps with pain, bladder leaks and urgency.",
-  },
-  {
-    question: "Do I still need contraception in perimenopause?",
-    answer:
-      "Yes. Continue contraception until you have had no periods for two years if you are under 50, or for one year if you are over 50. Your doctor can suggest a method that also helps heavy or irregular bleeding.",
+      "A DEXA scan is recommended from age 65, or earlier with risk factors such as early menopause, low body weight, steroid use or fracture history. Seek prompt evaluation for any vaginal bleeding 12 months after your last period or a new breast lump; continue contraception for 1 to 2 years after periods stop.",
   },
 ] as const;
 
@@ -198,7 +138,7 @@ function generateStructuredData() {
           containsPlace: { "@type": "Place", name: clinic.locality },
         },
       },
-      faqNode(PAGE_PATH, [...MENOPAUSE_FAQS, ...LOCAL_QUESTIONS]),
+      faqNode(PAGE_PATH, MENOPAUSE_FAQS),
       breadcrumbNode(PAGE_PATH, "Menopause Clinic"),
     ],
   };
@@ -280,36 +220,6 @@ export default async function MenopausePage() {
         cta={{ label: "Book a menopause consultation", href: "/book" }}
       />
 
-      <ServiceSteps
-        image={{ src: "/images/services/pages/morning-walk-women-in-their-fifties-bengaluru.webp", alt: "Two women in their fifties on a morning walk in a neighbourhood park" }}
-        headingId="menopause-steps-heading"
-        heading="How your menopause care works"
-        steps={[
-          {
-            title: "Listen",
-            text: "A full history of your periods, symptoms, sleep, mood and family health.",
-          },
-          {
-            title: "Assess",
-            text: "Only the tests you need: thyroid, sugar, cholesterol, vitamin D, bone density.",
-          },
-          {
-            title: "Plan",
-            text: "Lifestyle, nutrition and treatment options, chosen with you.",
-          },
-          {
-            title: "Review",
-            text: "A follow-up at about three months, then yearly checks for bone and heart health.",
-          },
-        ]}
-        cta={{ label: "Book a menopause consultation", href: "/book" }}
-      />
-
-      <ServiceQuote
-        quote="Every woman's body and circumstances are different, and her care should be explained and planned with that in mind."
-        name="Dr. Surbhi Sinha"
-      />
-
       <ServiceFit
         headingId="menopause-fit-heading"
         heading="Our menopause care is right for you if you have"
@@ -319,50 +229,6 @@ export default async function MenopausePage() {
           { icon: "conversation", label: "Questions about treatment options that need a proper conversation, not a quick yes or no" },
           { icon: "monitor", label: "Concerns about bone, heart, weight or pelvic health after menopause" },
         ]}
-      />
-
-      <ServiceInsight
-        image={{ src: "/images/services/pages/night-sweats-hot-flushes-perimenopause.webp", alt: "A woman awake at night fanning herself by an open window" }}
-        headingId="menopause-insight-heading"
-        heading="Why menopause symptoms are often missed"
-        body="Perimenopause can begin years before periods stop, and its symptoms are easily put down to stress, thyroid trouble or simply getting older."
-        points={[
-          "Anxiety, poor sleep and brain fog are often treated on their own, without asking about periods",
-          "Treatment options are not always discussed in full, with your own risks and benefits weighed",
-          "Bone, heart and pelvic health change quietly after menopause and deserve a plan before problems appear",
-        ]}
-      />
-
-      <ServiceModel
-        headingId="menopause-model-heading"
-        heading="A physician-led approach to menopause"
-        body="Menopause care at MyStree is led by gynaecologists Dr. Smitha A.P and Dr. Surbhi Sinha, with nutritionist Priyanka Savina and pelvic physiotherapist Dr. Jasmine Flora. Your symptoms, history and test results are reviewed together, and every option, hormonal or not, is explained so the decision is yours."
-        link={{ label: "Meet our doctors", href: "/doctors" }}
-      />
-
-      <ServiceStat
-        headingId="menopause-stat-heading"
-        heading="Menopause care that treats the whole of you, not one symptom."
-        figure="23 years"
-        caption="of experience in obstetrics and gynaecology behind Dr. Smitha A.P's care."
-      />
-
-      <ServiceFacts
-        headingId="menopause-facts-heading"
-        eyebrow="At a glance"
-        heading="What menopause care at MyStree is built on"
-        facts={[
-          { figure: "12 months", label: "without a period confirms menopause; our care starts earlier, in perimenopause" },
-          { figure: "4", label: "clinicians in one clinic: gynaecology, nutrition and pelvic physiotherapy" },
-          { figure: "Mon–Sat", label: "9 am to 8 pm at the Indiranagar clinic" },
-        ]}
-      />
-
-      <ServiceQuestions
-        image={{ src: "/images/services/pages/friends-sharing-filter-coffee-bengaluru.webp", alt: "Two women in their fifties sharing filter coffee outside a darshini" }}
-        headingId="menopause-questions-heading"
-        heading="Menopause care in Indiranagar"
-        questions={LOCAL_QUESTIONS}
       />
 
       <ServiceFaq

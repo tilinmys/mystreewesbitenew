@@ -2963,3 +2963,164 @@ Files:
   - Removed the 4 glass bottom cards from `HomeHero` (`home-hero.tsx`, `home-hero.module.css`), enlarged the centered Fraunces `400` display headline (`clamp(2.85rem, min(6vw, 9.2svh), 5.65rem)`), added a concise supporting line, and calibrated `.stage` to `calc(100svh - 120px)` desktop / `calc(100svh - 94px)` mobile so the full hero always fits without clipping.
   - Rebuilt `HomeServicesRow` (`home-services-row.tsx`, `home-services-row.module.css`) inside a Pure White (`#FFFFFF`) outer frame with two color-harmonized editorial bands: **Band 1** on Luminous MyStree Rose-Burgundy (`#8E1B3A -> #6E0D28`) framing 6 Polaroid-style white-mat cards (`3×2` desktop, `2×3` tablet & mobile) with concise copy and circular Burgundy arrow badges; **Band 2** on Warm Blush-Alabaster (`#F4ECEE`) framing 4 supporting specialty cards (`4-col` desktop, `2×2` tablet, stacked mobile) with guide arrows.
   - Compacted `HomePackages` (`home-packages.module.css`) to `16:10` `object-fit: contain` artwork frames on `#FCF8F8` and tightened card spacing (`~335px` height on desktop) while preserving exact root typography and 4-zone alignment.
+
+## 02 Dec 2026: Full-Clarity Architectural Rose-Stone ServiceHero & Authentic Clinic Photography
+
+- **Centered Editorial ServiceHero Architecture (`service-hero.tsx`, `service-hero.module.css`):**
+  - Scoped to `<ServiceHero>` on all 11 `/services/*` and `/clinics/pcos` routes: removed the `.bgScrim` translucent overlay layer and whitish `#FFF7F9` radial washes, grounding the section on solid tonal Warm Rose-Stone (`linear-gradient(180deg, #E4D5D9 0%, #E9DCDE 56%, #EDE2E4 100%)`).
+  - Centered `Fraunces 400` (`opsz 144`, `#5C0017`) display headings (`max-width: 22ch`), centered `Plus Jakarta Sans 400` (`#3E1E26`) leads, solid `#800020` primary CTA, and transparent hairline `#5C0017` secondary pill flow cleanly above the `4:3` editorial illustrations attached directly into the background stage at `opacity: 1` via `mix-blend-mode: multiply` across `1440×900`, `1280×720`, and `390×844`.
+- **Streamlined Service Page Section Cadence & Improved 4-Stop Color System (`service-page.module.css`, `service-*.module.css`):**
+  - Removed the six middle sections (`ServiceSteps`, `ServiceQuote`, `ServiceInsight`, `ServiceModel`, `ServiceStat`, `ServiceFacts`) across all 11 `/services/*` and `/clinics/pcos` routes.
+  - Replaced near-white `--svc-mist` (`#F8F5F5`) alternation with Soft Rose-Linen (`#F5ECEF`) and `#E5D6DB` / `#DED0D5` hairline rules so every remaining section alternates with crisp visual contrast across all four template structures: Warm Rose-Stone (`Hero`) → Crisp White (`Specialists`) → Soft Rose-Linen (`Conditions`) → White (`Fit` / `Plan`) → Soft Rose-Linen (`Faq` [or White after `Plan`]) → Velvet Burgundy (`Ask #661026 -> #470818`) → White (`Reading`, when present) → Soft Rose-Linen (`Closing` with crisp `#FFFFFF` Explore pills and inset Velvet Burgundy `#72102A -> #490718` panel) → SiteFooter (`#692B43`).
+- **Authentic Indiranagar Clinic Photography (`about-team.tsx`, `home-images.ts`):**
+  - Replaced placeholder slots in `AboutTeam` (`/about`), `HomeJourney` (`journeyConsult`, `journeySupport`), and `ClinicTourModal` (`tourConsultation`) with converted WebP photography from the Indiranagar clinic (`mystree-founders-reception.webp`, `mystree-doctor-desk-portrait.webp`, `mystree-founders-doorway.webp`, `mystree-consultation-room-indiranagar.webp`).
+
+## 03 Dec 2026: home package cards without prices (`HomePackages`, user request)
+
+- Removed the price and price-scope line from the four cards in `home-packages-view.tsx`. Prices stay on each `/packages/[slug]` page (and its Offer schema); the home page shows none.
+- In its place: a **Best for** line, set off by a `--border-subtle` hairline. The label is JetBrains Mono 500, uppercase, `--type-metadata-tag` (phone `--type-micro`), `--palette-burgundy`. The text is Plus Jakarta Sans 500, `--type-ui` (phone `--type-caption`), `--palette-oxblood`, `letter-spacing: 0`, `text-wrap: wrap` (overrides the global `pretty`, which broke short lines early). Label tracking matches the site eyebrow (0.18em).
+- Best for copy is one line per card from 1100px up, so the hairlines align on one row: "Starting to try for a baby", "Fertility and whole body care", "Guided eating for 3 months", "IUD fitting with follow up care". **No hyphens or dashes in card copy.** Keep any new line to 30 characters or fewer, or it wraps at 1100px and the row misaligns.
+- Card typography moved onto the ladder: title Plus Jakarta Sans 600 (was 700) at `--type-lead` (phone `--type-body-lg`); bullets `--type-ui` / 1.5 (phone `--type-caption`), with burgundy-tint dots. CTA reads "View package", at least 44px tall.
+- Curtain heading changed from "All 4 fixed-price care programmes" to "Our 4 care programmes".
+
+## 03 Dec 2026: About opening band (`AboutMeet` on `/about`), section exception
+
+Replaces `AboutIntro` as Section 01 (the component stays in `components/about/`, unused). Composition from the user's reference (split band: copy panel left, clinic photograph right). The reference's navy and yellow were **not** used; MyStree tokens only.
+
+- **Panel:** `--palette-velvet` → `--palette-velvet-deep` (`#7A001E → #520014`) at 155°, with a faint `rgb(255 240 244 / 0.09)` radial bloom top left.
+- **Type:** eyebrow "About MyStree" in JetBrains Mono 500, 11px, 0.18em, uppercase, `--svc-on-wine-meta`. `h1` "Meet *MyStree*" on the global h1 contract (Fraunces 400, `--type-display-hero`, 72px at 1536), white, with "MyStree" in true Fraunces italic and `opsz 144`. The lead is Plus Jakarta Sans 400, `--type-lead` desktop / `--type-body-lg` phone, line height 1.65, `--svc-on-wine-soft`, max 34rem (3 lines at 1536). It opens with the entity sentence for search.
+- **Actions:** primary is a white pill with Oxblood `#5C0017` ink (14.3:1), Plus Jakarta Sans 600, 14px, 0.08em uppercase, 52px tall; hover goes to `#FADCE3` with a 2px lift. Secondary is a white underlined text link "Meet our doctors". The focus ring is **white** here (`#FF0040` lacks contrast on burgundy).
+- **Photo:** `/images/about/mystree-clinic-reception-indiranagar.webp`. This is the reception photo Lanczos-upscaled 1.4× (2458×1536 → 3441×2150) with a light unsharp mask, WebP q90. `object-position: 68% 50%` keeps the logo arch and desk in frame.
+- **Layout:** phone and tablet show the copy panel, then a 4:3 (phone) or 16:10 (≥640) photo. From 900px it is a 50 : 50 grid, `min-height: clamp(30rem, 38vw, 38rem)` (26–32rem when the screen is ≤780px tall). The copy's left edge matches the navbar logo at every desktop width: it mirrors the navbar's 82rem container and gutters (`clamp(1rem, 3vw, 2.5rem)`, or `clamp(1rem, 2vw, 1.75rem)` at 1025–1420px), with a 2.5rem gutter below 1025px.
+- **Motion:** the copy rises 14px and the photo settles from scale 1.04. Both run only under `prefers-reduced-motion: no-preference`.
+
+## 03 Dec 2026: About founder band (`AboutFounder` on `/about`), section exception
+
+Section 02, directly after the burgundy `AboutMeet` band. This supersedes the earlier "warm grey band, 645/851 frame" measurements.
+
+- **Colour flow:** burgundy band (S01) → **pure white** ground (S02) holding two tinted cards → white `AboutCare` (S03). The global section hairline is switched off at the top of S02 (it only drew a grey line under the burgundy); spacing separates them. Between S02 and S03 the hairline stays.
+- **Portrait frame:** Rose-Stone `linear-gradient(165deg, #F6ECEF, #EBD9DE)` with a `#EBD9DE` edge. The portrait uses `mix-blend-mode: multiply`, so its pale studio ground takes on the tint. Caption fade is Oxblood (`rgb(92 0 23 / 0.78)` → transparent). The badge is a white frosted pill with burgundy mono text. The play mark is white with a soft halo.
+- **Letter card:** light burgundy blush `#FBF3F5` with a `#F0DDE3` edge. Label is JetBrains Mono 500, uppercase, `--palette-burgundy` (9.9:1). The opening paragraph is a Fraunces pull line in Oxblood (13.1:1) with `opsz 96` forced, because the automatic text cut reads bold at ~20px. Body is Plus Jakarta Sans 400 in `#4A1626` (13.4:1), `--type-body-lg` on phones and `--type-reading` on desktop. The text is **left-aligned** (it was centred). Byline is mono 500 with a `#F0DDE3` rule above it. The Read more / Read less pill is white with a 1.5px burgundy ring and fills burgundy on hover.
+- **Compact grid:** 72rem block (was 80rem), 5 : 7 columns from 900px, a 4:5 frame (1:1 when the screen is ≤800px tall, so the band fits a 1366×768 laptop). The collapsed letter card matches the frame's height. Section padding is `clamp(2.5rem, 2rem + 2.5vw, 4.5rem)`. At 1536×800 the band went from 855px to 703px.
+- **Phones and tablets (<900px):** the frame is a 5:4 crop (16:11 from 640px) with the face lifted (`object-position: center 14%`). The play mark moves to the caption's bottom-right corner and the caption aligns left. The toggle is full width below 480px. No horizontal overflow at 320px.
+- **Motion:** the two cards rise in a staggered sequence using scroll-driven animations (`animation-timeline: view()`). This is progressive: unsupported browsers and reduced-motion visitors see the cards in place.
+- `AboutMeet` on phones below 480px: the primary pill is full width, with the text link centred beneath it.
+
+## 03 Dec 2026: About "Who we are" band (`AboutWho` on `/about`), section exception
+
+Replaces the `AboutCare` concern grid ("Whatever brings you in…") as Section 03. The component stays in `components/about/`, unused. Pattern from the user's reference (copy beside a photo on an offset colour block, framed by a fine bracket line), modernised and mirrored (copy left, photo right) so the page alternates sides after `AboutFounder`.
+
+- **Colour flow on /about:** S01 burgundy band → S02 pure white with rose-stone and blush cards → **S03 Soft Rose-Linen `#F5ECEF`** → S04 white figures band. Each edge is a change of tone, so the global hairline is off at the top of S03.
+- **Block:** velvet burgundy `#7A001E → #520014`, the hero's colour returning as an accent. It is anchored to the photo frame (never behind the caption). On desktop it steps out down and left toward the copy; on phones down and right.
+- **Bracket:** 1px `rgb(92 0 23 / 0.28)` right-and-bottom line around the photo column, running back under the copy (≥900px only).
+- **Type:** eyebrow JetBrains Mono 500, burgundy (9.4:1). `h2` on the global contract, Oxblood, max 20ch (2 lines at 1536). Lead is Plus Jakarta Sans 500, `--type-lead`, Oxblood. Body is 400, `--type-body-lg`, line height 1.7, `#3E1E26` (12.8:1). Facts are a `<dl>` 2×2 (4 across on tablets): `dt` mono `--type-micro` burgundy, `dd` sans 500 `--type-ui` Oxblood, on `rgb(92 0 23 / 0.16)` hairlines. Founder names link to their profiles and the address links to Google Maps (underlined burgundy). The caption is `--type-caption` `--text-muted` (7.3:1).
+- **SEO/AEO/GEO:** answer-first heading; a quotable entity sentence (who, what, where, founded by whom); term/value facts; internal links to both founder profiles; `founder` (Dr. Smitha A.P, Dr. Surbhi Sinha as Person refs) added to the clinic JSON-LD on /about. Facts restate `lib/clinic.ts`, `lib/doctors.ts` and the opening hours in `lib/service-schema.ts`.
+- **Layout:** 7 : 5 grid in a 72rem block from 900px. The photo is 1:1 (6:5 on screens ≤800px tall, where the section padding drops to 3rem so the band fits a 1536×800 screen: 671 of 680px). Phones: photo first (4:3, 16:11 from 640px), then copy. No overflow at 320px.
+- **Motion:** the copy and photo rise in sequence via scroll-driven animations; progressive, and off under reduced motion.
+
+## 03 Dec 2026: About mission, vision and values band (`AboutPurpose` on `/about`), section exception
+
+Replaces the `AboutFigures` tiles (23 years / 7 / Mon–Sat) as Section 04. The component stays exported from `about-team.tsx`, unused; those facts now live in the `AboutWho` facts list. The composition comes from the user's reference (centred serif heading over three equal cards with line icons).
+
+- **Colour flow on /about:** S01 burgundy `#7A001E` → S02 white → S03 rose-linen `#F5ECEF` → **S04 dark burgundy `#561024 → #42091A`** → S05 white team band. The hairline is off on both edges of S04.
+- **Palette judgement ("does it look AI-made?"):** the first draft's gradient ended at near-black `#2E0510`, which read brown and muddy, so the bottom stop keeps red in it. The ground is flat, with no glow or sheen. There are no icon chips or circles. Deep cherry `#9E1B32` (7.9:1 on white) appears only as a 3px rule on each card's top edge, the line icons, the `01 / 02 / 03` mono index and the list markers.
+- **Cards:** pure white, 16 to 20px corners. Icons are lucide `Compass` (mission), `Telescope` (vision) and `HeartHandshake` (values), 28px, stroke 1.35.
+- **Type:** eyebrow JetBrains Mono 500 `#F2C9D2` (10.9:1). `h2` "What guides our care" on the global contract, white (16.3:1), centred. Card titles are Fraunces 400 `--type-title-lg` (`--type-title-md` below 900px), Oxblood, `opsz 72`. Body is Plus Jakarta Sans 400 `--type-body`, `#3E1E26` (14.8:1). Values points are 500.
+- **Order by importance to a patient:** Mission (what she meets in the consulting room), Vision, Values. The mission and vision text is the clinic's own from the old my-stree.com, tightened, in Indian English spelling. The values restate promises already made on the page.
+- **Layout:** three across from 900px in a 72rem block; one column below that, with the icon, title and number on one header line. Heights: 560px at 1536×800, 770px at 768, 824px at 375. No overflow.
+- **Motion:** cards rise in sequence via scroll-driven animations; progressive, and off under reduced motion.
+
+### Revision, 3 Dec 2026: "Who we are" rebuilt to the reference exactly (supersedes the AboutWho entry above)
+
+User instruction: match the reference layout exactly, with no subheadings or facts list beneath. The eyebrow, visible heading, lead, `<dl>` facts and caption were removed. A visually hidden `h2` "Who we are" keeps the outline.
+
+- **Proportions measured from the reference (1900px, 1402px composition) and scaled to a 72rem block:**
+  - Bracket: an L in 1.5px Oxblood `#5C0017`. The vertical line runs down the left from above the photo; the horizontal line runs along the bottom and stops 3.5% short of the right edge.
+  - Photo: 3:2, inset 3.1% from the vertical line and 2.5% below its top.
+  - Block: **flat** Burgundy `#800020` (the reference's yellow), offset 4% left of the photo, 2% below its top and 2% short of its right edge, dropping 15% of the photo's height below it.
+  - Columns: photo 625 : text 670, top-aligned, with the first line lifted by its half-leading so its capitals meet the photo's top edge.
+- **Text:** three plain paragraphs, Plus Jakarta Sans 400 at `clamp(1.0625rem, 0.8rem + 0.45vw, 1.25rem)` (~20px at 1536), line height 1.75, `#3E1E26`, 1.25em between paragraphs. About 95 words, so the text ends level with the block, as in the reference. The founder names are understated links to their profiles and never break across lines.
+- **Ground:** Soft Rose-Linen `#F5ECEF` (unchanged).
+- **Below 900px:** stacked, with the photo capped at 34rem on tablets and a 1.75rem gap. Heights: 643px at 1536×800, 620px at 1366×768, 945px at 768, 925px at 375. No overflow at 320px.
+
+## 03 Dec 2026: About Inquiries removed
+
+`AboutInquiries` (four grey cards: Patient questions, Careers, Partnerships, Media) is no longer rendered on `/about`, at the user's request. The component stays in `components/about/`, unused. `AboutMore` now leads straight into `AboutFinale`.
+
+### Revision, 3 Dec 2026: AboutPurpose numbering removed, one body style
+
+The `01 / 02 / 03` mono index was removed, at the user's request. Mission and vision paragraphs and the values list now share one style: Plus Jakarta Sans 400, `--type-body-lg` (`--type-body` below 900px), line height 1.65, `#3E1E26`, and the same 0.875rem gap under the title (the values list was 500 weight at 1.5 leading). Icons sit in an equal 28px box, so all three titles and all three bodies start on the same line (measured). The values markers are 5px cherry dots centred on the x-height. On phones the header line is icon and title only.
+
+## 03 Dec 2026: About spacing audit and "Learn more" strip
+
+- **One vertical rhythm:** every padded `/about` band (Founder, Who, Purpose, Team, and the bottom of Finale) uses `clamp(3rem, 2rem + 2.5vw, 4.5rem)` top and bottom (70px at 1536). Before the audit these were 70 / 56 / 72 / 94 / 82px. The hero band has none (its panel sets its own padding).
+- **Hairlines:** none on /about now. Every section edge is either a change of tone (burgundy, white, rose-linen, dark burgundy, white) or white space.
+- **`AboutMore` restyled:** the old warm-grey strip (the page's only grey ground) touched the team band and the burgundy doorway with no space, and hairlines ran across the white gutters. It is now a Soft Rose-Linen `#F5ECEF` strip at the doorway's 87rem width with 1.25rem corners, 1rem above `AboutFinale`, whose stage now has matching 1.25rem corners, so the two read as one pair. Content: a JetBrains Mono "Keep exploring" eyebrow (burgundy) over a Fraunces 400 line "Learn more about MyStree" (Oxblood, `opsz 96`), and an outlined pill "How MyStree works →" (white with a 1.5px burgundy ring, which fills burgundy on hover, plus a lucide arrow) linking to `/#how-it-works`. Phones (<640px): both strip and doorway run edge to edge with square corners, and the pill is full width below 480px.
+
+## 03 Dec 2026: ServiceHero illustration as a tonal print, type on the ladder (all `/services/*` and `/clinics/pcos`)
+
+Supersedes the "illustration at opacity 1" note of 2 Dec 2026.
+
+- **Illustration:** the images carry their own off-palette blocks (lilac, saturated pink, sage). On `.bgImage` they are now `filter: grayscale(0.75) contrast(1.04)`, and on `.bgMedia` `opacity: 0.62` with `mix-blend-mode: multiply` on the Rose-Stone gradient. Every figure takes the ground's rose as its ink, as one tonal drawing in the brand palette; 25% of the colour is kept so the figures still read as people. A two-gradient mask (intersected) dissolves the top 22%, the bottom 14% and 14% of each side, so no image edge or floor line ever stops abruptly. The element stays in normal flow, so long leads never overlap a figure. It is wider (52rem phone and tablet, 56rem desktop) and tucked 1.5 to 2rem under the actions.
+- **Headline:** Fraunces 400, Oxblood, `clamp(2rem, 1.35rem + 2.6vw, 3.25rem)` (32 → 52px, the display-title range), `opsz 144`, `SOFT 50`. Tracking opened from -0.025em to **-0.012em** (the display cut is already condensed, so the letters were touching). Line height 1.1, max 21ch. Contrast 10.1:1 on the ground.
+- **Lead:** `--type-body-lg` on phones, `--type-lead` from 640px (was a one-off clamp), line height 1.6, `#3E1E26` (11.1:1).
+- **Actions:** the secondary pill is `--type-ui` 600 with 0.01em tracking. Both pills are `--type-body` on desktop (was 0.94rem).
+- **Fit:** the hero ends at 756px on 1536×800 and at 729px on 1366×768. No overflow at 375px.
+
+## 03 Dec 2026: ServiceSpecialists reference card (all `/services/*` and `/clinics/pcos`)
+
+Supersedes the specialist card v1–v3 and the "architectural white booking card" notes for **service pages**. `HomeTeam` is unchanged. Built to the user's reference card (two zones, portrait left); its brand colours and rounded display face are **not** copied.
+
+- **Zone 1 (white):**
+  - **Portrait:** a 3:4 frame (`#F3E6EA` ground, 8px corners), with a "View profile" bar along its foot (Oxblood at 86%, white Plus Jakarta Sans 600, uppercase, 0.14em) when the clinician has a site profile.
+  - **Specialty pill:** `#FBEFF2` with burgundy ink and a lucide `Stethoscope` icon (the reference's teal pill).
+  - **Name:** Plus Jakarta Sans 600, Oxblood (the reference's olive).
+  - **Lines below the name:** "N years of experience", then "Consultation **₹700 for 15 mins**" (a muted label, then a bold tabular value), then "Expertise:" with `#F5EEF0` chips and "Speaks:" with the languages. Each is led by a muted `#5C484D` label, and a label never sits alone on its line.
+- **Zone 2 (`#F8F5F5`):**
+  - **Mode chip:** outlined burgundy, "In clinic" or "Video" from the live slot (the reference's "In-person").
+  - **Location:** "Available in: **Indiranagar, Bengaluru**".
+  - **Next slot:** "Next in-clinic/video slot:" with a calendar icon and the live day and time in deep cherry `#9E1B32` (the reference's orange).
+  - **Book button:** a large Oxblood pill "BOOK" (uppercase, 0.12em; burgundy on hover).
+- **Left out:** the reference's orange arc. The booking photos are opaque squares with light backgrounds, so an arc would be hidden or, if blended through, would tint the white coats.
+- **Grid:** 1 card is a centred 48rem card. 2 to 4 cards make two columns from 1100px (4 is a 2 × 2), and an odd last card centres (3 is 2 + 1). Below 1100px it is one column (cards max 48rem). Card heights: 372–394px at 1366, 393px at 768, 388–457px at 375.
+- **Phones (<480px):** the badge, name, experience and fee sit beside a 5.75rem portrait; Expertise and Speaks run the full card width beneath. "View profile" stays on one line. The BOOK pill is full width below the location and slot pair. No overflow at 320px.
+
+## 03 Dec 2026: ServiceFit icons v3, the duotone set (all `/services/*` and `/clinics/pcos`)
+
+Supersedes the v2 "fine line" set (1.1 stroke on a 64 grid, drawn small and abstract; too faint to read and too cryptic to mean anything at a glance).
+
+- **Set:** 12 icons in `service-fit-icons.tsx`, same names so no page changed: `cycle` (cycle arrow round a drop), `uterus` (uterus, tubes and ovaries, scaled 1.12 for optical balance), `seedling`, `branch` (leafy branch letting a leaf fall), `calendar` (with a heart), `embryo-lens`, `ovary` (with follicles), `frozen-egg` (with a snowflake), `conversation` (two bubbles), `mind` (head in profile holding a heart), `monitor` (heart with a pulse), `pregnancy` (profile with a rose bump).
+- **Drawing rules:** 48-unit grid inside a 4-unit margin; one 1.6 stroke with round caps and joins in `currentColor` (`--twilight-wine` `#800020`); one soft accent shape under the line work, filled `--fit-accent` `#F3D5DD`. No second ink colour. Line elements keep `pathLength={1}` for LINE DRAW.
+- **Badge:** a white disc (4.5rem phone, 4.75rem tablet, up to 5.5rem desktop) with a 1px `#EBD3DA` inset ring and a soft burgundy shadow. The icon fills 62%. It reads on both the white and the rose-linen `#F5ECEF` fit grounds.
+
+## 03 Dec 2026: no package prices anywhere (user instruction, site-wide rule)
+
+**No package fee may appear on any page, metadata, structured data, chat reply or agent file.** This covers Hormonal IUD Care, MTP Care, Care Journey Basic and Bloom, and Nutrition Care. Doctor consultation fees on booking cards are not packages and are unaffected.
+
+- **`lib/packages.ts`:** `price`, `priceDisplay` and `priceNote` stay as internal records only (a header comment says so) and are rendered nowhere. Every `metaTitle`, `metaDescription` and `leadStrong`, the "Price" fact (now "Package"), the ₹ stats (replaced with facts from the same package: fitting time, CBC test, nutrition consultation, consultation count), the "How much does … cost?" FAQs (now "What does … include?"), and the Basic/Bloom comparisons were rewritten without figures.
+- **`/packages/[slug]`:** the price card leads with a JetBrains Mono "What's included" eyebrow and the package name in Fraunces 400 (`.priceCardName`, Oxblood, `--type-title-md`, `opsz 72`). The OG title no longer carries a price. The JSON-LD `Offer` has no `price` or `priceCurrency`.
+- **`ServicePlan` (OB-GYN page):** the price props were removed. The card's foot shows the appointment count summed from its own items ("6 appointments in one plan"). `planNode()` no longer takes or emits a price. Copy "at one price" became "together in one plan", and the FAQ mention of the Basic price was removed.
+- **Elsewhere:** the chat assistant's package list (`ChatPackage` has no price field), the home FAQ answer, `llms.txt` and the agent search/Markdown (no price lines or price tags; the heading is now "Care Packages") all show no price.
+- Verified by fetching all five package pages, `/`, the OB-GYN page, `/llms.txt` and agent Markdown: no package figure and no `"price":` in any response.
+
+### Revision, 3 Dec 2026: ServiceHero illustration moved into the background (supersedes the "normal flow" note above)
+
+- **Layout:** the hero is a first-screen band, `min-height: clamp(30rem, calc(100svh - 9rem), 44rem)` (9rem is the announcement strip plus the navbar, leaving a ~24px peek of the next section's curtain), with the copy centred vertically and horizontally. It ends at 776px on 1536×800 and 744px on 1366×768. Copy padding is 3–4.5rem top and bottom.
+- **Illustration:** `.bgMedia` is an absolute layer (`inset: 0`, `z-index: 0`), `object-fit: contain`, anchored bottom-centre, so the figures frame the copy. Same tonal treatment (`grayscale(0.75)`, multiply on Rose-Stone) at **0.3** opacity, with a radial mask (`ellipse 62% 78%` on phones and tablets, `48% 82%` on desktop) dissolving every edge.
+- **Legibility veil:** `.inner::before` is a radial glow of the ground colour (`rgb(233 220 223 / 0.88)` → transparent) behind the copy. The lead measures 10.5:1 on it.
+- **Phones (<640px):** copy first at the top; the drawing gets its own band beneath it (bottom padding `min(64vw, 15rem)`, opacity 0.4, a vertical mask), never behind a button. Hero is ~605px at 375. No overflow.
+
+### Revision, 3 Dec 2026: ServiceHero copy kept clear of the drawing
+
+- **Mask hole:** `.bgMedia` now carries two intersected masks. The outer ellipse (`62% 78%` on phones and tablets, `50% 84%` on desktop) dissolves the image's edges; the inner `radial-gradient(ellipse 30% 34% at 50% 44%, transparent 45%, #000 100%)` cuts a soft hole where the copy sits. No line of any drawing runs through a letter. This fixed the nutrition drawing (a close crop with both figures and the meal chart behind the headline) and the PCOS figure behind its heading.
+- **Opacity and veil:** opacity is 0.26 (was 0.3). The legibility veil is now `rgb(233 220 223 / 0.94)` → `0.75` → transparent.
+- **Secondary pill:** `rgb(255 255 255 / 0.72)` with `backdrop-filter: blur(6px)` instead of transparent, so drawing lines never show behind its label.
+- Phones keep their copy-first layout with the drawing in its own band beneath (single vertical mask, unchanged).
+
+### Revision, 3 Dec 2026: ServiceHero "cloud" removed (supersedes the mask-hole and veil notes above)
+
+The radial legibility veil behind the copy and the soft mask hole together read as a hazy cloud over the drawing, and the frosted secondary pill added a blur patch. All three were removed.
+
+- **Legibility now comes from an even, light print, not local effects.** The drawing is `grayscale(0.8)` only, multiplied onto Rose-Stone at **0.17** opacity (phones 0.4, where the drawing has its own band below the copy). Every line fades by the same amount. The illustrations' ground is pure white (measured), which multiply makes invisible, so no image edge shows. Faint vertical lines near the bottom are the figures' own outlines, not a box. Lowering contrast was rejected because it greys the ground.
+- **Mask:** edges only. A radial ellipse (`62% 78%` on phones and tablets, `34% 80%` from 1024px) is intersected with a vertical fade (`transparent 4%, #000 26%, #000 72%, transparent 98%`). No hole.
+- **Secondary pill:** solid `#FFFFFF` (no transparency, no backdrop blur).

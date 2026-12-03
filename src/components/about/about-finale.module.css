@@ -12,8 +12,13 @@
  */
 
 .section {
-  padding: 0 1.25rem clamp(3.5rem, 2.75rem + 2.5vw, 5.5rem);
+  padding: 0 1.25rem clamp(3rem, 2rem + 2.5vw, 4.5rem);
   background: var(--pure-white);
+}
+
+/* Paired with the AboutMore strip 1rem above it: no hairline between. */
+.section.section {
+  border-top: 0;
 }
 
 .stage {
@@ -26,6 +31,7 @@
   /* clip, not hidden: hidden would make the stage a scroll container, and
      the doorway's view() timeline would track it instead of the page. */
   overflow: clip;
+  border-radius: 1.25rem;
   background: var(--twilight-wine);
   isolation: isolate;
 }
@@ -193,6 +199,7 @@
 
   .stage {
     height: clamp(30rem, 120vw, 36rem);
+    border-radius: 0;
   }
 
   @keyframes door-open {

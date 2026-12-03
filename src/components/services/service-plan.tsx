@@ -30,8 +30,6 @@ export type ServicePlanProps = {
   plan: {
     name: string;
     audience: string;
-    price: string;
-    priceNote: string;
   };
   items: readonly ServicePlanItem[];
   /** Optional line under the contents, e.g. a link to plan terms. */
@@ -49,8 +47,9 @@ export function ServicePlan({
   cta,
   headingId = "service-plan-heading",
 }: ServicePlanProps) {
+  const appointments = items.reduce((sum, item) => sum + (Number.parseInt(item.count, 10) || 0), 0);
   return (
-    <section className={styles.section} aria-labelledby={headingId}>
+    <section className={styles.section} data-svc-band="plan" aria-labelledby={headingId}>
       <div className={styles.inner}>
         <header className={styles.header}>
           <h2 id={headingId} className={styles.heading}>
@@ -64,10 +63,15 @@ export function ServicePlan({
             <p className={styles.cardEyebrow}>Care plan</p>
             <p className={styles.cardName}>{plan.name}</p>
             <p className={styles.cardAudience}>{plan.audience}</p>
-            <p className={styles.price}>
-              <span className={styles.priceFigure}>{plan.price}</span>
-              <span className={styles.priceNote}>{plan.priceNote}</span>
-            </p>
+            {/* No price: package fees are not published (3 Dec 2026). The
+                card's foot shows how many appointments the plan holds,
+                summed from its own items. */}
+            {appointments > 0 ? (
+              <p className={styles.price}>
+                <span className={styles.priceFigure}>{appointments}</span>
+                <span className={styles.priceNote}>appointments in one plan</span>
+              </p>
+            ) : null}
           </div>
 
           <div className={styles.details}>

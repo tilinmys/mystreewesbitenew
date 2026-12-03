@@ -16,8 +16,7 @@ export type PackageCard = {
   href: string;
   title: string;
   highlights: readonly string[];
-  price: string;
-  interval: string;
+  bestFor: string;
   image: "pkgCareJourney" | "pkgBloom" | "pkgNutrition" | "pkgIud";
 };
 
@@ -112,7 +111,7 @@ export function HomePackagesView({ cards }: { cards: PackageCard[] }) {
         <div className={styles.curtainInner}>
           <div className={styles.curtainHandle} aria-hidden="true" />
           <div className={styles.rowHead}>
-            <h3 className={styles.curtainHeading}>All 4 fixed-price care programmes</h3>
+            <h3 className={styles.curtainHeading}>Our 4 care programmes</h3>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.speak}>
               <span>Need help choosing? Ask our care team</span>
               <ArrowUpRight size={15} strokeWidth={1.85} className={styles.speakIcon} aria-hidden="true" />
@@ -165,17 +164,17 @@ export function HomePackagesView({ cards }: { cards: PackageCard[] }) {
                       </ul>
 
                       <div className={styles.cardFoot}>
-                        <div className={styles.pricingRow}>
-                          <span className={styles.price}>{card.price}</span>
-                          <span className={styles.interval}>{card.interval}</span>
-                        </div>
+                        <p className={styles.bestFor}>
+                          <span className={styles.bestForLabel}>Best for</span>
+                          <span className={styles.bestForText}>{card.bestFor}</span>
+                        </p>
 
                         <Link
                           href={card.href}
                           className={styles.pillCta}
-                          aria-label={`Select ${card.title}, ${card.price} ${card.interval}`}
+                          aria-label={`View the ${card.title} package`}
                         >
-                          <span>Select Package</span>
+                          <span>View package</span>
                           <ArrowRight size={14} strokeWidth={1.9} className={styles.pillCtaIcon} aria-hidden="true" />
                         </Link>
                       </div>

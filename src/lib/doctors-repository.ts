@@ -107,6 +107,8 @@ export async function getDoctorBySlug(slug: string): Promise<Doctor | undefined>
   return doctors.find((d) => d.slug === slug);
 }
 
+const EXCLUDED_SLUGS = new Set(["dr-chaitra-nayak"]);
+
 /**
  * Clinician records, backend-first with the committed seed as the fallback.
  *
@@ -116,7 +118,7 @@ export async function getDoctorBySlug(slug: string): Promise<Doctor | undefined>
  */
 export async function getDoctors(): Promise<readonly Doctor[]> {
   const [base, roster] = await Promise.all([getRecordedDoctors(), getBookingDoctors()]);
-  return mergeBookingRoster(base, roster);
+  return mergeBookingRoster(base, roster).filter((doctor) => !EXCLUDED_SLUGS.has(doctor.slug));
 }
 
 /* ------------------------------------------------ booking-system roster */

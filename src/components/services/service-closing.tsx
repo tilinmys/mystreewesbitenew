@@ -24,7 +24,7 @@ export type ServiceClosingProps = {
 
 export function ServiceClosing({ heading, primary, secondary, headingId = "service-closing-heading" }: ServiceClosingProps) {
   return (
-    <section className={styles.section} aria-labelledby={headingId}>
+    <section className={styles.section} data-svc-band="closing" aria-labelledby={headingId}>
       <nav className={styles.exploreServices} aria-label="Explore all women's health services">
         <p className={styles.exploreLabel}>Explore other MyStree care services</p>
         <ul className={styles.exploreList}>

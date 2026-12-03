@@ -10,13 +10,11 @@ import { useStillAfterMount } from "@/lib/use-lite-motion";
 import styles from "./home-closing.module.css";
 
 /*
- * HomeClosing — Clean Deep Burgundy architectural closing band with a
- * subtle editorial fine-line sanctuary backdrop (replacing the previous
- * close-up skin photo). Drop custom generated line art at:
- *   /public/images/home/closing/mystree-closing-lineart.webp
- * and flip LINE_ART_READY = true to layer it seamlessly over the band.
+ * HomeClosing — Clean Deep Burgundy architectural closing band with custom
+ * MyStree non-human botanical fine-line illustration layered cleanly behind
+ * centered editorial typography.
  */
-const LINE_ART_READY = false;
+const LINE_ART_READY = true;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function HomeClosing() {
@@ -41,9 +39,10 @@ export function HomeClosing() {
             alt=""
             fill
             sizes="100vw"
-            quality={88}
+            quality={90}
             className={styles.lineArtImage}
           />
+          <div className={styles.lineArtScrim} />
         </div>
       ) : (
         <svg

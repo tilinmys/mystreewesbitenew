@@ -33,23 +33,35 @@ const GROUPS: readonly Group[] = [
   {
     key: "founders",
     title: "Founders",
-    text: "Obstetrician Dr. Smitha A.P and obstetrician and gynaecologist Dr. Surbhi Sinha, who started MyStree to give women's care more time.",
+    text: "Obstetrician Dr. Smitha A.P and obstetrician and gynaecologist Dr. Surbhi Sinha, alongside nutritionist Ms. Priyanka Savina at our Indiranagar reception.",
     link: { label: "Our founders", href: "/doctors#meet-providers" },
     placeholder: "Founders photo",
+    image: {
+      src: "/images/about/mystree-founders-reception.webp",
+      alt: "Dr. Surbhi Sinha, Dr. Smitha A.P and Ms. Priyanka Savina standing in front of the illuminated MyStree reception logo in Indiranagar",
+    },
   },
   {
     key: "doctors",
     title: "Doctors",
-    text: "Gynaecologists, obstetricians and a reproductive endocrinologist who see you in Indiranagar and know your history.",
+    text: "Gynaecologists, obstetricians and specialists who see you in Indiranagar and know your history.",
     link: { label: "Our doctors", href: "/doctors#meet-providers" },
     placeholder: "Doctors photo",
+    image: {
+      src: "/images/about/mystree-doctor-desk-portrait.webp",
+      alt: "Dr. Surbhi Sinha wearing her white coat and stethoscope seated at her MyStree Indiranagar consultation desk",
+    },
   },
   {
     key: "care-team",
     title: "Nutrition and physiotherapy",
-    text: "A nutritionist and a pelvic floor physiotherapist, working alongside your doctor.",
+    text: "Coordinated medical, nutrition and pelvic physiotherapy clinicians working together under one roof.",
     link: { label: "Our care team", href: "/doctors#care-team-roles" },
     placeholder: "Care team photo",
+    image: {
+      src: "/images/about/mystree-founders-doorway.webp",
+      alt: "MyStree clinicians Dr. Surbhi Sinha, Dr. Smitha A.P and nutritionist Ms. Priyanka Savina together at the Indiranagar clinic",
+    },
   },
 ];
 

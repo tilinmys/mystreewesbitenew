@@ -7,10 +7,11 @@
  */
 
 .section {
-  --plan-rule: var(--border-subtle, #EED4DC);
+  --plan-rule: #E5D6DB;
 
   padding: var(--svc-pad-y) var(--svc-pad-x);
-  background: var(--svc-mist);
+  border-top: 1px solid #E5D6DB;
+  background: var(--svc-paper, #FFFFFF);
 }
 
 .inner {

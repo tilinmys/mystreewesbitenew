@@ -61,7 +61,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "Can I see a woman doctor?",
         answer:
-          "Yes. MyStree's founders, obstetrician Dr. Smitha A.P and obstetrician and gynaecologist Dr. Surbhi Sinha, and reproductive endocrinologist Dr. Chaitra Nayak are women, and you can choose your doctor when you book. Male partners can see urologist and andrologist Dr. Sitaram M.",
+          "Yes. MyStree's founders, high-risk obstetrician Dr. Smitha A.P and obstetrician and gynaecologist Dr. Surbhi Sinha, along with obstetricians and gynaecologists Dr. Raksha M and Dr. Isha Shetty, are women, and you can choose your doctor when you book. Male partners can see urologist and andrologist Dr. Sitaram M.",
       },
       {
         question: "Where is MyStree?",

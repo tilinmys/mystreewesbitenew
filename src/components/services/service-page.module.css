@@ -37,53 +37,14 @@
   }
 }
 
-/* Defer layout/paint of offscreen static bands on long 14-section service pages
-   without touching sticky bands (questions, faq) or above-the-fold hero/specialists. */
-.pageRoot :global([data-svc-band="conditions"]),
-.pageRoot :global([data-svc-band="steps"]),
-.pageRoot :global([data-svc-band="quote"]),
-.pageRoot :global([data-svc-band="fit"]),
-.pageRoot :global([data-svc-band="insight"]),
-.pageRoot :global([data-svc-band="model"]),
-.pageRoot :global([data-svc-band="stat"]),
-.pageRoot :global([data-svc-band="facts"]) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 460px;
+/* obgyn-consults inserts ServicePlan (#FFFFFF) between Conditions (#F5ECEF)
+   and Fit, so Fit flips to Soft Rose-Linen (#F5ECEF) and Faq flips back to #FFFFFF. */
+.pageRoot :global([data-svc-band="plan"]) + :global([data-svc-band="fit"]) {
+  --fit-rule: #DFCFD5;
+  background: #F5ECEF;
 }
 
-/* Fertility-clinic skips Conditions/Quote/Insight/Fit/Model/Stat:
-   Specialists (#FFFFFF) -> Steps (#EFE0E4) -> Facts (#FFFFFF) -> Faq (#EFE0E4). */
-.pageRoot :global([data-svc-band="specialists"]) + :global([data-svc-band="steps"]) {
-  background: var(--svc-mist);
-}
-
-/* Dermatology & Psychology omit Quote:
-   Steps (#FFFFFF) -> Fit (#EFE0E4) -> Insight (#FFFFFF) -> Model (#EFE0E4)
-   -> Stat (#FFFFFF) -> Facts (#EFE0E4) -> Questions (#FFFFFF) -> Faq (#EFE0E4). */
-.pageRoot :global([data-svc-band="steps"]) + :global([data-svc-band="fit"]) {
-  background: var(--svc-mist);
-}
-
-.pageRoot :global([data-svc-band="steps"]) + :global([data-svc-band="fit"]) + :global([data-svc-band="insight"]) {
-  background: var(--svc-paper);
-}
-
-.pageRoot :global([data-svc-band="steps"]) + :global([data-svc-band="fit"]) ~ :global([data-svc-band="model"]) {
-  background: var(--svc-mist);
-}
-
-.pageRoot :global([data-svc-band="steps"]) + :global([data-svc-band="fit"]) ~ :global([data-svc-band="stat"]) {
-  background: var(--svc-paper);
-}
-
-.pageRoot :global([data-svc-band="steps"]) + :global([data-svc-band="fit"]) ~ :global([data-svc-band="facts"]) {
-  background: var(--svc-mist);
-}
-
-.pageRoot :global([data-svc-band="steps"]) + :global([data-svc-band="fit"]) ~ :global([data-svc-band="questions"]) {
-  background: var(--svc-paper);
-}
-
-.pageRoot :global([data-svc-band="steps"]) + :global([data-svc-band="fit"]) ~ :global([data-svc-band="faq"]) {
-  background: var(--svc-mist);
+.pageRoot :global([data-svc-band="plan"]) ~ :global([data-svc-band="faq"]) {
+  --q-rule: #E5D6DB;
+  background: var(--svc-paper, #FFFFFF);
 }

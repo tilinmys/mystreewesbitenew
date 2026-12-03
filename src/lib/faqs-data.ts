@@ -414,7 +414,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "fe-1",
         question: "Does My Stree provide fertility consultations in Bengaluru?",
-        answer: "Yes, My Stree provides outpatient fertility consultations in Indiranagar, Bengaluru. With obstetrician-gynaecologists Dr. Surbhi Sinha and Dr. Chaitra Nayak (reproductive medicine), our clinic focuses on thorough, low-intervention evaluation of reproductive health and root causes of delayed conception.",
+        answer: "Yes, My Stree provides outpatient fertility consultations in Indiranagar, Bengaluru. With obstetrician-gynaecologists Dr. Surbhi Sinha, Dr. Smitha A.P., and Dr. Raksha M, our clinic focuses on thorough, low-intervention evaluation of reproductive health and root causes of delayed conception.",
         internalLink: { label: "Meet our doctors", href: "/team" },
       },
       {
@@ -778,7 +778,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "cl-1",
         question: "Which specialists are available at My Stree?",
-        answer: "My Stree brings together senior Obstetricians and Gynaecologists (such as Dr. Smitha A.P.), Reproductive Medicine and Fertility Specialists (Dr. Surbhi Sinha and Dr. Chaitra Nayak), an IBCLC Lactation Consultant and Clinical Nutritionist (Priyanka Savina), a senior Women’s Health and Pelvic Floor Physiotherapist (Dr. Jasmine Flora), and mental health psychologists.",
+        answer: "My Stree brings together senior Obstetricians and Gynaecologists (Dr. Smitha A.P., Dr. Surbhi Sinha, Dr. Raksha M, and Dr. Isha Shetty), a Clinical Nutritionist (Priyanka Savina), a senior Women’s Health and Pelvic Floor Physiotherapist (Dr. Jasmine Flora), a dermatologist (Dr. Nivetha), and mental health psychologists and psychiatrist.",
         internalLink: { label: "View all clinician profiles", href: "/team" },
       },
       {
@@ -796,14 +796,8 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "cl-4",
         question: "Can I book an appointment with Dr. Surbhi Sinha?",
-        answer: "Yes, Dr. Surbhi Sinha (Fertility and Reproductive Medicine Specialist) is available for fertility evaluations, preconception counselling, and reproductive health reviews at My Stree in Indiranagar.",
+        answer: "Yes, Dr. Surbhi Sinha (Obstetrician & Gynaecologist) is available for fertility evaluations, preconception counselling, and reproductive health reviews at My Stree in Indiranagar.",
         internalLink: { label: "Schedule with Dr. Surbhi Sinha", href: "/book" },
-      },
-      {
-        id: "cl-5",
-        question: "Can I consult Dr. Chaitra Nayak for fertility concerns?",
-        answer: "Yes, Dr. Chaitra Nayak specializes in reproductive medicine and fertility guidance and consults patients at My Stree seeking fertility assessment, cycle optimization, and family planning support.",
-        internalLink: { label: "Book with Dr. Chaitra Nayak", href: "/book" },
       },
       {
         id: "cl-6",

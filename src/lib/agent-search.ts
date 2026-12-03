@@ -256,12 +256,11 @@ async function buildSearchCorpus(): Promise<SearchDoc[]> {
       .join("\n");
     docs.push({
       path: `/packages/${pkg.slug}`,
-      title: `${pkg.name} (${pkg.priceDisplay})`,
-      tags: `package price cost fee ${pkg.name} ${pkg.priceNote ?? ""} ${pkg.tagline}`,
+      title: pkg.name,
+      tags: `package ${pkg.name} ${pkg.tagline}`,
       body: [
         `# ${pkg.name}`,
         "",
-        `- **Published Price:** ${pkg.priceDisplay}${pkg.priceNote ? ` (${pkg.priceNote})` : ""}`,
         `- **Summary:** ${pkg.tagline}`,
         "",
         "## What is included",
@@ -493,8 +492,8 @@ export async function renderPathAsMarkdown(pathname: string): Promise<string | n
       ...doctors.slice(0, 6).map((d) => `- [${d.name}](${SITE_URL}/doctors/${d.slug}): ${d.title}`),
       `- [View all ${doctors.length} clinicians](${SITE_URL}/doctors)`,
       "",
-      "## Fixed-Price Care Packages",
-      ...publicPackages.map((p) => `- [${p.name}](${SITE_URL}/packages/${p.slug}): ${p.priceDisplay}${p.priceNote ? ` (${p.priceNote})` : ""}: ${p.tagline}`),
+      "## Care Packages",
+      ...publicPackages.map((p) => `- [${p.name}](${SITE_URL}/packages/${p.slug}): ${p.tagline}`),
       "",
       "## Frequently Asked Questions",
       ...HOME_FAQ_ITEMS.map((f) => `### ${f.question}\n\n${f.answer}\n`),
@@ -567,7 +566,6 @@ export async function renderPathAsMarkdown(pathname: string): Promise<string | n
       "",
       `URL: ${SITE_URL}/packages/${pkg.slug}`,
       "",
-      `- **Price:** ${pkg.priceDisplay}${pkg.priceNote ? ` (${pkg.priceNote})` : ""}`,
       `- **Overview:** ${pkg.tagline}`,
       "",
       "## Included Care",

@@ -4,17 +4,10 @@ import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
 import { ServiceConditions } from "@/components/services/service-conditions";
-import { ServiceFacts } from "@/components/services/service-facts";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
-import { ServiceInsight } from "@/components/services/service-insight";
-import { ServiceModel } from "@/components/services/service-model";
-import { ServiceQuestions } from "@/components/services/service-questions";
-import { ServiceQuote } from "@/components/services/service-quote";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
-import { ServiceStat } from "@/components/services/service-stat";
-import { ServiceSteps } from "@/components/services/service-steps";
 import styles from "@/components/services/service-page.module.css";
 import { SITE_URL, clinic } from "@/lib/clinic";
 import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
@@ -61,78 +54,29 @@ export const metadata: Metadata = {
   },
 };
 
-const LOCAL_QUESTIONS = [
+/*
+ * Four high-intent local and clinical PCOS FAQs matching Search, AEO & GEO
+ * guidance and strict JSON-LD parity.
+ */
+const PCOS_FAQS = [
   {
-    question: "What happens at a PCOS consultation at MyStree?",
+    question: "What happens at a PCOS consultation in Indiranagar at MyStree?",
+    answer: `Your gynaecologist reviews your periods, skin and hair changes, weight history, family history and past reports at our clinic on ${clinic.streetAddress}. Scans or blood tests are advised only if needed. Care brings together gynaecology, nutritionist Priyanka Savina and dermatologist Dr. Nivetha under one roof.`,
+  },
+  {
+    question: "Is PCOS the same as PCOD, and how is it diagnosed?",
     answer:
-      "Your gynaecologist asks about your periods, skin and hair, weight changes, family history, medicines and what matters most to you, and looks at any reports you bring. They explain whether a scan or blood tests would help, and why, before anything is done. You leave knowing what is likely going on and what the next step is.",
+      "In India both terms are used for the same pattern of irregular or missed periods with acne, extra hair growth or polycystic-looking ovaries. Doctors assess your symptoms, menstrual history and selected blood tests after ruling out causes such as thyroid issues; an ultrasound is not needed for every adult.",
   },
   {
     question: "Do I need to be planning a pregnancy to see someone about PCOS?",
     answer:
-      "No. Many women come for irregular periods, acne, unwanted hair, weight or tiredness, with no plans for pregnancy. Care is planned around your own goals, and fertility is discussed only if and when it matters to you.",
+      "No. Many women consult us for irregular periods, acne, facial hair, weight changes or fatigue with no plans for pregnancy. Treatment is tailored to your immediate symptoms and metabolic health, and fertility is discussed only when it matters to you.",
   },
   {
-    question: "Who will I see for PCOS care?",
+    question: "Does PCOS mean I cannot get pregnant, and can it be managed long term?",
     answer:
-      "PCOS care is led by our gynaecologists, with nutritionist Priyanka Savina for food and weight, and dermatologist Dr. Nivetha for acne, hair growth and hair thinning. With your consent, they look at your care together.",
-  },
-  {
-    question: "How much does a PCOS consultation cost?",
-    answer:
-      "Fees depend on the clinician and are shown on each clinician's booking card on this page, live from the MyStree booking system. Tests and scans are advised only if they are needed, and your doctor tells you about them before they are done.",
-  },
-  {
-    question: "Where is MyStree in Indiranagar?",
-    answer: `MyStree is at ${clinic.streetAddress}, ${clinic.city} ${clinic.postalCode}. The clinic is open Monday to Saturday, 9 am to 8 pm. Book online or message the care team on WhatsApp at ${clinic.telephoneDisplay}.`,
-  },
-] as const;
-
-/*
- * FAQ drafts adapted from FAQ_DRAFTS.md (sources: NHS PCOS/PMOS page; Monash
- * international evidence-based guideline, June 2026; NHS infertility
- * diagnosis; NHS acne). Clinician review required before publication.
- */
-const PCOS_FAQS = [
-  {
-    question: "How is PCOS diagnosed?",
-    answer:
-      "PCOS is assessed from your symptoms, your menstrual history and selected examination or blood-test findings, after other causes such as thyroid problems have been considered. An ultrasound is not needed for every adult and is not the only basis for a diagnosis. A personal review is more useful than one scan or one hormone result.",
-  },
-  {
-    question: "Is PCOS the same as PCOD?",
-    answer:
-      "In India both terms are used for the same pattern of irregular or missed periods with signs such as acne, extra hair growth or polycystic-looking ovaries. Your doctor will explain what your own findings mean rather than rely on the label.",
-  },
-  {
-    question: "Can PCOS be cured?",
-    answer:
-      "There is currently no cure for PCOS, but symptoms and longer-term health can be managed with care that fits you. Food, activity and medical treatment may each have a role, depending on your priorities. Be cautious of anyone promising to reverse PCOS permanently or within a fixed time.",
-  },
-  {
-    question: "Does PCOS mean I cannot get pregnant?",
-    answer:
-      "No. PCOS can affect ovulation and make conception take longer for some women, but many conceive naturally or with medical help. Your age and both partners' health also matter. A consultation can guide the next steps; no consultation, scan or package can guarantee a pregnancy.",
-  },
-  {
-    question: "Can changing what I eat help PCOS if I don't lose weight?",
-    answer:
-      "Yes. International guidance recognises benefits from healthy eating and activity even when weight does not change. Nutrition support can focus on steady, realistic habits and how you feel, rather than a number on the scale. It works alongside medical care, not instead of it.",
-  },
-  {
-    question: "Does acne or facial hair mean I have PCOS?",
-    answer:
-      "Not necessarily. Acne and extra hair growth have several causes, and on their own they cannot diagnose PCOS. Tell your doctor if you also have irregular periods or other changes, so they can decide whether a wider assessment is useful instead of ordering the same tests for everyone.",
-  },
-  {
-    question: "Can a scan diagnose PCOS in a teenager?",
-    answer:
-      "No. International guidance advises against using an ovarian ultrasound or an AMH test to diagnose PCOS in teenagers, because the results can be misleading at this age. Assessment looks at periods that stay irregular and signs of raised androgens over time. Our adolescent health page explains teen visits.",
-  },
-  {
-    question: "Why does PCOS matter beyond periods?",
-    answer:
-      "PCOS can be linked with insulin resistance, a higher chance of type 2 diabetes, raised cholesterol, sleep problems and low mood. That is why care may include checks on blood sugar and cholesterol at intervals, and attention to sleep and emotional wellbeing, alongside your cycle.",
+      "No. While PCOS can delay ovulation, many women conceive naturally or with medical guidance. Although there is no single permanent cure, steady nutrition, regular activity, blood-sugar and cholesterol monitoring, and medical treatment manage symptoms effectively.",
   },
 ] as const;
 
@@ -183,7 +127,7 @@ function generateStructuredData() {
           containsPlace: { "@type": "Place", name: clinic.locality },
         },
       },
-      faqNode(PAGE_PATH, [...PCOS_FAQS, ...LOCAL_QUESTIONS]),
+      faqNode(PAGE_PATH, PCOS_FAQS),
       breadcrumbNode(PAGE_PATH, "PCOS Clinic"),
     ],
   };
@@ -243,27 +187,6 @@ export default function PcosPage() {
         cta={{ label: "Book a PCOS consultation", href: "/book" }}
       />
 
-      <ServiceSteps
-        image={{
-          src: "/images/services/pages/evening-skincare-routine-at-home.webp",
-          alt: "A woman following her evening skincare routine at home",
-        }}
-        headingId="pcos-steps-heading"
-        heading="How your PCOS care works"
-        steps={[
-          { title: "Listen", text: "Your periods, skin and hair, weight, sleep, mood, family history and goals." },
-          { title: "Assess", text: "A scan or blood tests only if they will help, explained before they are done." },
-          { title: "Plan", text: "Medical care, food and skin care, chosen with you around your own goals." },
-          { title: "Review", text: "Follow-ups to see what is working, with blood sugar and cholesterol checked at intervals." },
-        ]}
-        cta={{ label: "Book a PCOS consultation", href: "/book" }}
-      />
-
-      <ServiceQuote
-        quote="Every woman deserves a doctor who explains her options plainly, without jargon or judgement."
-        name="Dr. Surbhi Sinha"
-      />
-
       <ServiceFit
         headingId="pcos-fit-heading"
         heading="Our PCOS care is right for you if you have"
@@ -273,56 +196,6 @@ export default function PcosPage() {
           { icon: "monitor", label: "Weight changes, tiredness or concerns about blood sugar" },
           { icon: "conversation", label: "A PCOS diagnosis and questions no one has had time to answer" },
         ]}
-      />
-
-      <ServiceInsight
-        image={{
-          src: "/images/services/pages/pcos-lifestyle-care-indiranagar.webp",
-          alt: "Colourful whole foods, lentils, fresh greens, nuts, and vegetables supporting metabolic and PCOS health",
-        }}
-        headingId="pcos-insight-heading"
-        heading="Why PCOS is often missed or treated in pieces"
-        body="PCOS shows up differently in every woman, and its signs are often seen by different doctors at different times, without anyone joining them up."
-        points={[
-          "Acne, hair growth and irregular periods are treated separately, without asking whether they are connected",
-          "Care is sometimes offered only around pregnancy, even when that is not your goal",
-          "Blood sugar, cholesterol, sleep and mood can be affected too, and are worth checking over time",
-        ]}
-      />
-
-      <ServiceModel
-        headingId="pcos-model-heading"
-        heading="One clinic for every part of PCOS"
-        body="PCOS care at MyStree is led by our gynaecologists, with nutritionist Priyanka Savina and dermatologist Dr. Nivetha. With your consent, your cycle, skin and hair, food and test results are looked at together, and every option is explained so the plan is one you agree with."
-        link={{ label: "Meet our doctors", href: "/doctors" }}
-      />
-
-      <ServiceStat
-        headingId="pcos-stat-heading"
-        heading="PCOS is more than a period problem, so care looks at the whole picture."
-        figure="3"
-        caption="kinds of care in one clinic for PCOS: gynaecology, nutrition and dermatology."
-      />
-
-      <ServiceFacts
-        headingId="pcos-facts-heading"
-        eyebrow="At a glance"
-        heading="What PCOS care at MyStree is built on"
-        facts={[
-          { figure: "3", label: "kinds of care in one clinic: gynaecology, nutrition and dermatology" },
-          { figure: "Your goals", label: "care for cycles, skin, weight and, only if you want it, pregnancy" },
-          { figure: "Mon–Sat", label: "9 am to 8 pm at the Indiranagar clinic" },
-        ]}
-      />
-
-      <ServiceQuestions
-        image={{
-          src: "/images/services/pages/nutritionist-consultation-indiranagar-bengaluru.webp",
-          alt: "A nutritionist talking through a meal plan with a woman",
-        }}
-        headingId="pcos-questions-heading"
-        heading="PCOS care in Indiranagar"
-        questions={LOCAL_QUESTIONS}
       />
 
       <ServiceFaq

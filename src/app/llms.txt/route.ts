@@ -59,7 +59,7 @@ ${AGENT_SERVICES.map((svc) => `- [${svc.title}](${SITE_URL}${svc.path}): ${svc.s
 
 ## Fixed-price packages
 
-${publicPackages.map((pkg) => `- [${pkg.name}](${SITE_URL}/packages/${pkg.slug}): ${[pkg.priceDisplay, pkg.priceNote].filter(Boolean).join(" ")}. ${pkg.tagline} Includes: ${pkg.items.map((item) => item.name.replace(/^0\d\s+/, "")).join("; ")}. ${pkg.terms[0]}`).join("\n")}
+${publicPackages.map((pkg) => `- [${pkg.name}](${SITE_URL}/packages/${pkg.slug}): ${pkg.tagline} Includes: ${pkg.items.map((item) => item.name.replace(/^0\d\s+/, "")).join("; ")}. ${pkg.terms[0]}`).join("\n")}
 
 ## Doctors and care team
 

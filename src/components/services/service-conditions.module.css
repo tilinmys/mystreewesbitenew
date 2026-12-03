@@ -8,7 +8,8 @@
 
 .section {
   padding: var(--svc-pad-y) var(--svc-pad-x);
-  background: var(--svc-mist);
+  background: #F5ECEF;
+  border-top: 1px solid #E5D6DB;
   color: var(--text-dark);
 }
 
@@ -170,28 +171,28 @@
     .label {
       animation: roll-call-step linear both;
       animation-timeline: view();
-      animation-range: cover 8% cover 24%;
+      animation-range: entry 0% entry 40%;
     }
 
     .item::before {
       animation: roll-call-line linear both;
       animation-timeline: view();
-      animation-range: cover 8% cover 24%;
+      animation-range: entry 0% entry 40%;
     }
 
     .heading,
     .action {
       animation: roll-call-arrive linear both;
       animation-timeline: view();
-      animation-range: cover 4% cover 22%;
+      animation-range: entry 0% entry 35%;
     }
   }
 }
 
 @keyframes roll-call-step {
   from {
-    opacity: 0;
-    transform: translateX(-0.75rem);
+    opacity: 0.72;
+    transform: translateX(-0.35rem);
   }
 
   to {
@@ -202,7 +203,7 @@
 
 @keyframes roll-call-line {
   from {
-    transform: scaleY(0);
+    transform: scaleY(0.45);
   }
 
   to {
@@ -212,8 +213,8 @@
 
 @keyframes roll-call-arrive {
   from {
-    opacity: 0;
-    transform: translateY(0.75rem);
+    opacity: 0.78;
+    transform: translateY(0.35rem);
   }
 
   to {

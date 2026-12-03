@@ -1,21 +1,25 @@
 /*
- * AboutFounder — founder's note on /about.
+ * AboutFounder: founder's note on /about (restyled 3 Dec 2026).
  *
- * Measured from the reference page at 100% zoom (390px and 1907px):
- *   band       light warm grey, 80px above and below at every width
- *   frame      645 × 837 (≈ 0.77), 24px corners, 40px gap to the card
- *   card       851px wide, same height as the frame while collapsed,
- *              32px corners, padding 80/80/64 (40/40/32 on phones)
- *   letter     28 → 36px / 1.22, -0.03em, regular weight
- *   byline     15px mono; button 52px tall, 16px corners, 2px inset ring
+ * Colour flow down the page: the burgundy AboutMeet band, then this band on
+ * pure white, holding two tinted cards, then the white AboutCare grid.
+ *   frame   Rose-Stone tint (#F6ECEF -> #EBD9DE); the portrait's pale studio
+ *           ground is multiplied into it, so the photo sits in the colour
+ *           rather than on it.
+ *   letter  Light burgundy blush (#FBF3F5) with a #F0DDE3 edge; ink is
+ *           Oxblood and a deep plum (#4A1626), never grey.
  *
- * The band is Alabaster deepened 2% toward Midnight Chamber. The button
- * ring is Twilight Wine (the reference's warm accent ring).
+ * Compact: 5 : 7 columns in a 72rem block, a 4:5 frame, and the letter card
+ * matches the frame's height while collapsed. Phone first; side by side
+ * from 900px. Recorded in color.md ("03 Dec 2026: About founder band").
  */
 
-.section {
-  padding: 5rem 1.25rem;
-  background: color-mix(in oklab, var(--alabaster-canvas) 98%, var(--midnight-chamber));
+.section.section {
+  /* The band follows a dark section, so the global hairline would only
+     draw a grey line under the burgundy. Spacing does the separating. */
+  border-top: 0;
+  padding: clamp(3rem, 2rem + 2.5vw, 4.5rem) var(--svc-pad-x, 1.25rem);
+  background: var(--pure-white, #FFFFFF);
 }
 
 .srOnly {
@@ -30,8 +34,8 @@
 .inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-  max-width: 80rem;
+  gap: 1rem;
+  max-width: 72rem;
   margin: 0 auto;
 }
 
@@ -39,16 +43,21 @@
 
 .frame {
   position: relative;
+  min-width: 0;
   margin: 0;
-  aspect-ratio: 645 / 837;
+  /* Phones: a short 5:4 crop keeps the letter close behind it. */
+  aspect-ratio: 5 / 4;
   overflow: hidden;
-  border-radius: 1.5rem;
-  background: var(--uranian-mist);
+  border: 1px solid #EBD9DE;
+  border-radius: 1.25rem;
+  background: linear-gradient(165deg, #F6ECEF 0%, #EBD9DE 100%);
+  isolation: isolate;
 }
 
 .poster {
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 22%;
+  mix-blend-mode: multiply;
 }
 
 video.poster {
@@ -56,20 +65,24 @@ video.poster {
   inset: 0;
   width: 100%;
   height: 100%;
+  mix-blend-mode: normal;
 }
 
 .badge {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
-  padding: 0.5rem 0.625rem;
-  border-radius: 0.375rem;
-  background: var(--uranian-mist);
-  color: var(--twilight-wine);
+  top: 0.875rem;
+  right: 0.875rem;
+  z-index: 1;
+  padding: 0.45rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--palette-burgundy, #800020);
   font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.06em;
+  font-size: var(--type-micro);
+  font-weight: 500;
+  letter-spacing: 0.16em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -77,64 +90,70 @@ video.poster {
 /* Above the caption, clear of the face in a head-and-shoulders portrait. */
 .playMark {
   position: absolute;
-  bottom: clamp(5rem, 4rem + 3vw, 7.5rem);
+  bottom: 5.25rem;
   left: 50%;
   z-index: 1;
   display: grid;
-  width: clamp(3.25rem, 2.9rem + 1.2vw, 4.5rem);
+  width: 3.25rem;
   aspect-ratio: 1;
   place-items: center;
   border-radius: 50%;
-  background: color-mix(in oklab, var(--pure-white) 90%, transparent);
-  color: var(--twilight-wine);
+  background: rgb(255 255 255 / 0.92);
+  color: var(--palette-burgundy, #800020);
   transform: translateX(-50%);
-  box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--midnight-chamber) 60%, transparent);
+  box-shadow:
+    0 0 0 6px rgb(255 255 255 / 0.28),
+    0 12px 28px -12px rgb(92 0 23 / 0.55);
 }
 
-/* Set like the reference's burned-in subtitle: white, centred, on a fade. */
+/* Burned-in subtitle: white, centred, on an Oxblood fade. */
 .caption {
   position: absolute;
   inset: auto 0 0;
+  z-index: 1;
   display: grid;
-  gap: 0.375rem;
-  padding: 4.5rem 1.5rem 1.75rem;
-  background: linear-gradient(to top, color-mix(in oklab, var(--midnight-chamber) 72%, transparent), transparent);
-  color: var(--pure-white);
+  gap: 0.3rem;
+  padding: 3.5rem 1.25rem 1.1rem;
+  background: linear-gradient(to top, rgb(92 0 23 / 0.78), rgb(92 0 23 / 0.32) 55%, transparent);
+  color: var(--pure-white, #FFFFFF);
   text-align: center;
 }
 
 .captionName {
-  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
-  font-weight: 500;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 600;
   line-height: 1.2;
 }
 
 .captionNote {
   font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: var(--type-micro);
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.85;
+  color: var(--svc-on-wine-meta, #FADCE3);
 }
 
 .sound {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
+  top: 0.875rem;
+  left: 0.875rem;
+  z-index: 1;
   display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   place-items: center;
-  border: 1px solid color-mix(in oklab, var(--pure-white) 75%, transparent);
-  border-radius: 0.5rem;
-  background: color-mix(in oklab, var(--midnight-chamber) 30%, transparent);
-  color: var(--pure-white);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  border-radius: 999px;
+  background: rgb(92 0 23 / 0.35);
+  color: var(--pure-white, #FFFFFF);
   cursor: pointer;
 }
 
 .sound:focus-visible,
 .toggle:focus-visible {
-  outline: 2px solid var(--botanical-midnight);
+  outline: 2px solid var(--focus-ring, #FF0040);
   outline-offset: 3px;
 }
 
@@ -143,47 +162,62 @@ video.poster {
 .letterCard {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   min-width: 0;
-  padding: clamp(2rem, 1.5rem + 2vw, 3.5rem) clamp(2rem, 1.5rem + 2vw, 3.5rem)
-    clamp(1.75rem, 1.3rem + 1.5vw, 3rem);
-  border-radius: 2rem;
-  background: var(--pure-white);
-  text-align: center;
+  padding: 1.75rem 1.25rem 1.5rem;
+  border: 1px solid #F0DDE3;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgb(255 255 255 / 0.7), transparent 70%),
+    #FBF3F5;
 }
 
 .label {
-  margin: 0 0 1.5rem;
-  padding: 0.375rem 0.875rem;
-  border: 1.5px solid var(--botanical-midnight);
-  border-radius: 999px;
-  color: var(--botanical-midnight);
-  font-size: 0.9375rem;
+  margin: 0 0 1.1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--type-metadata-tag);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--palette-burgundy, #800020);
 }
 
-/* Collapsed on phones: ~8 lines, fading out. The full text is always in the
-   DOM; only its visible height changes. */
+/* Collapsed on phones: ~7 lines, fading out. The full text is always in the
+   DOM; only its visible height changes. Left-aligned: a long centred
+   paragraph has a ragged left edge and is slower to read. */
 .letter {
-  max-width: 43rem;
-  max-height: calc(8 * 1.5em);
+  max-width: 40rem;
+  max-height: calc(7 * 1.6em);
   overflow: hidden;
-  color: var(--botanical-midnight);
-  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.375rem);
+  color: #4A1626;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
   font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.015em;
-  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  line-height: 1.6;
+  letter-spacing: 0;
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
 }
 
 /* The global `p` rule sets the body size; the letter's paragraphs take the
    letter's own size and spacing instead. */
 .letter p {
-  margin: 0 0 0.9em;
+  margin: 0 0 0.85em;
   font: inherit;
   letter-spacing: inherit;
   text-wrap: pretty;
+}
+
+/* The opening paragraph is the pull line: Fraunces, Oxblood. */
+.letter p:first-child {
+  color: var(--palette-oxblood, #5C0017);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: 1.18em;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  /* At ~20px the automatic optical size picks the sturdy text cut, which
+     reads bold. The display cut is finer and reads as a quoted line. */
+  font-variation-settings: "opsz" 96, "SOFT" 50;
 }
 
 .letterOpen {
@@ -195,54 +229,120 @@ video.poster {
   margin-bottom: 0.5em;
 }
 
-/* Sign-off reads as a signature through italic + spacing, not a leading dash. */
 .signature {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   font-style: italic;
-  font-weight: 400;
 }
 
 .byline {
-  margin: 1rem 0 1.75rem;
-  color: var(--botanical-midnight);
+  margin: 1rem 0 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #F0DDE3;
+  align-self: stretch;
+  color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-mono), monospace;
-  font-size: 0.9375rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .toggle {
-  min-height: 3.25rem;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
   margin-top: auto;
-  padding: 1rem 1.5rem;
+  padding: 0 1.4rem;
   border: 0;
-  border-radius: 1rem;
-  background: transparent;
-  box-shadow: inset 0 0 0 2px var(--twilight-wine);
-  color: var(--botanical-midnight);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  border-radius: 999px;
+  background: var(--pure-white, #FFFFFF);
+  box-shadow: inset 0 0 0 1.5px var(--palette-burgundy, #800020);
+  color: var(--palette-burgundy, #800020);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-ui);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition:
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .toggle:hover {
-  background: var(--twilight-wine);
-  color: var(--pure-white);
+  background: var(--palette-burgundy, #800020);
+  color: var(--pure-white, #FFFFFF);
 }
 
-/* ------------------------------------------------ tablet and desktop */
+/* Phones and small tablets: the 5:4 crop leaves no room above the caption,
+   so the play mark moves into the caption's corner, clear of the face, and
+   the caption aligns left beside it. */
+@media (max-width: 899px) {
+  .poster {
+    object-position: center 14%;
+  }
+
+  .playMark {
+    right: 1rem;
+    bottom: 1rem;
+    left: auto;
+    width: 2.75rem;
+    transform: none;
+  }
+
+  .caption {
+    padding: 3rem 4.75rem 1.1rem 1.25rem;
+    text-align: left;
+  }
+}
+
+/* Phones: a full-width toggle is the easier thumb target. */
+@media (max-width: 479px) {
+  .toggle {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+/* ------------------------------------------------ tablet */
+
+@media (min-width: 640px) {
+  .inner {
+    gap: 1.25rem;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 11;
+  }
+
+  .letterCard {
+    padding: 2.25rem 2.25rem 2rem;
+  }
+}
+
+/* ------------------------------------------------ side by side */
 
 @media (min-width: 900px) {
-  /* Reference: frame 645 / gap 40 / card 851 of a 1536px column. */
   .inner {
-    grid-template-columns: minmax(0, 645fr) minmax(0, 851fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: stretch;
-    gap: 2.5rem;
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .frame {
+    aspect-ratio: 4 / 5;
+    border-radius: 1.5rem;
+  }
+
+  .playMark {
+    bottom: 6rem;
+    width: 3.75rem;
+  }
+
+  .letterCard {
+    padding: clamp(2rem, 1.25rem + 2vw, 3rem);
+    border-radius: 1.5rem;
   }
 
   /* Collapsed, the card takes the frame's height and the letter fills
@@ -251,6 +351,7 @@ video.poster {
     flex: 1 1 0;
     min-height: 0;
     max-height: none;
+    font-size: var(--type-reading);
   }
 
   .letterOpen {
@@ -259,6 +360,43 @@ video.poster {
 
   .inner:has(.letterOpen) {
     align-items: start;
+  }
+}
+
+/* Short laptops: keep the whole band inside one screen. */
+@media (min-width: 900px) and (max-height: 800px) {
+  /* Square, which is also the source portrait's own shape (800 × 800). */
+  .frame {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* ------------------------------------------------ scroll reveal
+   Progressive: browsers with scroll-driven animations ease the two cards
+   in as they enter; everyone else sees them in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .frame,
+    .letterCard {
+      animation: founder-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .letterCard {
+      animation-range: entry 8% entry 65%;
+    }
+  }
+}
+
+@keyframes founder-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

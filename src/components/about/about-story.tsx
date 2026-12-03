@@ -47,11 +47,11 @@ export function AboutBelief() {
     <section className={styles.belief} aria-labelledby="about-belief-heading">
       <div className={styles.beliefFigure}>
         <Image
-          src="/images/about/mystree-clinical-consultation-bengaluru.webp"
-          alt="A clinician listening as a patient describes her symptoms during a women's health consultation"
+          src="/images/home/mystree-consultation-room-indiranagar.webp"
+          alt="Dr. Surbhi Sinha listening and taking notes with a patient at her MyStree Indiranagar desk"
           fill
           sizes="(max-width: 900px) 100vw, 48vw"
-          quality={88}
+          quality={90}
           className={styles.beliefImage}
           loading="lazy"
         />
@@ -101,25 +101,25 @@ const philosophy = [
     id: "listen",
     title: "Listen deeply",
     body: "The history is the diagnosis more often than any test. Consultations are long enough to take one properly.",
-    image: "/images/about/mystree-listen-deeply-womens-health-consultation.webp",
+    image: "/images/home/mystree-consultation-room-indiranagar.webp",
   },
   {
     id: "explain",
     title: "Explain clearly",
     body: "You should leave knowing what was found, what it means, and why one option is recommended over another.",
-    image: "/images/about/mystree-explain-clearly-clinical-consultation.webp",
+    image: "/images/about/mystree-doctor-desk-portrait.webp",
   },
   {
     id: "treat",
     title: "Treat thoughtfully",
     body: "Evidence first, and intervention only where it earns its place. Watchful management is a real plan.",
-    image: "/images/about/mystree-thoughtful-womens-health-care.webp",
+    image: "/images/about/mystree-founders-doorway.webp",
   },
   {
     id: "follow",
     title: "Follow through",
     body: "What happened last visit is known at the next one, across every specialty involved.",
-    image: "/images/about/mystree-continuity-of-care-bengaluru.webp",
+    image: "/images/home/mystree-mother-newborn-care.webp",
   },
 ];
 

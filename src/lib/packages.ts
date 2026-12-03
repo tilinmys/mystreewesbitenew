@@ -2,6 +2,11 @@
  * Fixed-price care packages: the single source for every /packages/[slug]
  * page, the sitemap and llms.txt. The navbar's list is lib/package-nav.ts.
  *
+ * PRICES ARE NOT SHOWN (user instruction, 3 Dec 2026): no package fee may
+ * appear on any page, metadata, structured data, chat reply or agent file.
+ * `price`, `priceDisplay` and `priceNote` stay as internal records only and
+ * must not be rendered. Copy says "package" / "all-inclusive" instead.
+ *
  * Names, inclusions, prices and terms are the clinic's own (supplied 24 Oct
  * 2026). Do not add inclusions, discounts or "original" prices the clinic
  * has not given: the price card and the Offer schema read from here, and
@@ -159,10 +164,10 @@ export const PACKAGES: readonly CarePackage[] = [
     // efficacy claims (Google Ads healthcare policy; Drugs & Cosmetics Act).
     name: "Hormonal IUD Care",
     tagline: "Care before, during and after your IUD fitting.",
-    metaTitle: "Hormonal IUD Fitting in Indiranagar: ₹7,500",
+    metaTitle: "Hormonal IUD Fitting Package in Indiranagar",
     metaDescription:
-      "Hormonal IUD fitting at MyStree, Indiranagar for ₹7,500 all-inclusive: gynaecologist visits before and after, device, fitting and prescribed medicines.",
-    leadStrong: "A hormonal IUD fitting at MyStree costs ₹7,500 all-inclusive",
+      "Hormonal IUD fitting at MyStree, Indiranagar, all-inclusive: gynaecologist visits before and after, the device, the fitting and prescribed medicines.",
+    leadStrong: "Hormonal IUD Care at MyStree is an all-inclusive package",
     lead: ", covering a gynaecologist consultation before and after, the device, the fitting, prescribed medication and consumables, in our clinic on 13th Main Road, Indiranagar, Bengaluru.",
     chips: ["Hormonal IUD", "In-clinic, Indiranagar"],
     price: 7500,
@@ -226,23 +231,23 @@ export const PACKAGES: readonly CarePackage[] = [
         term: "What it is",
         value: "A hormonal intrauterine system: a small T-shaped device placed in the uterus that releases a low dose of a progestogen hormone.",
       },
-      { term: "Price", value: `₹7,500 all-inclusive. ${TERMS}` },
+      { term: "Package", value: `All-inclusive. ${TERMS}` },
       { term: "Fitting time", value: "Usually 15 to 20 minutes." },
       { term: "Fitted by", value: "A MyStree gynaecologist, in the clinic's procedure room." },
       { term: "Where", value: `${ADDRESS}.` },
     ],
     whyHeading: "What the package includes",
     stats: [
-      { figure: "₹7,500", label: "all-inclusive, for the device, the fitting and both consultations" },
+      { figure: "15–20", label: "minutes, usually, for the fitting itself" },
       { figure: "2", label: "gynaecologist consultations, one before and one after your fitting" },
-      { figure: "6", label: "things covered by one price, from the device to the consumables" },
+      { figure: "6", label: "things covered in one package, from the device to the consumables" },
     ],
     faqHeading: "Hormonal IUD questions, answered",
     faqs: [
       {
-        question: "How much does a hormonal IUD fitting cost at MyStree in Bengaluru?",
+        question: "What does Hormonal IUD Care at MyStree include?",
         answer:
-          "Hormonal IUD Care costs ₹7,500 all-inclusive at MyStree in Indiranagar, Bengaluru. It covers a consultation with a gynaecologist before the procedure, the device, the fitting, a consultation after the procedure, medication as prescribed by the gynaecologist and procedure-related consumables. Terms and conditions apply.",
+          "Hormonal IUD Care is an all-inclusive package at MyStree in Indiranagar, Bengaluru. It covers a consultation with a gynaecologist before the procedure, the device, the fitting, a consultation after the procedure, medication as prescribed by the gynaecologist and procedure-related consumables. Terms and conditions apply.",
       },
       {
         question: "What is a hormonal IUD?",
@@ -278,7 +283,7 @@ export const PACKAGES: readonly CarePackage[] = [
           "It is not suitable during pregnancy, with a current pelvic or sexually transmitted infection, with unexplained vaginal bleeding, or with some cancers. Your gynaecologist checks this at the consultation before your fitting.",
       },
     ],
-    closing: "Hormonal IUD care in Indiranagar, at one clear price.",
+    closing: "Hormonal IUD care in Indiranagar, with care before and after.",
     image: { src: "/images/packages/hormonal-iud-care-package-indiranagar-bengaluru.webp", width: 960, height: 600 },
     imageAlt: "Hormonal IUD care at MyStree",
     glanceImage: { src: "/images/packages/woman-seated-reading-phone-after-hormonal-iud-fitting.webp", width: 960, height: 600 },
@@ -298,10 +303,10 @@ export const PACKAGES: readonly CarePackage[] = [
     slug: "mtp-care",
     name: "MTP Care Package",
     tagline: "Guided care, from consultation to follow-up.",
-    metaTitle: "MTP Care Package in Indiranagar: ₹7,000 All-Inclusive",
+    metaTitle: "MTP Care Package in Indiranagar, All-Inclusive",
     metaDescription:
-      "MTP care at MyStree, Indiranagar under the MTP Act: two gynaecologist visits, two scans, a CBC blood test and prescribed medicines, ₹7,000 all-inclusive.",
-    leadStrong: "The MTP Care Package at MyStree costs ₹7,000 all-inclusive",
+      "MTP care at MyStree, Indiranagar under the MTP Act: two gynaecologist visits, two scans, a CBC blood test and prescribed medicines, all-inclusive.",
+    leadStrong: "The MTP Care Package at MyStree is all-inclusive",
     lead: ", covering two gynaecologist consultations, two scans, a CBC blood test and medication as prescribed by the gynaecologist. Care is provided under the Medical Termination of Pregnancy Act, and whether it is right for you is decided with your gynaecologist after an assessment.",
     chips: ["Under the MTP Act", "Confidential under the MTP Act", "In-clinic, Indiranagar"],
     price: 7000,
@@ -368,7 +373,7 @@ export const PACKAGES: readonly CarePackage[] = [
     glanceLead:
       "The MTP Care Package is a fixed-price package of consultations, scans, a blood test and prescribed medication for women considering a medical termination of pregnancy at MyStree in Indiranagar, Bengaluru.",
     facts: [
-      { term: "Price", value: `₹7,000 all-inclusive. ${TERMS}` },
+      { term: "Package", value: `All-inclusive. ${TERMS}` },
       { term: "Includes", value: "2 gynaecologist consultations, 2 scans, a CBC test and medication as prescribed by the gynaecologist." },
       { term: "Law", value: "Medical Termination of Pregnancy Act, 1971, as amended in 2021." },
       { term: "Consent", value: "An adult woman's own written consent. A guardian's consent is needed under 18." },
@@ -376,16 +381,16 @@ export const PACKAGES: readonly CarePackage[] = [
     ],
     whyHeading: "What the package includes",
     stats: [
-      { figure: "₹7,000", label: "all-inclusive, for consultations, scans, the blood test and prescribed medication" },
+      { figure: "1", label: "CBC blood test, to check your blood counts before treatment" },
       { figure: "2", label: "gynaecologist consultations, before treatment and at follow-up" },
       { figure: "2", label: "scans, to date the pregnancy and to confirm it is complete" },
     ],
     faqHeading: "MTP questions, answered",
     faqs: [
       {
-        question: "How much does the MTP Care Package cost at MyStree?",
+        question: "What does the MTP Care Package at MyStree include?",
         answer:
-          "The MTP Care Package costs ₹7,000 all-inclusive at MyStree in Indiranagar, Bengaluru. It covers two gynaecologist consultations, two scans, a CBC test and medication as prescribed by the gynaecologist. Terms and conditions apply.",
+          "The MTP Care Package is all-inclusive at MyStree in Indiranagar, Bengaluru. It covers two gynaecologist consultations, two scans, a CBC test and medication as prescribed by the gynaecologist. Terms and conditions apply.",
       },
       {
         question: "Is medical termination of pregnancy legal in India?",
@@ -434,10 +439,10 @@ export const PACKAGES: readonly CarePackage[] = [
     slug: "care-journey-basic",
     name: "MyStree Care Journey: Basic",
     tagline: "For the ones trying to conceive: start your journey with the right care and guidance.",
-    metaTitle: "Trying to Conceive Scans, Indiranagar: ₹2,999",
+    metaTitle: "Trying to Conceive Scans Package, Indiranagar",
     metaDescription:
-      "MyStree Care Journey Basic in Indiranagar, Bengaluru: 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation for ₹2,999.",
-    leadStrong: "MyStree Care Journey: Basic costs ₹2,999",
+      "MyStree Care Journey Basic in Indiranagar, Bengaluru: 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation in one package.",
+    leadStrong: "MyStree Care Journey: Basic is one package",
     lead: " and includes two gynaecologist consultations, three follicular scans to track ovulation and one nutrition consultation, for women and couples trying to conceive, at our clinic on 13th Main Road, Indiranagar, Bengaluru.",
     chips: ["Trying to conceive", "Ovulation tracking", "In-clinic, Indiranagar"],
     price: 2999,
@@ -462,29 +467,29 @@ export const PACKAGES: readonly CarePackage[] = [
     glanceLead:
       "Care Journey: Basic is a fixed-price package for women and couples trying to conceive, combining gynaecologist consultations, ovulation tracking by ultrasound and nutrition advice at MyStree in Indiranagar, Bengaluru.",
     facts: [
-      { term: "Price", value: `₹2,999. ${TERMS}` },
+      { term: "Package", value: `One package for all of the above. ${TERMS}` },
       { term: "Includes", value: "2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation." },
       { term: "Scans", value: "Ultrasound follicular monitoring across one cycle, on days your gynaecologist sets." },
       { term: "Where", value: `${ADDRESS}.` },
     ],
     whyHeading: "Why start your journey at MyStree?",
     stats: [
-      { figure: "₹2,999", label: "for consultations, scans and nutrition advice together" },
+      { figure: "1", label: "nutrition consultation, to support your plan" },
       { figure: "3", label: "follicular scans across one cycle" },
       { figure: "2", label: "gynaecologist consultations, to plan and to review" },
     ],
     faqHeading: "Trying to conceive, answered",
     faqs: [
       {
-        question: "How much does the Care Journey Basic package cost?",
+        question: "What does the Care Journey Basic package include?",
         answer:
-          "MyStree Care Journey: Basic costs ₹2,999 at MyStree in Indiranagar, Bengaluru. It includes 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Terms and conditions apply.",
+          "MyStree Care Journey: Basic is a package at MyStree in Indiranagar, Bengaluru. It includes 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Terms and conditions apply.",
       },
       ...TTC_FAQS,
       {
         question: "What is the difference between Basic and Bloom?",
         answer:
-          "Both include 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Bloom, at ₹4,999, adds one yoga or fitness session of your choice and one dermatology consultation.",
+          "Both include 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Bloom adds one yoga or fitness session of your choice and one dermatology consultation.",
       },
     ],
     closing: "Start trying to conceive with the right care, in Indiranagar.",
@@ -503,10 +508,10 @@ export const PACKAGES: readonly CarePackage[] = [
     slug: "care-journey-bloom",
     name: "MyStree Care Journey: Bloom",
     tagline: "More support for your journey, all in one place.",
-    metaTitle: "Care Journey Bloom, Indiranagar: 5-Care Plan ₹4,999",
+    metaTitle: "Care Journey Bloom, Indiranagar: 5-Care Plan",
     metaDescription:
-      "Care Journey Bloom in Indiranagar, Bengaluru: 2 gynaecologist visits, 3 follicular scans, nutrition, yoga or fitness and dermatology for ₹4,999.",
-    leadStrong: "MyStree Care Journey: Bloom costs ₹4,999",
+      "Care Journey Bloom in Indiranagar, Bengaluru: 2 gynaecologist visits, 3 follicular scans, nutrition, yoga or fitness and dermatology in one package.",
+    leadStrong: "MyStree Care Journey: Bloom is one package",
     lead: " and brings together two gynaecologist consultations, three follicular scans, a nutrition consultation, a yoga or fitness session of your choice and a dermatology consultation, at our clinic on 13th Main Road, Indiranagar, Bengaluru.",
     chips: ["Trying to conceive", "Five kinds of care", "In-clinic, Indiranagar"],
     price: 4999,
@@ -546,7 +551,7 @@ export const PACKAGES: readonly CarePackage[] = [
     glanceLead:
       "Care Journey: Bloom is a fixed-price package for women and couples trying to conceive, with gynaecology, ovulation scans, nutrition, a yoga or fitness session and dermatology at MyStree in Indiranagar, Bengaluru.",
     facts: [
-      { term: "Price", value: `₹4,999. ${TERMS}` },
+      { term: "Package", value: `One package for all of the above. ${TERMS}` },
       {
         term: "Includes",
         value: "2 gynaecologist consultations, 3 follicular scans, 1 nutrition consultation, 1 yoga or fitness session and 1 dermatology consultation.",
@@ -556,22 +561,22 @@ export const PACKAGES: readonly CarePackage[] = [
     ],
     whyHeading: "Why bloom with MyStree?",
     stats: [
-      { figure: "₹4,999", label: "for five kinds of care in one package" },
+      { figure: "2", label: "gynaecologist consultations, to plan and to review" },
       { figure: "3", label: "follicular scans across one cycle" },
       { figure: "5", label: "specialties: gynaecology, scans, nutrition, movement and dermatology" },
     ],
     faqHeading: "Care Journey: Bloom, answered",
     faqs: [
       {
-        question: "How much does the Care Journey Bloom package cost?",
+        question: "What does the Care Journey Bloom package include?",
         answer:
-          "MyStree Care Journey: Bloom costs ₹4,999 at MyStree in Indiranagar, Bengaluru. It includes 2 gynaecologist consultations, 3 follicular scans, 1 nutrition consultation, 1 yoga or fitness session of your choice and 1 dermatology consultation. Terms and conditions apply.",
+          "MyStree Care Journey: Bloom is a package at MyStree in Indiranagar, Bengaluru. It includes 2 gynaecologist consultations, 3 follicular scans, 1 nutrition consultation, 1 yoga or fitness session of your choice and 1 dermatology consultation. Terms and conditions apply.",
       },
       ...TTC_FAQS,
       {
         question: "What is the difference between Bloom and Basic?",
         answer:
-          "Basic, at ₹2,999, includes 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Bloom adds one yoga or fitness session of your choice and one dermatology consultation.",
+          "Basic includes 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Bloom adds one yoga or fitness session of your choice and one dermatology consultation.",
       },
     ],
     closing: "More support for your journey, all in one clinic in Indiranagar.",
@@ -590,10 +595,10 @@ export const PACKAGES: readonly CarePackage[] = [
     slug: "nutrition-care-3-months",
     name: "MyStree Nutrition Care: 3 Month Journey",
     tagline: "Not just a diet plan. A complete 3-month nutrition journey with you every step of the way.",
-    metaTitle: "3-Month Nutrition Programme, Indiranagar: ₹14,999",
+    metaTitle: "3-Month Nutrition Programme, Indiranagar",
     metaDescription:
-      "MyStree 3-month Nutrition Care in Indiranagar, Bengaluru: full assessment, 6 personalised diet plans, 6 follow-ups and WhatsApp support for ₹14,999.",
-    leadStrong: "MyStree Nutrition Care costs ₹14,999 for 3 months",
+      "MyStree 3-month Nutrition Care in Indiranagar, Bengaluru: full assessment, 6 personalised diet plans, 6 follow-ups and WhatsApp support in one package.",
+    leadStrong: "MyStree Nutrition Care is a 3-month package",
     lead: ": a detailed assessment, 6 personalised diet plans, 6 follow-up sessions, phone and WhatsApp support throughout and an end-of-journey review with our nutritionist in Indiranagar, Bengaluru. Your food, your body and your health goals, brought together in one plan.",
     chips: ["3 months", "6 plans, 6 follow-ups", "In-clinic, Indiranagar"],
     price: 14999,
@@ -698,7 +703,7 @@ export const PACKAGES: readonly CarePackage[] = [
     glanceLead:
       "MyStree Nutrition Care is a 3-month personalised nutrition programme at MyStree in Indiranagar, Bengaluru: 3 months, 6 plans, 6 follow-ups and one continuous support system.",
     facts: [
-      { term: "Price", value: `₹14,999 for 3 months. ${TERMS}` },
+      { term: "Package", value: `3 months. ${TERMS}` },
       { term: "Includes", value: "Assessment, 6 personalised diet plans, 6 follow-up sessions, phone and WhatsApp support and an end-of-journey review." },
       { term: "Tests", value: "Based on individual requirements; not necessarily included in the package fee." },
       { term: "Where", value: `${ADDRESS}.` },
@@ -712,9 +717,9 @@ export const PACKAGES: readonly CarePackage[] = [
     faqHeading: "Nutrition Care, answered",
     faqs: [
       {
-        question: "How much does the 3-month Nutrition Care programme cost?",
+        question: "What does the 3-month Nutrition Care programme include?",
         answer:
-          "MyStree Nutrition Care costs ₹14,999 for 3 months at MyStree in Indiranagar, Bengaluru. It includes a detailed assessment, 6 personalised diet plans, 6 follow-up sessions, phone and WhatsApp support and an end-of-journey review. Terms and conditions apply.",
+          "MyStree Nutrition Care is a 3-month package at MyStree in Indiranagar, Bengaluru. It includes a detailed assessment, 6 personalised diet plans, 6 follow-up sessions, phone and WhatsApp support and an end-of-journey review. Terms and conditions apply.",
       },
       {
         question: "Are blood tests included?",

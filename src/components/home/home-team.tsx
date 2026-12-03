@@ -45,27 +45,27 @@ const TOP_ROW: readonly FeaturedMember[] = [
     tone: "burgundy",
   },
   {
-    slug: "dr-chaitra-nayak",
-    name: "Dr. Chaitra Nayak",
-    role: "Gynaecology & Fertility",
-    src: "/images/specialists/dr-chaitra-nayak-cutout.webp",
+    slug: "priyanka-savina",
+    name: "Ms. Priyanka Savina",
+    role: "Clinical Nutrition & Counselling",
+    src: "/images/specialists/priyanka-savina-cutout.webp",
     tone: "blush",
   },
 ];
 
 const BOTTOM_ROW: readonly FeaturedMember[] = [
   {
-    slug: "priyanka-savina",
-    name: "Ms. Priyanka Savina",
-    role: "Clinical Nutrition & Counselling",
-    src: "/images/specialists/priyanka-savina-cutout.webp",
-    tone: "taupe",
-  },
-  {
     slug: "dr-jasmine-flora",
     name: "Dr. Jasmine Flora",
     role: "Pelvic Floor Physiotherapy",
     src: "/images/specialists/dr-jasmine-flora-cutout.webp",
+    tone: "taupe",
+  },
+  {
+    slug: "dr-raksha-m",
+    name: "Dr. Raksha M",
+    role: "Obstetrics & Gynaecology",
+    src: "/images/specialists/dr-raksha-m-cutout.webp",
     tone: "garnet",
   },
 ];

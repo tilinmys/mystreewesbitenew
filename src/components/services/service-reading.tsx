@@ -45,7 +45,7 @@ export function ServiceReading({
   if (articles.length === 0) return null;
 
   return (
-    <section className={styles.section} aria-labelledby={headingId}>
+    <section className={styles.section} data-svc-band="reading" aria-labelledby={headingId}>
       <div className={styles.inner}>
         <div className={styles.header}>
           <h2 id={headingId} className={styles.heading}>

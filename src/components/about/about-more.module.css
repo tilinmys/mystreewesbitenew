@@ -1,67 +1,141 @@
 /*
- * AboutMore — the "Learn more" band on /about.
+ * AboutMore: the "Learn more" strip on /about (restyled 3 Dec 2026).
+ * Recorded in color.md ("03 Dec 2026: About spacing audit").
  *
- * Measured from the reference page at 100% zoom: a warm grey strip 224px
- * wider than the 1536px column (so its text still starts on the column
- * edge), 192px tall, sitting directly between the figure tiles and the
- * concern grid. Text 36 → 50px/700 (trimmed to 44px for the wider Plus
- * Jakarta Sans); the link starts about two-thirds across.
+ * Shares AboutFinale's 87rem width and 1.25rem corners, sitting 1rem above
+ * it, so strip and doorway read as a pair. Soft Rose-Linen #F5ECEF (the
+ * page's S03 tone) replaces the old warm grey, which was the only grey
+ * ground on the page. No hairlines: the white space around it separates.
  */
 
-.section {
-  padding: 0 1.25rem;
-  background: var(--pure-white);
+.section.section {
+  border-top: 0;
+  /* Space above comes from the team band's own bottom padding; 1rem below
+     is the gap to the doorway. */
+  padding: 0 1.25rem 1rem;
+  background: var(--pure-white, #FFFFFF);
 }
 
 .band {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: 1rem 2rem;
-  max-width: calc(80rem + 7rem);
-  min-height: clamp(7rem, 5.5rem + 3.5vw, 9.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 87rem;
   margin: 0 auto;
-  padding: 2rem clamp(1.25rem, 5vw, 3.5rem);
-  background: color-mix(in oklab, var(--alabaster-canvas) 94%, var(--midnight-chamber));
+  padding: 1.5rem 1.25rem;
+  border-radius: 1rem;
+  background: #F5ECEF;
 }
 
-.label,
-.link {
+.copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--type-metadata-tag);
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--palette-burgundy, #800020);
+}
+
+.label {
   margin: 0;
-  color: var(--botanical-midnight);
+  color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
-  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.125rem);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 96, "SOFT" 50;
 }
 
+/* Outlined pill: the strip's one action, quieter than the doorway's
+   "Book a visit" below it. */
 .link {
+  display: inline-flex;
+  min-height: 3rem;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--pure-white, #FFFFFF);
+  box-shadow: inset 0 0 0 1.5px var(--palette-burgundy, #800020);
+  color: var(--palette-burgundy, #800020);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-ui);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
   text-decoration: none;
+  transition:
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.link span {
-  display: inline-block;
-  transition: transform 180ms ease;
+.arrow {
+  flex: none;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.link:hover span {
-  transform: translateX(6px);
+.link:hover {
+  background: var(--palette-burgundy, #800020);
+  color: var(--pure-white, #FFFFFF);
+}
+
+.link:hover .arrow {
+  transform: translateX(3px);
 }
 
 .link:focus-visible {
-  outline: 2px solid var(--botanical-midnight);
-  outline-offset: 4px;
+  outline: 2px solid var(--focus-ring, #FF0040);
+  outline-offset: 3px;
 }
 
-@media (min-width: 900px) {
+/* Phones: the doorway runs edge to edge (about-finale.module.css), so the
+   strip does too, keeping the pair one width. */
+@media (max-width: 639px) {
+  .section.section {
+    padding-inline: 0;
+  }
+
   .band {
-    grid-template-columns: minmax(0, 996fr) minmax(0, 540fr);
+    border-radius: 0;
+    padding-inline: var(--svc-pad-x, 1.25rem);
+  }
+}
+
+/* Phones: the pill runs full width, the easier thumb target. */
+@media (max-width: 479px) {
+  .link {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 640px) {
+  .band {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border-radius: 1.25rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link span {
+  .link,
+  .arrow {
     transition: none;
+  }
+
+  .link:hover .arrow {
+    transform: none;
   }
 }

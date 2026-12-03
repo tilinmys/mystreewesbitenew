@@ -8,7 +8,7 @@
 
 .section {
   padding: var(--svc-pad-y) var(--svc-pad-x);
-  background: var(--svc-mist);
+  background: var(--svc-paper, #FFFFFF);
 }
 
 .inner {
@@ -74,8 +74,9 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border-radius: 4px;
-  background: var(--alabaster-canvas);
+  border: 1px solid #E5D6DB;
+  border-radius: 0.75rem;
+  background: #F5ECEF;
 }
 
 .image {
