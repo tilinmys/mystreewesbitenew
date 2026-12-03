@@ -351,9 +351,10 @@ export function Team2MeetProviders({
 
                     {/* Functional clinical strip: fee + live next slot */}
                     <div className={styles.clinicalStrip}>
-                      {feeMeta && feeMeta.fee > 0 ? (
+                      {/* No fees on the site (4 Dec 2026): duration only. */}
+                      {feeMeta ? (
                         <span className={styles.feeText}>
-                          <strong>₹{feeMeta.fee.toLocaleString("en-IN")}</strong> · {feeMeta.durationMinutes} min
+                          <strong>{feeMeta.durationMinutes} min</strong> consultation
                         </span>
                       ) : (
                         <span className={styles.feeText}>

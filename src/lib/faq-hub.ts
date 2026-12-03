@@ -46,7 +46,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "What is MyStree?",
         answer:
-          "MyStree is a women's health clinic in Indiranagar, Bengaluru. In one place you can see gynaecologists and obstetricians, a reproductive endocrinologist, a nutritionist, a pelvic floor physiotherapist, a dermatologist, a yoga therapist, a psychologist and a psychiatrist.",
+          "MyStree is a women's health clinic in Indiranagar, Bengaluru. In one place you can see gynaecologists and obstetricians (OB-GYNs), a nutritionist, a pelvic floor physiotherapist, a dermatologist, a yoga therapist, a psychologist and a psychiatrist.",
       },
       {
         question: "Will the doctor judge me if I'm not married?",
@@ -61,12 +61,12 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "Can I see a woman doctor?",
         answer:
-          "Yes. MyStree's founders, high-risk obstetrician Dr. Smitha A.P and obstetrician and gynaecologist Dr. Surbhi Sinha, along with obstetricians and gynaecologists Dr. Raksha M and Dr. Isha Shetty, are women, and you can choose your doctor when you book. Male partners can see urologist and andrologist Dr. Sitaram M.",
+          "Yes. MyStree's founders, high-risk obstetrician Dr. Smitha A.P and obstetrician and gynaecologist Dr. Surbhi Sinha, along with obstetricians and gynaecologists Dr. Raksha M and Dr. Isha Shetty, are women, so you can see a woman gynaecologist in Indiranagar and choose your doctor when you book. Male partners can see urologist and andrologist Dr. Sitaram M.",
       },
       {
         question: "Where is MyStree?",
         answer:
-          "MyStree is at No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008, a short distance from 100 Feet Road. It is easy to reach from Domlur, Jeevan Bhima Nagar, HAL and Old Airport Road.",
+          "MyStree is at No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008, a short distance from 100 Feet Road. It is easy to reach from Domlur, Jeevan Bhima Nagar, HAL, CMH Road and Old Airport Road.",
       },
       {
         question: "What are your opening hours?",
@@ -87,7 +87,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "How much does a consultation cost?",
         answer:
-          "Consultation fees depend on the doctor and range from about ₹600 to ₹1,500. Most gynaecology and pregnancy consultations are ₹700. The exact fee is always shown on the booking page before you confirm.",
+          "Consultation fees depend on the doctor and the type of visit. The exact fee is always shown on the booking page before you confirm, and the care team can tell you on WhatsApp or by phone.",
       },
       {
         question: "Can I see a doctor online?",
@@ -112,7 +112,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "What should I bring to my first appointment?",
         answer:
-          "Bring any recent blood tests, scan reports and prescriptions, a list of medicines and supplements you take, and the date your last period started. A few notes on your symptoms and questions help you make the most of the time.",
+          "For a first gynaecologist appointment, bring any recent blood tests, scan reports and prescriptions, a list of medicines and supplements you take, and the date your last period started. A few notes on your symptoms and questions help you make the most of the time.",
       },
     ],
   },
@@ -153,12 +153,12 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "When should I start Pap smear tests?",
         answer:
-          "Most guidance in India advises starting cervical screening between 25 and 30 and repeating it every three to five years, depending on the test. Your gynaecologist will advise whether you need a Pap smear, an HPV test or both.",
+          "Most guidance in India advises starting cervical screening between 25 and 30 and repeating it every three to five years, depending on the test. Your gynaecologist will advise whether you need a Pap smear, an HPV test or both, and both can be done at the clinic in Indiranagar.",
       },
       {
         question: "Do you offer cervical cancer prevention advice?",
         answer:
-          "Yes. Your gynaecologist can explain cervical cancer screening and the ways to lower the risk of cervical cancer, and advise what suits your age and history.",
+          "Yes. Your gynaecologist can explain cervical cancer screening, HPV vaccination and the other ways to lower the risk of cervical cancer, and advise what suits your age and history.",
       },
     ],
   },
@@ -169,7 +169,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "My period is late and I'm not pregnant. Why?",
         answer:
-          "Stress, a big change in weight or exercise, illness, travel, thyroid problems and PCOS are common reasons for a late period. See a doctor if your period is more than three months late, or if late periods keep happening.",
+          "Stress, a big change in weight or exercise, illness, travel, thyroid problems and PCOS are common reasons for a late or delayed period. See a doctor if your period is more than three months late, or if late periods keep happening.",
       },
       {
         question: "Is it normal to get my period twice a month?",
@@ -282,7 +282,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "What treatment options are there for menopause symptoms?",
         answer:
-          "Options range from lifestyle and nutrition changes to medical treatments, some with hormones and some without. Each has benefits and risks that depend on your health and history, so your gynaecologist explains them with you before you decide.",
+          "Options range from lifestyle and nutrition changes to medical treatments, some with hormones (hormone replacement therapy, or HRT) and some without. Each has benefits and risks that depend on your health and history, so your gynaecologist explains them with you before you decide.",
       },
       {
         question: "Do I still need contraception during perimenopause?",
@@ -303,7 +303,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "At what age should a girl first see a gynaecologist?",
         answer:
-          "Between 13 and 15 is a good time, even without a problem. It is usually just a conversation about periods, growth, skin and mood. Come sooner for painful, heavy or irregular periods.",
+          "Between 13 and 15 is a good time for a first gynaecology visit, even without a problem. It is usually just a conversation about periods, growth, skin and mood. Come sooner for painful, heavy or irregular periods.",
       },
       {
         question: "Will my parents be told what I say?",
@@ -329,7 +329,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "Is it normal to leak urine when I cough or sneeze?",
         answer:
-          "It is common, especially after childbirth, but it is not something you have to live with. Supervised pelvic floor physiotherapy is the recommended first treatment for this kind of leakage.",
+          "It is common, especially after childbirth, but it is not something you have to live with. Supervised pelvic floor physiotherapy with a women's health physiotherapist is the recommended first treatment for this kind of leakage, called stress urinary incontinence.",
       },
       {
         question: "Why does sex hurt?",
@@ -349,7 +349,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "When can I start exercising after delivery?",
         answer:
-          "Gentle walking and pelvic floor exercises can usually start within days of a normal delivery. Most women are checked at about six weeks before returning to running or high-impact exercise, and recovery after a caesarean takes longer.",
+          "Gentle walking and pelvic floor exercises can usually start within days of a normal delivery. Most women have a postnatal check at about six weeks before returning to running or high-impact exercise, and recovery after a caesarean takes longer.",
       },
     ],
   },
@@ -360,7 +360,7 @@ export const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: "Is it normal to feel low after having a baby?",
         answer:
-          "Feeling tearful and overwhelmed in the first two weeks, the baby blues, is very common. If low mood, anxiety or numbness lasts longer than two weeks or is getting worse, it may be postnatal depression, which is treatable, so please ask for help.",
+          "Feeling tearful and overwhelmed in the first two weeks, the baby blues, is very common. If low mood, anxiety or numbness lasts longer than two weeks or is getting worse, it may be postnatal (postpartum) depression, which is treatable, so please ask for help.",
       },
       {
         question: "Can hormones affect my mood?",

@@ -1,5 +1,5 @@
 /*
- * AboutPurpose: mission, vision and values on /about. Recorded in color.md
+ * AboutPurpose: mission and vision on /about (two cards since 4 Dec 2026). Recorded in color.md
  * ("03 Dec 2026: About mission, vision and values band").
  *
  *   ground   Dark burgundy #561024 -> #42091A. Red stays in it at the
@@ -71,111 +71,105 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 1.5rem 1.375rem 1.625rem;
+  padding: 1.5rem 1.375rem 1.75rem;
   border-radius: 1rem;
   background: #FFFFFF;
   /* The cherry rule sits inside the rounded corner, clipped by it. */
   box-shadow: inset 0 3px 0 #9E1B32;
 }
 
-/* Every icon sits in the same 28px box, so the three titles start on one
-   line across the row. */
+/* Icon and title on one line. */
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .icon {
   display: block;
   flex: none;
   width: 1.75rem;
   height: 1.75rem;
-  margin-bottom: 1.25rem;
   color: #9E1B32;
 }
 
-/* Fraunces for the three titles: short, set large and read as names, as in
-   the reference; the serif stays at 400. */
 .section .cardTitle {
   margin: 0;
   color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
-  font-size: var(--type-title-lg);
+  font-size: var(--type-title-md);
   font-weight: 400;
   line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-variation-settings: "opsz" 72, "SOFT" 50;
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50;
 }
 
-/* One body style for all three cards: the mission and vision paragraphs
-   and the values list share size, weight, colour, leading and the gap
-   under the title, so the row reads as one typographic system. */
-.text,
-.points li {
+/* The statement itself: serif, a step above the body, Oxblood. */
+.lead {
+  margin: 1.1rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid #F0E1E5;
+  color: var(--palette-oxblood, #5C0017);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.1875rem, 1.05rem + 0.4vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.004em;
+  text-wrap: pretty;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50;
+}
+
+.text {
+  margin: 0.9rem 0 0;
   color: var(--text-dark, #3E1E26);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   font-weight: 400;
-  line-height: 1.65;
-  letter-spacing: 0;
+  line-height: 1.7;
+  text-wrap: pretty;
 }
 
-.text,
-.points {
-  margin: 0.875rem 0 0;
+/* ------------------------------------------------ sign-off */
+
+.signoff {
+  max-width: 44rem;
+  margin: clamp(2.25rem, 1.75rem + 1.5vw, 3.25rem) auto 0;
+  text-align: center;
 }
 
-.points {
-  display: grid;
-  gap: 0.35rem;
-  padding: 0;
-  list-style: none;
+.belief {
+  margin: 0;
+  color: #FFFFFF;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50;
 }
 
-.points li {
-  position: relative;
-  padding-left: 1.1rem;
+.belief em {
+  color: #F8C6D2;
+  font-style: italic;
 }
 
-/* Marker centred on the first line's x-height. */
-.points li::before {
-  position: absolute;
-  top: calc(0.825em - 2.5px);
-  left: 0.1rem;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #9E1B32;
-  content: "";
+.tagline {
+  margin: 1.25rem 0 0;
+  color: rgb(255 236 241 / 0.78);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-/* ------------------------------------------------ phones and tablets
-   One header line per card (icon, then title), words beneath. A stacked
-   icon row wastes the card's width when cards run full width. */
-@media (max-width: 899px) {
-  .card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: 0.75rem;
-  }
-
-  .icon {
-    grid-column: 1;
-    grid-row: 1;
-    margin: 0;
-  }
-
-  .section .cardTitle {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: var(--type-title-md);
-  }
-
-  .text,
-  .points {
-    grid-column: 1 / -1;
-  }
-
-  .text,
-  .points li {
-    font-size: var(--type-body);
-  }
+.brand {
+  color: #FFFFFF;
 }
 
 /* ------------------------------------------------ tablet */
@@ -186,22 +180,29 @@
   }
 
   .card {
-    padding: 1.75rem 1.75rem 1.875rem;
+    padding: 1.875rem 1.875rem 2rem;
+  }
+
+  .text {
+    font-size: var(--type-body-lg);
   }
 }
 
-/* ------------------------------------------------ three across */
+/* ------------------------------------------------ two across */
 
 @media (min-width: 900px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1rem, 1.6vw, 1.5rem);
   }
 
   .card {
-    display: flex;
-    padding: clamp(1.75rem, 1.25rem + 1vw, 2.25rem);
+    padding: clamp(2rem, 1.5rem + 1vw, 2.5rem);
     border-radius: 1.25rem;
+  }
+
+  .section .cardTitle {
+    font-size: var(--type-title-lg);
   }
 }
 
@@ -219,8 +220,10 @@
       animation-range: entry 6% entry 52%;
     }
 
-    .card:nth-child(3) {
-      animation-range: entry 12% entry 60%;
+    .signoff {
+      animation: purpose-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
     }
   }
 }

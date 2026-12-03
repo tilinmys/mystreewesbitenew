@@ -10,7 +10,7 @@ import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceReading } from "@/components/services/service-reading";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
 import { getArticles } from "@/lib/cms";
-import { SITE_URL, clinic } from "@/lib/clinic";
+import { SITE_URL, clinic, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { getDoctors } from "@/lib/doctors-repository";
 import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
 import styles from "@/components/services/service-page.module.css";
@@ -33,12 +33,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}${PAGE_PATH}`,
     type: "website",
     siteName: "MyStree Women's Health Clinic",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Women's Health Check & Pap Smear in Indiranagar | MyStree",
     description:
       "Preventive gynaecology visits, Pap smear screening and clinical breast examinations in Indiranagar, Bengaluru.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

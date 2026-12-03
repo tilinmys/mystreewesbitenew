@@ -249,7 +249,7 @@ const careOfferings: readonly QAItem[] = [
   {
     question: "A clear plan for your next chapter",
     answer:
-      "Talk through your delivery preferences, hospital arrangements, and emergency transport routes. Dr. Smitha A.P and our team maintain close delivery partnerships across premier maternity hospitals in Indiranagar.",
+      "Talk through your delivery preferences, hospital arrangements, and emergency transport routes. Dr. Smitha A.P and our team maintain close delivery partnerships across established maternity hospitals in Indiranagar.",
   },
   {
     question: "Support beyond the birth",
@@ -696,7 +696,6 @@ export function PrenatalTeam({ doctors }: { doctors: readonly Doctor[] }) {
           {doctors.map((doctor, i) => {
             const meta = prenatalDoctorMeta[doctor.slug];
             const displayTitle = meta?.title ?? doctor.title;
-            const displayFee = meta?.fee ?? verifiedFacts.consultationFee;
             const displayLocation =
               meta?.clinicLocation ?? "Indiranagar Clinic";
             const displayTags = meta?.tags ?? [
@@ -770,9 +769,7 @@ export function PrenatalTeam({ doctors }: { doctors: readonly Doctor[] }) {
                       <MapPin size={13} aria-hidden="true" />
                       <span>{displayLocation}</span>
                     </div>
-                    <div className={styles.metaFee}>
-                      <span>{displayFee}</span>
-                    </div>
+                    {/* No fees on the site (4 Dec 2026). */}
                   </div>
 
                   {/* Primary User Aims: Book Appointment & View Full Profile */}

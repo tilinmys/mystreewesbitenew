@@ -11,7 +11,7 @@ import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
 import styles from "@/components/services/service-page.module.css";
-import { SITE_URL, clinic } from "@/lib/clinic";
+import { SITE_URL, clinic, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
 
 /*
@@ -53,6 +53,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}${PAGE_PATH}`,
     type: "website",
     siteName: "MyStree Women's Health Clinic",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -78,7 +79,7 @@ const PCOS_FAQS = [
   {
     question: "Does PCOS mean I cannot get pregnant, and can it be managed long term?",
     answer:
-      "No. While PCOS can delay ovulation, many women conceive naturally or with medical guidance. Although there is no single permanent cure, steady nutrition, regular activity, blood-sugar and cholesterol monitoring, and medical treatment manage symptoms effectively.",
+      "No. While PCOS can delay ovulation, many women conceive naturally or with medical guidance. Although there is no single permanent cure, steady nutrition, regular activity, blood-sugar and cholesterol monitoring, and medical treatment can help manage symptoms.",
   },
 ] as const;
 

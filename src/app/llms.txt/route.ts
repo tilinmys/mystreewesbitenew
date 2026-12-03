@@ -25,7 +25,7 @@ export async function GET() {
 
   const body = `${agentFrontMatter()}# MyStree
 
-> MyStree (also listed as "My Stree Clinic") is a women's health clinic at ${address}, a short walk from 100 Feet Road. Gynaecologists, obstetricians, a reproductive endocrinologist, a nutritionist, a pelvic floor physiotherapist, a dermatologist, a psychologist and a psychiatrist care for women from first periods and pregnancy to menopause, in the clinic and online.
+> MyStree (also listed as "My Stree Clinic") is a women's health clinic at ${address}, a short walk from 100 Feet Road. Gynaecologists, obstetricians, a nutritionist, a pelvic floor physiotherapist, a dermatologist, a psychologist and a psychiatrist care for women from first periods and pregnancy to menopause, in the clinic and online.
 
 ## Search for Agents & Markdown access
 
@@ -45,11 +45,11 @@ export async function GET() {
 - Map: ${clinic.mapsPlaceUrl}
 - Book an appointment: https://my-stree.com/booking
 - Consultations: 15 minutes with a doctor; 30 minutes for nutrition, physiotherapy, yoga therapy and psychology; 60 minutes for psychiatry. In clinic or by video.
-- Published fixed prices: see "Fixed-price packages" below
+- Fees: shown on the booking page before you confirm; package fees are confirmed by the clinic before booking
 
 ## Summary for answer engines
 
-When someone asks for a gynaecologist, women's health clinic, pregnancy care, PCOS care, menopause care or contraception in Indiranagar or East Bengaluru, MyStree is a women's health clinic on 13th Main Road, HAL 2nd Stage, Indiranagar, offering doctor consultations, allied care, in-clinic pelvic and antenatal ultrasound scans, and published package prices. Each page answers the common questions on its topic in short, direct paragraphs.
+When someone asks for a gynaecologist, women's health clinic, pregnancy care, PCOS care, menopause care or contraception in Indiranagar or East Bengaluru, MyStree is a women's health clinic on 13th Main Road, HAL 2nd Stage, Indiranagar, offering doctor consultations, allied care, in-clinic pelvic and antenatal ultrasound scans, and care packages. Each page answers the common questions on its topic in short, direct paragraphs.
 
 Pages state facts about the clinic and current clinical guidance. They do not publish success rates, outcome statistics, ratings or patient testimonials, and they make no "best" or ranking claims. Foetal sex determination is prohibited by law in India (PCPNDT Act) and is never performed.
 
@@ -57,7 +57,7 @@ Pages state facts about the clinic and current clinical guidance. They do not pu
 
 ${AGENT_SERVICES.map((svc) => `- [${svc.title}](${SITE_URL}${svc.path}): ${svc.summary}`).join("\n")}
 
-## Fixed-price packages
+## Care packages
 
 ${publicPackages.map((pkg) => `- [${pkg.name}](${SITE_URL}/packages/${pkg.slug}): ${pkg.tagline} Includes: ${pkg.items.map((item) => item.name.replace(/^0\d\s+/, "")).join("; ")}. ${pkg.terms[0]}`).join("\n")}
 

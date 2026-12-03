@@ -422,7 +422,7 @@ export function ContactHubClient() {
                     className={styles.consentCheckbox}
                   />
                   <span>
-                    I consent to MyStree using my name, mobile number, and preferred timing to
+                    I consent to MyStree using my name, mobile number, care area and preferred timing to
                     respond to this appointment request via WhatsApp or phone, as explained in the{" "}
                     <Link href="/privacy-policy">Privacy Policy</Link>. I understand nothing is
                     sent until I press send in WhatsApp and will not include medical details here.
@@ -542,11 +542,12 @@ export function ContactHubClient() {
           </p>
         </div>
 
-        {/* 5 Social Media Channels (Facebook, Twitter/X, YouTube, LinkedIn, Instagram) */}
+        {/* The clinic's four social channels (handles checked live, 4 Dec 2026; the
+            X handle did not exist and was removed). */}
         <div className={styles.socialIconsRow} role="list" aria-label="Social media channels">
           {/* Facebook */}
           <a
-            href="https://facebook.com/mystreeclinic"
+            href="https://www.facebook.com/mystreeforyou"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Visit MyStree on Facebook"
@@ -557,22 +558,9 @@ export function ContactHubClient() {
             </svg>
           </a>
 
-          {/* Twitter / X */}
-          <a
-            href="https://twitter.com/mystreeclinic"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit MyStree on X (formerly Twitter)"
-            className={`${styles.socialBadge}`}
-          >
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-          </a>
-
           {/* YouTube */}
           <a
-            href="https://youtube.com/@mystreeclinic"
+            href="https://www.youtube.com/@Mystreeforyou"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Visit MyStree on YouTube"
@@ -585,7 +573,7 @@ export function ContactHubClient() {
 
           {/* LinkedIn */}
           <a
-            href="https://linkedin.com/company/mystreeclinic"
+            href="https://www.linkedin.com/company/my-stree-for-you"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Visit MyStree on LinkedIn"
@@ -598,7 +586,7 @@ export function ContactHubClient() {
 
           {/* Instagram */}
           <a
-            href="https://instagram.com/mystreeclinic"
+            href="https://www.instagram.com/mystreeforyou"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Visit MyStree on Instagram"

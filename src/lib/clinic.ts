@@ -28,3 +28,13 @@ export const clinic = {
 
 /** Human-readable area line, used where a full street address is not required. */
 export const clinicArea = `${clinic.locality}, ${clinic.city}`;
+
+/** Default social share image (1200x630, the watercolour hero). Pages that
+ * set their own `openGraph` replace the root one, so each passes this in
+ * unless it has a more specific picture (4 Dec 2026). */
+export const DEFAULT_OG_IMAGE = {
+  url: "/images/og/mystree-og-watercolour.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Watercolour of a woman's profile in burgundy washes, MyStree women's health clinic, Indiranagar",
+} as const;

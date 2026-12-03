@@ -1,7 +1,7 @@
 import { SITE_URL, clinic } from "@/lib/clinic";
 import { getPosts, plainText } from "@/lib/cms";
 import { getDoctors } from "@/lib/doctors-repository";
-import { FAQ_CATEGORIES } from "@/lib/faqs-data";
+import { FAQ_TOPICS } from "@/lib/faq-hub";
 import { PACKAGES } from "@/lib/packages";
 import { HOME_FAQ_ITEMS } from "@/components/home/home-faq-data";
 
@@ -143,14 +143,6 @@ export const AGENT_SERVICES: readonly AgentServiceEntry[] = [
     details:
       "Confidential counselling and psychiatric care tailored to women's life transitions, including perinatal and postpartum mood changes, fertility stress, pregnancy loss, PMDD, relationship stress, and burnout.",
     keywords: ["psychology", "psychiatry", "therapy", "therapist", "counselling", "anxiety", "postpartum depression", "mental health"],
-  },
-  {
-    path: "/services/fertility-clinic",
-    title: "Fertility & Pre-Conception Care",
-    summary: "Pre-conception evaluations, follicular tracking scans, and fertility workups in Indiranagar.",
-    details:
-      "Structured fertility consultations, hormone testing, in-clinic follicular ultrasound tracking, and partner guidance before pursuing advanced assisted reproduction.",
-    keywords: ["fertility", "conceive", "trying to conceive", "ttc", "follicular scan", "infertility", "preconception"],
   },
 ];
 
@@ -304,21 +296,16 @@ async function buildSearchCorpus(): Promise<SearchDoc[]> {
     });
   }
 
-  // 6. Full 125-question Clinical FAQ Knowledge Base
-  for (const cat of FAQ_CATEGORIES) {
-    for (const faq of cat.faqs) {
+  // 6. The /faqs page's own questions (lib/faq-hub.ts), word for word, so
+  //    agents read exactly what people and Google read (4 Dec 2026: the
+  //    retired 134-question set carried an old address).
+  for (const topic of FAQ_TOPICS) {
+    for (const faq of topic.entries) {
       docs.push({
-        path: `/faqs#${cat.id}`,
-        title: `${faq.question} (${cat.shortTitle})`,
-        tags: `faq ${cat.title} ${cat.shortTitle}`,
-        body: [
-          `### ${faq.question}`,
-          "",
-          faq.answer,
-          faq.internalLink ? `\n- Related page: ${SITE_URL}${faq.internalLink.href}` : null,
-        ]
-          .filter(Boolean)
-          .join("\n"),
+        path: `/faqs#${topic.id}`,
+        title: `${faq.question} (${topic.label})`,
+        tags: `faq ${topic.label}`,
+        body: [`### ${faq.question}`, "", faq.answer].join("\n"),
       });
     }
   }
@@ -585,11 +572,11 @@ export async function renderPathAsMarkdown(pathname: string): Promise<string | n
       "",
       `URL: ${SITE_URL}/faqs`,
       "",
-      ...FAQ_CATEGORIES.map((cat) =>
+      ...FAQ_TOPICS.map((topic) =>
         [
-          `## ${cat.title}`,
+          `## ${topic.label}`,
           "",
-          ...cat.faqs.map((f) => `### ${f.question}\n\n${f.answer}\n`),
+          ...topic.entries.map((f) => `### ${f.question}\n\n${f.answer}\n`),
         ].join("\n"),
       ),
     ].join("\n");

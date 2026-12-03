@@ -1,11 +1,12 @@
 /**
- * Fixed-price care packages: the single source for every /packages/[slug]
+ * Care packages: the single source for every /packages/[slug]
  * page, the sitemap and llms.txt. The navbar's list is lib/package-nav.ts.
  *
  * PRICES ARE NOT SHOWN (user instruction, 3 Dec 2026): no package fee may
  * appear on any page, metadata, structured data, chat reply or agent file.
  * `price`, `priceDisplay` and `priceNote` stay as internal records only and
- * must not be rendered. Copy says "package" / "all-inclusive" instead.
+ * must not be rendered. Copy says "package" / "one package" instead
+ * (never "all-inclusive" or "fixed-price": no price is shown).
  *
  * Names, inclusions, prices and terms are the clinic's own (supplied 24 Oct
  * 2026). Do not add inclusions, discounts or "original" prices the clinic
@@ -138,8 +139,8 @@ export const PACKAGES: readonly CarePackage[] = [
     tagline: "Care before, during and after your IUD fitting.",
     metaTitle: "Hormonal IUD Fitting Package in Indiranagar",
     metaDescription:
-      "Hormonal IUD fitting at MyStree, Indiranagar, all-inclusive: gynaecologist visits before and after, the device, the fitting and prescribed medicines.",
-    leadStrong: "Hormonal IUD Care at MyStree is an all-inclusive package",
+      "Hormonal IUD fitting at MyStree, Indiranagar, as one package: gynaecologist visits before and after, the device, the fitting and prescribed medicines.",
+    leadStrong: "Hormonal IUD Care at MyStree is a single package",
     lead: ", covering a gynaecologist consultation before and after, the device, the fitting, prescribed medication and consumables, in our clinic on 13th Main Road, Indiranagar, Bengaluru.",
     chips: ["Hormonal IUD", "In-clinic, Indiranagar"],
     price: 7500,
@@ -190,20 +191,20 @@ export const PACKAGES: readonly CarePackage[] = [
     suitsLabel: "Who it may suit",
     suits: [
       { title: "You want long-acting contraception", text: "A hormonal IUD stays in place for several years, with no daily pill to remember." },
-      { title: "Your periods are heavy or painful", text: "Your gynaecologist can explain whether a hormonal IUD is an option for you." },
+      { title: "For heavy or painful periods", text: "Your gynaecologist can explain whether a hormonal IUD is an option for you." },
       { title: "You are in perimenopause or menopause", text: "Your gynaecologist can explain whether it fits with your menopause care." },
       { title: "You have had a baby or are breastfeeding", text: "Your gynaecologist advises on timing after birth and while breastfeeding." },
     ],
     terms: [TERMS],
     glanceHeading: "Hormonal IUD care at MyStree, at a glance",
     glanceLead:
-      "Hormonal IUD Care is a fixed-price package for having a hormonal IUD fitted at MyStree in Indiranagar, Bengaluru, with a consultation before and after the procedure.",
+      "Hormonal IUD Care is a single package for having a hormonal IUD fitted at MyStree in Indiranagar, Bengaluru, with a consultation before and after the procedure.",
     facts: [
       {
         term: "What it is",
         value: "A hormonal intrauterine system: a small T-shaped device placed in the uterus that releases a low dose of a progestogen hormone.",
       },
-      { term: "Package", value: `All-inclusive. ${TERMS}` },
+      { term: "Package", value: `One package. ${TERMS}` },
       { term: "Fitting time", value: "Usually 15 to 20 minutes." },
       { term: "Fitted by", value: "A MyStree gynaecologist, in the clinic's procedure room." },
       { term: "Where", value: `${ADDRESS}.` },
@@ -219,7 +220,7 @@ export const PACKAGES: readonly CarePackage[] = [
       {
         question: "What does Hormonal IUD Care at MyStree in Indiranagar, Bengaluru include?",
         answer:
-          "Hormonal IUD Care is an all-inclusive package at MyStree on 13th Main Road, Indiranagar, Bengaluru. It covers a consultation with a gynaecologist before the procedure, the device, the fitting, a consultation after the procedure, medication as prescribed by the gynaecologist and procedure-related consumables. Terms and conditions apply.",
+          "Hormonal IUD Care is a single package at MyStree on 13th Main Road, Indiranagar, Bengaluru. It covers a consultation with a gynaecologist before the procedure, the device, the fitting, a consultation after the procedure, medication as prescribed by the gynaecologist and procedure-related consumables. Terms and conditions apply.",
       },
       {
         question: "How long does a hormonal IUD stay in place?",
@@ -252,10 +253,10 @@ export const PACKAGES: readonly CarePackage[] = [
     slug: "mtp-care",
     name: "MTP Care Package",
     tagline: "Guided care, from consultation to follow-up.",
-    metaTitle: "MTP Care Package in Indiranagar, All-Inclusive",
+    metaTitle: "MTP Care Package in Indiranagar",
     metaDescription:
-      "MTP care at MyStree, Indiranagar under the MTP Act: two gynaecologist visits, two scans, a CBC blood test and prescribed medicines, all-inclusive.",
-    leadStrong: "The MTP Care Package at MyStree is all-inclusive",
+      "MTP care at MyStree, Indiranagar under the MTP Act: two gynaecologist visits, two scans, a CBC blood test and prescribed medicines, as one package.",
+    leadStrong: "The MTP Care Package at MyStree is one package",
     lead: ", covering two gynaecologist consultations, two scans, a CBC blood test and medication as prescribed by the gynaecologist. Care is provided under the Medical Termination of Pregnancy Act, and whether it is right for you is decided with your gynaecologist after an assessment.",
     chips: ["Under the MTP Act", "Confidential under the MTP Act", "In-clinic, Indiranagar"],
     price: 7000,
@@ -320,9 +321,9 @@ export const PACKAGES: readonly CarePackage[] = [
     ],
     glanceHeading: "MTP care at MyStree, at a glance",
     glanceLead:
-      "The MTP Care Package is a fixed-price package of consultations, scans, a blood test and prescribed medication for women considering a medical termination of pregnancy at MyStree in Indiranagar, Bengaluru.",
+      "The MTP Care Package is a single package of consultations, scans, a blood test and prescribed medication for women considering a medical termination of pregnancy at MyStree in Indiranagar, Bengaluru.",
     facts: [
-      { term: "Package", value: `All-inclusive. ${TERMS}` },
+      { term: "Package", value: `One package. ${TERMS}` },
       { term: "Includes", value: "2 gynaecologist consultations, 2 scans, a CBC test and medication as prescribed by the gynaecologist." },
       { term: "Law", value: "Medical Termination of Pregnancy Act, 1971, as amended in 2021." },
       { term: "Consent", value: "An adult woman's own written consent. A guardian's consent is needed under 18." },
@@ -339,7 +340,7 @@ export const PACKAGES: readonly CarePackage[] = [
       {
         question: "What does the MTP Care Package at MyStree in Indiranagar, Bengaluru include?",
         answer:
-          "The MTP Care Package is all-inclusive at MyStree on 13th Main Road, Indiranagar, Bengaluru. It covers two gynaecologist consultations, two scans, a CBC test and medication as prescribed by the gynaecologist. Terms and conditions apply.",
+          "The MTP Care Package is one package at MyStree on 13th Main Road, Indiranagar, Bengaluru. It covers two gynaecologist consultations, two scans, a CBC test and medication as prescribed by the gynaecologist. Terms and conditions apply.",
       },
       {
         question: "Is medical termination of pregnancy legal in India?",
@@ -367,7 +368,7 @@ export const PACKAGES: readonly CarePackage[] = [
   {
     slug: "care-journey-basic",
     name: "MyStree Care Journey: Basic",
-    tagline: "For the ones trying to conceive: start your journey with the right care and guidance.",
+    tagline: "For couples planning a pregnancy: a clear first step, with care and guidance.",
     metaTitle: "Trying to Conceive Scans Package, Indiranagar",
     metaDescription:
       "MyStree Care Journey Basic in Indiranagar, Bengaluru: 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation in one package.",
@@ -394,7 +395,7 @@ export const PACKAGES: readonly CarePackage[] = [
     notices: [PCPNDT],
     glanceHeading: "Care Journey: Basic, at a glance",
     glanceLead:
-      "Care Journey: Basic is a fixed-price package for women and couples trying to conceive, combining gynaecologist consultations, ovulation tracking by ultrasound and nutrition advice at MyStree in Indiranagar, Bengaluru.",
+      "Care Journey: Basic is a single package for women and couples trying to conceive, combining gynaecologist consultations, ovulation tracking by ultrasound and nutrition advice at MyStree in Indiranagar, Bengaluru.",
     facts: [
       { term: "Package", value: `One package for all of the above. ${TERMS}` },
       { term: "Includes", value: "2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation." },
@@ -475,14 +476,14 @@ export const PACKAGES: readonly CarePackage[] = [
     suitsLabel: "Who it suits",
     suits: [
       { title: "You want care for more than one thing at once", text: "Cycle tracking, food, movement and skin, arranged at one clinic." },
-      { title: "You have PCOS or hormonal skin and hair changes", text: "A dermatology consultation sits alongside your gynaecology and nutrition care." },
+      { title: "For PCOS or hormonal skin and hair changes", text: "A dermatology consultation sits alongside your gynaecology and nutrition care." },
       { title: "You want to start moving more", text: "Choose a yoga or fitness session as part of your plan." },
     ],
     terms: [TERMS, "Tests not listed in the package, such as blood tests or a semen analysis, are separate from it if your gynaecologist advises them."],
     notices: [PCPNDT],
     glanceHeading: "Care Journey: Bloom, at a glance",
     glanceLead:
-      "Care Journey: Bloom is a fixed-price package for women and couples trying to conceive, with gynaecology, ovulation scans, nutrition, a yoga or fitness session and dermatology at MyStree in Indiranagar, Bengaluru.",
+      "Care Journey: Bloom is a single package for women and couples trying to conceive, with gynaecology, ovulation scans, nutrition, a yoga or fitness session and dermatology at MyStree in Indiranagar, Bengaluru.",
     facts: [
       { term: "Package", value: `One package for all of the above. ${TERMS}` },
       {
@@ -624,7 +625,7 @@ export const PACKAGES: readonly CarePackage[] = [
     ],
     suitsLabel: "Who it suits",
     suits: [
-      { title: "You are managing PCOS, thyroid or blood sugar", text: "Your plan is set around your health markers, in coordination with your doctor where needed." },
+      { title: "For PCOS, thyroid or blood sugar care", text: "Your plan is set around your health markers, in coordination with your doctor where needed." },
       { title: "You want lasting change, not a crash diet", text: "Plans change with you over three months instead of one chart to follow forever." },
       {
         title: "You are planning a pregnancy, breastfeeding or in midlife",

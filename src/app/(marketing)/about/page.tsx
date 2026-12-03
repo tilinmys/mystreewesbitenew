@@ -6,8 +6,7 @@ import { AboutMeet } from "@/components/about/about-meet";
 import { AboutMore } from "@/components/about/about-more";
 import { AboutWho } from "@/components/about/about-who";
 import { AboutPurpose } from "@/components/about/about-purpose";
-import { AboutFounders } from "@/components/about/about-founders";
-import { SITE_URL, clinic } from "@/lib/clinic";
+import { SITE_URL, clinic, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { CLINIC_ID, clinicNode, clinicianRef } from "@/lib/service-schema";
 
 /*
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
   // The root layout appends "| MyStree".
   title: "About MyStree Clinic in Indiranagar, Bengaluru",
   description:
-    "MyStree is a women's health clinic in Indiranagar, Bengaluru with gynaecologists, obstetricians, a nutritionist and a pelvic physiotherapist.",
+    "MyStree is a women's health clinic in Indiranagar, Bengaluru, founded by Dr. Smitha A.P and Dr. Surbhi Sinha, caring for women at every stage of life.",
   alternates: { canonical: `${SITE_URL}${PAGE_PATH}` },
   openGraph: {
     title: "About MyStree: Women's Health Clinic in Indiranagar, Bengaluru",
@@ -45,6 +44,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}${PAGE_PATH}`,
     type: "website",
     siteName: "MyStree Women's Health Clinic",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -106,7 +106,8 @@ export default function AboutPage() {
       <AboutVoices />
       <AboutWho />
       <AboutPurpose />
-      <AboutFounders />
+      {/* AboutFounders (the founders' photograph) is ON HOLD from 4 Dec 2026
+          until the three people agree to the photos; it returns here. */}
       <AboutMore />
       <AboutFinale />
     </main>

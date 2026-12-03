@@ -8,7 +8,7 @@ import { Team2ClosingBanner } from "@/components/team-2/team-2-closing-banner";
 import { getBatchNextSlots, getBookingDoctors, type NextSlot } from "@/lib/booking";
 import { getDoctors } from "@/lib/doctors-repository";
 import type { Doctor } from "@/lib/doctors";
-import { SITE_URL, clinic } from "@/lib/clinic";
+import { SITE_URL, clinic, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { CLINIC_ID, clinicNode, clinicianRef } from "@/lib/service-schema";
 
 export const revalidate = 300;
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   // The root layout appends "| MyStree".
   title: "Doctors & Care Team in Indiranagar, Bengaluru",
   description:
-    "Meet MyStree's gynaecologists, obstetricians, reproductive endocrinologist, nutritionist, pelvic physiotherapist and wider team on 13th Main Road, Indiranagar, Bengaluru.",
+    "Meet MyStree's gynaecologists, obstetricians, nutritionist, pelvic physiotherapist, dermatologist and wider team on 13th Main Road, Indiranagar, Bengaluru.",
   alternates: {
     canonical: `${SITE_URL}/team`,
   },
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     siteName: clinic.name,
     locale: "en_IN",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

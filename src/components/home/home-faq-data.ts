@@ -19,13 +19,13 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
     id: "difference",
     question: "What makes MyStree different from a regular gynaecology clinic in Bengaluru?",
     answer:
-      "MyStree brings women's health specialists together under one roof in Indiranagar so your care is coordinated rather than fragmented across separate clinics. Our gynaecologists, high-risk obstetricians, clinical nutritionist, pelvic floor physiotherapist, dermatologist, psychologist, and psychiatrist share one clinical plan with unhurried consultations and in-clinic ultrasound scans.",
+      "MyStree brings women's health specialists together under one roof on 13th Main Road, Indiranagar, so your care is coordinated rather than fragmented across separate clinics. Our obstetricians and gynaecologists (OB-GYN), high-risk obstetricians, clinical nutritionist, pelvic floor physiotherapist, dermatologist, psychologist, and psychiatrist share one clinical plan with unhurried consultations and in-clinic ultrasound scans.",
   },
   {
     id: "location-hours",
     question: "Where is MyStree located in Indiranagar and what are the clinic timings?",
     answer:
-      "MyStree is located at No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008, just off 100 Feet Road and easily accessible from Domlur, Jeevan Bhima Nagar, HAL, and Old Airport Road. The clinic is open Monday to Saturday from 9:00 am to 8:00 pm, and our care team can be reached by call or WhatsApp on +91 63665 73772.",
+      "MyStree is located at No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008, just off 100 Feet Road and easily accessible from Domlur, Jeevan Bhima Nagar, HAL, CMH Road and Old Airport Road. The clinic is open Monday to Saturday from 9:00 am to 8:00 pm, and our care team can be reached by call or WhatsApp on +91 63665 73772.",
   },
   {
     id: "who-is-it-for",
@@ -37,7 +37,7 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
     id: "pricing-packages",
     question: "How much does a consultation or care package cost at MyStree?",
     answer:
-      "Individual clinician consultation fees are shown transparently before you confirm a slot, starting from ₹600 for clinical nutrition, ₹700 for gynaecology and obstetrics, and ₹900 for dermatology. For ongoing needs, MyStree also offers care packages such as MyStree Care Journey Basic, covering gynaecologist visits, follicular scans and nutrition guidance.",
+      "Consultation fees depend on the doctor and the type of visit, and the exact fee is shown on the booking page before you confirm a slot. For ongoing needs, MyStree also offers care packages such as MyStree Care Journey Basic, covering gynaecologist visits, follicular scans and nutrition guidance. The care team can explain the details on WhatsApp.",
   },
   {
     id: "ultrasound-same-visit",
@@ -49,7 +49,7 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
     id: "pcos-hormones",
     question: "How does MyStree evaluate and manage PCOS, irregular periods, and fertility?",
     answer:
-      "PCOS and cycle irregularities are evaluated using clinical Rotterdam criteria alongside thyroid, metabolic, and hormone assessments rather than prescribing a one-size-fits-all pill. Depending on your goals, your gynaecologist coordinates directly with our clinical nutritionist for realistic Indian meal plans and our dermatologist for hormonal acne or hair fall.",
+      "PCOS (often called PCOD) and irregular or delayed periods are evaluated using clinical Rotterdam criteria alongside thyroid, metabolic, and hormone assessments rather than prescribing a one-size-fits-all pill. Depending on your goals, your gynaecologist coordinates directly with our clinical nutritionist for realistic Indian meal plans and our dermatologist for hormonal acne or hair fall.",
   },
   {
     id: "booking-video",

@@ -6,9 +6,10 @@ import { HomePackages } from "@/components/home/home-packages";
 import { HomeServicesRow } from "@/components/home/home-services-row";
 import { HomeTeam } from "@/components/home/home-team";
 import { HomeFaq } from "@/components/home/home-faq";
+import { FAQ_TOPICS } from "@/lib/faq-hub";
 import { HOME_FAQ_ITEMS } from "@/components/home/home-faq-data";
 import { HomeClosing } from "@/components/home/home-closing";
-import { SITE_URL } from "@/lib/clinic";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { CLINIC_ID, clinicNode } from "@/lib/service-schema";
 
 /*
@@ -68,20 +69,20 @@ export const metadata: Metadata = {
     description:
       "Gynaecologists, obstetricians, a nutritionist and a pelvic physiotherapist on 13th Main Road, Indiranagar. In-clinic and video consultations across all specialties.",
     url: SITE_URL,
-    images: [{ url: "/images/hero/mystree-hero-care-desktop.webp", width: 2560, height: 1440, alt: "A gynaecologist talking with a patient at MyStree, Indiranagar" }],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
 export default function HomePage() {
-  preload("/images/hero/mystree-hero-open-door-desktop.webp", {
+  preload("/images/hero/mystree-hero-watercolour-desktop.webp", {
     as: "image",
     fetchPriority: "high",
-    media: "(min-width: 768px)",
+    media: "(min-width: 1024px)",
   });
-  preload("/images/hero/mystree-hero-open-door-mobile.webp", {
+  preload("/images/hero/mystree-hero-watercolour-portrait.webp", {
     as: "image",
     fetchPriority: "high",
-    media: "(max-width: 767px)",
+    media: "(max-width: 1023px)",
   });
 
   return (
@@ -93,13 +94,13 @@ export default function HomePage() {
       {/*
         Streamlined conversion architecture: what care we offer (high service visibility),
         editorial Care Team showcase linking to the full clinician directory, transparent
-        fixed-price care packages, how a visit works, SEO/AEO/GEO FAQs, and clean closing CTA.
+        planned care packages, how a visit works, SEO/AEO/GEO FAQs, and clean closing CTA.
       */}
       <HomeHero />
       <HomeServicesRow />
       <HomeTeam />
       <HomePackages />
-      <HomeFaq />
+      <HomeFaq faqCount={FAQ_TOPICS.reduce((sum, topic) => sum + topic.entries.length, 0)} />
       <HomeClosing />
     </main>
   );

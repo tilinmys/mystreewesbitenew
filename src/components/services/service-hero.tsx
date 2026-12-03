@@ -64,10 +64,10 @@ export function ServiceHero({
       </div>
 
       {image ? (
-        <div className={styles.bgMedia} aria-hidden="true">
+        <div className={styles.bgMedia}>
           <Image
             src={image.src}
-            alt=""
+            alt={image.alt}
             fill
             priority
             fetchPriority="high"

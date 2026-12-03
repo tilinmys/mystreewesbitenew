@@ -30,10 +30,15 @@ const SERVICE_IMAGES: Record<string, string[]> = {
   prenatal: ["pregnancy-ultrasound-scan-indiranagar-bengaluru", "pregnant-woman-reading-scan-report", "antenatal-blood-pressure-check", "pregnant-woman-walking-in-park-bengaluru"],
 };
 const serviceImages = (slug: string) => (SERVICE_IMAGES[slug] ?? []).map((name) => `${SITE_URL}${P}${name}.webp`);
-const HOME_IMAGES = ["care", "telehealth", "everyday"].map((n) => `${SITE_URL}/images/hero/mystree-hero-${n}-desktop.webp`);
+const HOME_IMAGES = ["desktop", "portrait"].map((n) => `${SITE_URL}/images/hero/mystree-hero-watercolour-${n}.webp`);
+
+/* The date the site's content last changed. Bump it when pages change: a
+   lastmod that moves on every request teaches Google to ignore it
+   (4 Dec 2026). Blog posts and doctors carry their own dates. */
+const CONTENT_UPDATED = new Date("2026-12-04T00:00:00+05:30");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
+  const lastModified = CONTENT_UPDATED;
   const [doctors, posts] = await Promise.all([getDoctors(), getPosts()]);
 
   return [

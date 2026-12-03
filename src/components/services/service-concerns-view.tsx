@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, ChevronUp, Plus } from "lucide-react";
 
 import type { ServiceConcerns as ServiceConcernsData } from "@/lib/service-concerns";
 
@@ -20,7 +20,9 @@ import styles from "./service-concerns.module.css";
  * away, the chosen one grows to show a serif headline, one short paragraph,
  * its conditions in a tray, and the clinician for that group with a
  * "Book appointment" link to their page in the booking system. The
- * "+" turns into a close "x" that folds it back. Escape also closes.
+ * "+" turns into a close "x" that folds it back; on an open card the "x"
+ * stays pinned in view while it scrolls, and a "Show all concerns" button
+ * at the card's foot closes it too. Escape also closes.
  *
  * Every condition is always in the server HTML (folded content is `inert`,
  * not removed), so search and answer engines read all of them.
@@ -192,6 +194,19 @@ export function ServiceConcernsView({
                               <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
                             </a>
                           </div>
+
+                          {/* A second way out at the foot of a long card, so a
+                              phone never has to scroll back up to close it. */}
+                          <button
+                            type="button"
+                            className={`${styles.layer} ${styles.closeFoot}`}
+                            style={{ "--i": 4 + group.items.length * 0.5 } as CSSProperties}
+                            aria-controls={detailId}
+                            onClick={() => setOpenId(null)}
+                          >
+                            <ChevronUp size={18} strokeWidth={2} aria-hidden="true" />
+                            Show all concerns
+                          </button>
                         </div>
                       </div>
                     </div>

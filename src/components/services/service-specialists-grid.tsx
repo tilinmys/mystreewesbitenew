@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, Stethoscope } from "lucide-react";
+import { ArrowRight, CalendarDays, Stethoscope } from "lucide-react";
 
 import type { BookingDoctor, NextSlot } from "@/lib/booking";
 import { useLiveAvailabilityById } from "@/lib/use-live-availability";
@@ -44,121 +44,151 @@ export function ServiceSpecialistsGrid({
   const count = Math.min(rows.length, 4);
 
   return (
-    <ul className={styles.cards} data-count={count}>
-      {rows.map(({ entry, doctor }) => {
-        const slot = slots[doctor.id] ?? null;
-        const isVideo = slot?.mode === "online";
-        const modeLabel = isVideo ? "Video" : "In clinic";
-        const slotText = slot
-          ? `${slot.dayLabel}, ${slot.time}`
-          : isSyncing
-            ? "Checking times"
-            : "See all timings";
-        const portrait = doctor.imageUrl ? (
-          <Image
-            src={doctor.imageUrl}
-            alt={`Portrait of ${doctor.name}`}
-            fill
-            sizes="(max-width: 639px) 112px, 160px"
-            loading="lazy"
-            decoding="async"
-            className={styles.portraitImage}
-          />
-        ) : (
-          <span className={styles.monogram} aria-hidden="true">
-            {initialsOf(doctor.name)}
-          </span>
-        );
+    <>
+      <ul className={styles.cards} data-count={count}>
+        {rows.map(({ entry, doctor }) => {
+          const slot = slots[doctor.id] ?? null;
+          const isVideo = slot?.mode === "online";
+          const modeLabel = isVideo ? "Video" : "In clinic";
+          const slotText = slot
+            ? `${slot.dayLabel}, ${slot.time}`
+            : isSyncing
+              ? "Checking times"
+              : "See all timings";
+          const portrait = doctor.imageUrl ? (
+            <Image
+              src={doctor.imageUrl}
+              alt={`Portrait of ${doctor.name}`}
+              fill
+              sizes="(max-width: 639px) 112px, 160px"
+              loading="lazy"
+              decoding="async"
+              className={styles.portraitImage}
+            />
+          ) : (
+            <span className={styles.monogram} aria-hidden="true">
+              {initialsOf(doctor.name)}
+            </span>
+          );
 
-        return (
-          <li key={doctor.id} className={styles.card}>
-            {/* Zone 1, white: portrait and who she is. */}
-            <div className={styles.top}>
-              {entry.profileHref ? (
-                <Link
-                  href={entry.profileHref}
-                  className={styles.portrait}
-                  aria-label={`View profile of ${doctor.name}`}
-                >
-                  {portrait}
-                  <span className={styles.portraitBar} aria-hidden="true">
-                    View profile
+          return (
+            <li key={doctor.id} className={styles.card}>
+              {/* Zone 1, white: portrait and who she is. */}
+              <div className={styles.top}>
+                {entry.profileHref ? (
+                  <Link
+                    href={entry.profileHref}
+                    className={styles.portrait}
+                    aria-label={`View profile of ${doctor.name}`}
+                  >
+                    {portrait}
+                    <span className={styles.portraitBar} aria-hidden="true">
+                      View profile
+                    </span>
+                  </Link>
+                ) : (
+                  <div className={styles.portrait}>{portrait}</div>
+                )}
+
+                <div className={styles.info}>
+                  <span className={styles.badge}>
+                    <Stethoscope
+                      size={14}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                    {entry.tag}
                   </span>
-                </Link>
-              ) : (
-                <div className={styles.portrait}>{portrait}</div>
-              )}
-
-              <div className={styles.info}>
-                <span className={styles.badge}>
-                  <Stethoscope size={14} strokeWidth={1.8} aria-hidden="true" />
-                  {entry.tag}
-                </span>
-                <h3 className={styles.name}>
-                  {entry.profileHref ? (
-                    <Link href={entry.profileHref} className={styles.nameLink}>
-                      {doctor.name}
-                    </Link>
-                  ) : (
-                    doctor.name
-                  )}
-                </h3>
-                {doctor.experienceYears ? (
-                  <p className={styles.experience}>{doctor.experienceYears} of experience</p>
-                ) : null}
-                <p className={styles.fee}>
-                  <span className={styles.label}>Consultation</span>{" "}
-                  <strong className={styles.feeValue}>
-                    {doctor.fee > 0
-                      ? `₹${doctor.fee.toLocaleString("en-IN")} for ${doctor.durationMinutes} mins`
-                      : `${doctor.durationMinutes} mins`}
-                  </strong>
-                </p>
-                {entry.focus.length ? (
-                  <div className={styles.row}>
-                    <span className={styles.label}>Expertise:</span>
-                    <ul className={styles.chips}>
-                      {entry.focus.map((area) => (
-                        <li key={area} className={styles.chip}>
-                          {area}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-                {doctor.languages.length ? (
-                  <p className={styles.row}>
-                    <span className={styles.label}>Speaks:</span>
-                    <span className={styles.languages}>{doctor.languages.join(", ")}</span>
+                  <h3 className={styles.name}>
+                    {entry.profileHref ? (
+                      <Link
+                        href={entry.profileHref}
+                        className={styles.nameLink}
+                      >
+                        {doctor.name}
+                      </Link>
+                    ) : (
+                      doctor.name
+                    )}
+                  </h3>
+                  {doctor.experienceYears ? (
+                    <p className={styles.experience}>
+                      {doctor.experienceYears} of experience
+                    </p>
+                  ) : null}
+                  <p className={styles.fee}>
+                    <span className={styles.label}>Consultation</span>{" "}
+                    {/* No fees on the site (user instruction, 4 Dec 2026): the
+                      booking page shows the fee before a patient confirms. */}
+                    <strong className={styles.feeValue}>
+                      {doctor.durationMinutes} mins
+                    </strong>
                   </p>
-                ) : null}
+                  {entry.focus.length ? (
+                    <div className={styles.row}>
+                      <span className={styles.label}>Expertise:</span>
+                      <ul className={styles.chips}>
+                        {entry.focus.map((area) => (
+                          <li key={area} className={styles.chip}>
+                            {area}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                  {doctor.languages.length ? (
+                    <p className={styles.row}>
+                      <span className={styles.label}>Speaks:</span>
+                      <span className={styles.languages}>
+                        {doctor.languages.join(", ")}
+                      </span>
+                    </p>
+                  ) : null}
+                </div>
               </div>
-            </div>
 
-            {/* Zone 2, tinted: how and when to see her, and the booking action. */}
-            <div className={styles.bottom}>
-              <span className={styles.mode}>{modeLabel}</span>
-              <div className={styles.bookRow}>
-                <div className={styles.metaItem}>
-                  <span className={styles.metaLabel}>Available in:</span>
-                  <span className={styles.metaValue}>Indiranagar, Bengaluru</span>
+              {/* Zone 2, tinted: how and when to see her, and the booking action. */}
+              <div className={styles.bottom}>
+                <span className={styles.mode}>{modeLabel}</span>
+                <div className={styles.bookRow}>
+                  <div className={styles.metaItem}>
+                    <span className={styles.metaLabel}>Available in:</span>
+                    <span className={styles.metaValue}>
+                      Indiranagar, Bengaluru
+                    </span>
+                  </div>
+                  <div className={styles.metaItem}>
+                    <span className={styles.metaLabel}>
+                      Next {isVideo ? "video" : "in-clinic"} slot:
+                    </span>
+                    <span className={styles.slot}>
+                      <CalendarDays
+                        size={16}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                      {slotText}
+                    </span>
+                  </div>
+                  <a href={doctor.bookingUrl} className={styles.book}>
+                    Book
+                    <span className={styles.srOnly}>
+                      {" "}
+                      an appointment with {doctor.name}
+                    </span>
+                  </a>
                 </div>
-                <div className={styles.metaItem}>
-                  <span className={styles.metaLabel}>Next {isVideo ? "video" : "in-clinic"} slot:</span>
-                  <span className={styles.slot}>
-                    <CalendarDays size={16} strokeWidth={1.8} aria-hidden="true" />
-                    {slotText}
-                  </span>
-                </div>
-                <a href={doctor.bookingUrl} className={styles.book}>
-                  Book
-                  <span className={styles.srOnly}> an appointment with {doctor.name}</span>
-                </a>
               </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+            </li>
+          );
+        })}
+      </ul>
+      {rows.length > 1 ? (
+        <p className={styles.swipeHint} aria-hidden="true">
+          Swipe to see all {rows.length} specialists
+          <ArrowRight size={14} strokeWidth={2} />
+        </p>
+      ) : null}
+    </>
   );
 }

@@ -306,8 +306,6 @@ function areaFromChip(text: string) {
   return AREAS.find((area) => area.label.toLowerCase() === t) ?? null;
 }
 
-const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
-
 function doctorsFor(area: Area, ctx: ChatContext, limit = 4): ChatListItem[] {
   return ctx.doctors
     // The pelvic physiotherapist's speciality reads "Obstetrics and
@@ -316,7 +314,7 @@ function doctorsFor(area: Area, ctx: ChatContext, limit = 4): ChatListItem[] {
     .slice(0, limit)
     .map((d) => ({
       title: d.name,
-      meta: `${d.speciality} · ${rupees(d.fee)} · ${d.durationMinutes} min`,
+      meta: `${d.speciality} · ${d.durationMinutes} min`,
       href: d.bookingUrl,
       cta: "Book",
       external: true,
@@ -392,13 +390,10 @@ function feeSummary(ctx: ChatContext): ChatListItem[] {
     const ds = ctx.doctors.filter((d) => !used.has(d.id) && g.re.test(d.speciality));
     if (!ds.length) continue;
     ds.forEach((d) => used.add(d.id));
-    const fees = ds.map((d) => d.fee);
     const mins = [...new Set(ds.map((d) => d.durationMinutes))].sort((a, b) => a - b);
-    const lo = Math.min(...fees);
-    const hi = Math.max(...fees);
     rows.push({
       title: g.label,
-      meta: `${lo === hi ? rupees(lo) : `${rupees(lo)} to ${rupees(hi)}`} · ${mins.join(" or ")} min`,
+      meta: `${mins.join(" or ")} min consultation`,
       href: g.href ?? BOOK,
       cta: g.href ? "View" : "Book",
       order: index,
@@ -474,8 +469,8 @@ export function respond(raw: string, ctx: ChatContext): BotReply {
     return {
       intent: "fees",
       text: rows.length
-        ? ["Consultation fees by specialty (live from our booking system). The exact fee is shown before you confirm a booking."]
-        : ["Consultation fees depend on the doctor, from about ₹600 to ₹1,500; most gynaecology and pregnancy consultations are ₹700. The exact fee is shown before you confirm."],
+        ? ["Fees depend on the doctor and the type of visit. The exact fee is shown on the booking page before you confirm, and the care team can tell you on WhatsApp."]
+        : ["Fees depend on the doctor and the type of visit. The exact fee is shown on the booking page before you confirm, and the care team can tell you on WhatsApp."],
       list: rows.length ? rows : undefined,
       actions: [A.book],
       chips: ["Care packages", "How do I pay?"],
@@ -523,12 +518,19 @@ export function respond(raw: string, ctx: ChatContext): BotReply {
 
   if (has(/\b(packages?|plans?|bundle|offers?|mirena|hormonal iud|care journey|bloom|mtp|abortion|terminat\w*)\b/i, text)) {
     const wantsMtp = has(/\b(mtp|abortion|terminat\w*)\b/i, text);
-    const pkgs = ctx.packages.filter((p) => (wantsMtp ? p.slug === "mtp-care" : p.slug !== "mtp-care"));
+    // Abortion-related questions get a human handoff only: no package link,
+    // name or price (Google Ads abortion policy, 4 Dec 2026).
+    if (wantsMtp) {
+      return {
+        intent: "packages_mtp",
+        text: [`Please call or WhatsApp the clinic on ${clinic.telephoneDisplay} and our care team will help you in confidence.`],
+        actions: [A.call, A.whatsapp],
+      };
+    }
+    const pkgs = ctx.packages.filter((p) => p.slug !== "mtp-care");
     return {
-      intent: wantsMtp ? "packages_mtp" : "packages",
-      text: wantsMtp
-        ? ["MyStree offers confidential MTP care under the MTP Act, with a gynaecologist consultation, scans and follow-up. Your doctor explains your options first."]
-        : ["Our care packages bring planned care together in one place:"],
+      intent: "packages",
+      text: ["Our care packages bring planned care together in one place:"],
       list: pkgs.map((p) => ({ title: p.name, meta: p.priceFor, href: `/packages/${p.slug}`, cta: "View" })),
       actions: [A.whatsapp],
     };

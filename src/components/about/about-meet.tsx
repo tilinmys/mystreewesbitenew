@@ -4,7 +4,9 @@ import Link from "next/link";
 import styles from "./about-meet.module.css";
 
 /*
- * AboutMeet: the opening of /about (3 Dec 2026, replaces AboutIntro).
+ * AboutMeet: the opening of /about (3 Dec 2026, replaces AboutIntro). The home
+ * page h1 carries "Because every woman deserves to be seen." (4 Dec 2026), so
+ * this page keeps its own h1: no two pages share one.
  *
  * A split band in the composition of the user's reference: copy on a deep
  * burgundy panel on the left, a full-bleed photograph of the MyStree
@@ -25,8 +27,8 @@ export function AboutMeet() {
             Meet <em className={styles.titleAccent}>MyStree</em>
           </h1>
           <p className={styles.lead}>
-            A women&apos;s health clinic on 13th Main Road, Indiranagar, Bengaluru. We care for women from their
-            first period to menopause, and we give every consultation the time it needs.
+            MyStree is a women&apos;s health clinic on 13th Main Road, Indiranagar, Bengaluru, founded by Dr. Smitha
+            A.P and Dr. Surbhi Sinha. We care for women at every stage of life, from the first period to menopause.
           </p>
           <div className={styles.actions}>
             <Link href="/#services" className={styles.primary}>

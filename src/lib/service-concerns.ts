@@ -123,7 +123,7 @@ export const SERVICE_CONCERNS = {
         doctor: { bookingId: 3, name: "Priyanka Savina", role: "Clinical nutritionist" },
         title: "Blood sugar and wellbeing",
         summary: "Insulin resistance, cholesterol, low mood, tiredness",
-        headline: ["Care for the PCOS you", "cannot see."],
+        headline: ["Care for the PCOS signs", "that stay hidden."],
         body: "Insulin resistance and cholesterol are checked early, with food plans built around the meals you already cook, and support for mood and sleep.",
         items: [
           "Insulin resistance and blood sugar",
@@ -143,7 +143,7 @@ export const SERVICE_CONCERNS = {
         doctor: { bookingId: 2, name: "Dr. Smitha A.P", role: "High-risk obstetrician" },
         title: "Hot flushes, sleep and mood",
         summary: "Night sweats, poor sleep, brain fog, anxiety",
-        headline: ["Sleep through the night", "again."],
+        headline: ["Help for broken sleep", "and night sweats."],
         body: "Your gynaecologist reviews your symptoms and explains every option, with and without hormones, so you choose what suits you.",
         items: [
           "Hot flushes and night sweats",
@@ -170,7 +170,7 @@ export const SERVICE_CONCERNS = {
         doctor: { bookingId: 7, name: "Dr. Jasmine Flora", role: "Pelvic floor physiotherapist" },
         title: "Intimate, bladder and bone health",
         summary: "Vaginal dryness, painful sex, bladder leaks, bone health",
-        headline: ["Comfort and strength for", "the years ahead."],
+        headline: ["Care for the changes", "in the years ahead."],
         body: "Gynaecology, pelvic physiotherapy and nutrition work together on the changes that are rarely talked about.",
         items: [
           "Vaginal dryness",
@@ -219,7 +219,7 @@ export const SERVICE_CONCERNS = {
         doctor: { bookingId: 3, name: "Priyanka Savina", role: "Clinical nutritionist" },
         title: "Blood sugar, gut and heart",
         summary: "Diabetes, cholesterol, bloating, bone health",
-        headline: ["Steady energy,", "every day."],
+        headline: ["Food for blood sugar,", "gut and heart."],
         body: "Plans for blood sugar, cholesterol, digestion and bone health that fit Indian home cooking.",
         items: [
           "Diabetes and prediabetes",
@@ -239,7 +239,7 @@ export const SERVICE_CONCERNS = {
         doctor: { bookingId: 7, name: "Dr. Jasmine Flora", role: "Pelvic floor physiotherapist" },
         title: "Bladder leaks and prolapse",
         summary: "Leaks when you cough or run, urgency, heaviness",
-        headline: ["Laugh, sneeze and run", "without worrying."],
+        headline: ["Support for leaks when", "you laugh or run."],
         body: "A private assessment and an exercise plan for your pelvic floor, taught by a women's health physiotherapist.",
         items: [
           "Bladder leaks when you cough, sneeze or run",
@@ -383,7 +383,7 @@ export const SERVICE_CONCERNS = {
         doctor: { bookingId: 8, name: "Dr. Nivetha", role: "Dermatologist" },
         title: "Acne and pigmentation",
         summary: "Hormonal acne, melasma, dark patches, pregnancy skin",
-        headline: ["Clearer skin, with the", "cause in mind."],
+        headline: ["Skin care, with the", "cause in mind."],
         body: "Hormonal acne and pigmentation are treated with your cycle, pregnancy and PCOS in view.",
         items: [
           "Teenage acne",
@@ -411,7 +411,7 @@ export const SERVICE_CONCERNS = {
         doctor: { bookingId: 8, name: "Dr. Nivetha", role: "Dermatologist" },
         title: "Rashes, itch and infections",
         summary: "Eczema, hives, fungal infections, intimate skin",
-        headline: ["Relief for skin that", "will not settle."],
+        headline: ["Care for skin that", "will not settle."],
         body: "Care for eczema, allergies and fungal infections, including private care for intimate skin.",
         items: [
           "Eczema and dry, itchy skin",
@@ -479,7 +479,7 @@ export const SERVICE_CONCERNS = {
         doctor: { bookingId: 1, name: "Dr. Surbhi Sinha", role: "Gynaecologist and fertility specialist" },
         title: "Pap smear and HPV test",
         summary: "Cervical screening, HPV testing, prevention advice",
-        headline: ["The five-minute test that", "protects you."],
+        headline: ["The five-minute test that", "checks early."],
         body: "A Pap smear and, when your doctor advises it, an HPV test, explained before and after.",
         items: [
           "Pap smear (cervical cytology)",

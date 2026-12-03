@@ -13,7 +13,7 @@ import { ServiceReading } from "@/components/services/service-reading";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
 import styles from "@/components/services/service-page.module.css";
 import { getArticles } from "@/lib/cms";
-import { SITE_URL, clinic } from "@/lib/clinic";
+import { SITE_URL, clinic, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { getDoctors } from "@/lib/doctors-repository";
 import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
 
@@ -70,6 +70,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}${PAGE_PATH}`,
     type: "website",
     siteName: "MyStree Women's Health Clinic",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -199,7 +200,7 @@ export default async function NutritionCounsellingPage() {
         items={[
           { icon: "ovary", label: "Have PCOS, a thyroid condition or rising blood sugar and want food to help" },
           { icon: "pregnancy", label: "Are planning a pregnancy, pregnant or breastfeeding" },
-          { icon: "mind", label: "Struggle with cravings, stress eating or diets that never last" },
+          { icon: "mind", label: "Want help with cravings, stress eating or diets that never last" },
           { icon: "seedling", label: "Want steady, lasting change rather than a quick fix" },
         ]}
       />

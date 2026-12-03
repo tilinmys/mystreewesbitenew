@@ -5,7 +5,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { GoogleTag } from "@/components/google-tag";
 import { ConsentNotice } from "@/components/consent-notice";
 import { SiteFooter } from "@/components/site-footer";
-import { SITE_URL } from "@/lib/clinic";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { AGENT_DOCS_URL, AGENT_ENDPOINT_TEMPLATE, AGENT_INSTRUCTIONS } from "@/lib/agent-search";
 
 const fontSerif = Fraunces({
@@ -43,12 +43,13 @@ export const metadata: Metadata = {
     template: "%s | MyStree",
   },
   description:
-    "MyStree is a women's health clinic on 13th Main Road, Indiranagar, Bengaluru, with gynaecologists, obstetricians, a reproductive endocrinologist, a nutritionist and a pelvic physiotherapist.",
+    "MyStree is a women's health clinic on 13th Main Road, Indiranagar, Bengaluru, with gynaecologists, obstetricians, a nutritionist and a pelvic physiotherapist.",
   applicationName: "MyStree",
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "MyStree Women's Health Clinic",
+    images: [DEFAULT_OG_IMAGE],
   },
   formatDetection: { telephone: true, address: true },
   other: {
@@ -66,7 +67,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${fontSerif.variable} ${fontSans.variable} ${fontMono.variable}`}
       data-scroll-behavior="smooth"
     >

@@ -12,6 +12,14 @@ import { SITE_URL, clinic } from "@/lib/clinic";
 
 export const CLINIC_ID = `${SITE_URL}/#clinic`;
 
+/** The clinic's social profiles (checked live, 4 Dec 2026). */
+export const SOCIAL_PROFILES = [
+  "https://www.instagram.com/mystreeforyou",
+  "https://www.facebook.com/mystreeforyou",
+  "https://www.linkedin.com/company/my-stree-for-you",
+  "https://www.youtube.com/@Mystreeforyou",
+] as const;
+
 export function clinicNode() {
   return {
     "@type": "MedicalClinic",
@@ -42,7 +50,13 @@ export function clinicNode() {
         closes: "20:00",
       },
     ],
-    medicalSpecialty: ["Obstetric", "Gynecologic", "Women's Health"],
+    image: `${SITE_URL}/images/hero/mystree-hero-watercolour-desktop.webp`,
+    // schema.org MedicalSpecialty values only (4 Dec 2026: "Women's Health"
+    // is not one; the services it stood for are listed individually).
+    medicalSpecialty: ["Obstetric", "Gynecologic", "Dermatology", "DietNutrition", "Physiotherapy", "Psychiatric"],
+    // The clinic's own profiles, as linked from the current my-stree.com
+    // footer, so search and AI engines join the site to the same entity.
+    sameAs: SOCIAL_PROFILES,
     // Names people and directories already use for the clinic (Practo lists
     // "My Stree Clinic Indiranagar"), so search and AI engines join them up.
     alternateName: ["My Stree", "My Stree Clinic", "MyStree Women's Health Clinic Indiranagar"],
@@ -86,9 +100,10 @@ export function breadcrumbNode(path: string, name: string) {
     "@type": "BreadcrumbList",
     "@id": `${SITE_URL}${path}#breadcrumb`,
     itemListElement: [
+      // No "Services" step: there is no /services index page, and a crumb
+      // must point at a real, canonical URL (4 Dec 2026).
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/#services` },
-      { "@type": "ListItem", position: 3, name, item: `${SITE_URL}${path}` },
+      { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
     ],
   };
 }

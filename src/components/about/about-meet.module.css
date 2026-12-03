@@ -40,9 +40,14 @@
 
 /* Size, weight, leading and tracking come from the global h1 contract
    (Fraunces 400, --type-display-hero). Only colour and spacing are set. */
+/* Size, weight and leading stay on the global h1 contract. Since 4 Dec 2026
+   the h1 is a full sentence ("Because every woman deserves to be seen."),
+   so only its measure is set here: balanced lines, "seen." never alone. */
 .title {
+  max-width: 14ch;
   margin: 0;
   color: var(--svc-on-wine, #FFFFFF);
+  text-wrap: balance;
   font-variation-settings: "opsz" 144, "SOFT" 50;
 }
 

@@ -23,7 +23,7 @@ import styles from "./about-voices.module.css";
 
 type Voice = { quote: string; name: string; role: string; draft: boolean };
 
-const VOICES: readonly Voice[] = [
+const ALL_VOICES: readonly Voice[] = [
   {
     quote:
       "Medicine works better when a woman feels heard. The real worry usually comes out late in a conversation, after the first one has been said.",
@@ -54,6 +54,12 @@ const VOICES: readonly Voice[] = [
   },
 ];
 
+/* Drafts are never shown under a real person's name until that person
+   approves the line (4 Dec 2026: CCPA 2022 endorsement rules and the NMC
+   advertising guidelines). Flip `draft` to false once each is signed off. */
+const VOICES = ALL_VOICES.filter((voice) => !voice.draft);
+const MANY = VOICES.length > 1;
+
 const INTERVAL_MS = 7000;
 
 export function AboutVoices() {
@@ -74,7 +80,7 @@ export function AboutVoices() {
   // Auto-advance, paused while hovered or focused, when the tab is hidden,
   // and never for reduced-motion visitors.
   useEffect(() => {
-    if (paused || reduce) return;
+    if (paused || reduce || !MANY) return;
     const id = window.setInterval(() => {
       if (document.visibilityState === "visible") setIndex((i) => (i + 1) % VOICES.length);
     }, INTERVAL_MS);
@@ -89,7 +95,7 @@ export function AboutVoices() {
   return (
     <section
       className={styles.section}
-      aria-roledescription="carousel"
+      aria-roledescription={MANY ? "carousel" : undefined}
       aria-labelledby="voices-heading"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -107,11 +113,13 @@ export function AboutVoices() {
       </h2>
 
       <div className={styles.inner}>
-        <button type="button" className={`${styles.arrow} ${styles.prev}`} onClick={() => go(-1)} aria-label="Previous quote">
-          <svg viewBox="0 0 24 48" aria-hidden="true">
-            <path d="M20 4 4 24l16 20" />
-          </svg>
-        </button>
+        {MANY ? (
+          <button type="button" className={`${styles.arrow} ${styles.prev}`} onClick={() => go(-1)} aria-label="Previous quote">
+            <svg viewBox="0 0 24 48" aria-hidden="true">
+              <path d="M20 4 4 24l16 20" />
+            </svg>
+          </button>
+        ) : null}
 
         <div className={styles.stage}>
           {/* Drawn, not typed: the font's quote glyph is too narrow to carry
@@ -141,8 +149,8 @@ export function AboutVoices() {
                 key={voice.name}
                 className={`${styles.slide} ${i === index ? styles.active : ""}`}
                 aria-hidden={i !== index}
-                aria-roledescription="slide"
-                aria-label={`${i + 1} of ${VOICES.length}`}
+                aria-roledescription={MANY ? "slide" : undefined}
+                aria-label={MANY ? `${i + 1} of ${VOICES.length}` : undefined}
               >
                 <blockquote className={styles.quote}>
                   <p>{voice.quote}</p>
@@ -155,11 +163,13 @@ export function AboutVoices() {
           </div>
         </div>
 
-        <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => go(1)} aria-label="Next quote">
-          <svg viewBox="0 0 24 48" aria-hidden="true">
-            <path d="m4 4 16 20L4 44" />
-          </svg>
-        </button>
+        {MANY ? (
+          <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => go(1)} aria-label="Next quote">
+            <svg viewBox="0 0 24 48" aria-hidden="true">
+              <path d="m4 4 16 20L4 44" />
+            </svg>
+          </button>
+        ) : null}
       </div>
     </section>
   );

@@ -78,15 +78,15 @@ export function HomePackagesView({ cards, standalone = false }: { cards: Package
               <h2 id="packages-heading" className={styles.heading}>
                 Planned care,{" "}
                 <span className={styles.headingPhrase}>
-                  at one <em className={styles.accent}>clear price.</em>
+                  with every <em className={styles.accent}>step listed.</em>
                 </span>
               </h2>
               <p className={styles.lead}>
-                All-inclusive clinical programmes combining consultations, scans, and specialist
-                guidance into one upfront fee, with every inclusion listed clearly before you book.
+                Planned clinical programmes combining consultations, scans, and specialist
+                guidance in one package, with every inclusion listed before you book.
               </p>
               <ul className={styles.highlights} aria-label="Care package highlights">
-                <li className={styles.highlightChip}>4 fixed-price plans</li>
+                <li className={styles.highlightChip}>4 planned care packages</li>
                 <li className={styles.highlightChip}>Upfront clinical inclusions</li>
                 <li className={styles.highlightChip}>In-clinic &amp; guided follow-up</li>
               </ul>

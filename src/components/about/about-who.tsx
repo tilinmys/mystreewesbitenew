@@ -1,68 +1,58 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import styles from "./about-who.module.css";
 
 /*
- * AboutWho: "Who we are" on /about (3 Dec 2026, replaces the AboutCare
- * concern grid as Section 03; rebuilt the same day to follow the user's
- * reference exactly).
+ * AboutWho: the MyStree story on /about (rewritten 4 Dec 2026).
  *
- * The reference's layout, measured at 1900px: a thin L bracket (a vertical
- * line down the left from above the photo, then a horizontal line along the
- * bottom stopping short of the text's right edge); a 3:2 photograph set in
- * from that line, on a flat colour block offset left and dropping well
- * below the photo; three plain paragraphs beside it, top-aligned, in a
- * relaxed sans at 1.75 line height. No eyebrow, visible heading, facts list
- * or caption. MyStree's colours replace the reference's yellow and navy.
+ * Words: "About MyStree" as written by Dr. Smitha A.P (summarised by the
+ * user, 4 Dec 2026), with the founders' full names linked to their profiles
+ * and the em dash replaced by a colon (site rule). Nothing else changed.
  *
- * Search and answer engines: a visually hidden h2 keeps the outline; the
- * first sentence is the quotable entity sentence (who, what, where, founded
- * by whom); hours and consultation modes are stated in prose; the founder
- * names link to their profiles. Facts restate lib/clinic.ts, lib/doctors.ts
- * and the opening hours in lib/service-schema.ts. No outcome claims.
+ * The founders' photograph is ON HOLD (the user will ask the three people
+ * first), so the band is typographic: a heading column on the left and the
+ * story on the right, inside the page's thin oxblood L bracket. The last
+ * paragraph is set as a serif statement, the line the section builds to.
  */
 export function AboutWho() {
   return (
     <section className={styles.section} aria-labelledby="who-heading">
-      <h2 id="who-heading" className={styles.srOnly}>
-        Who we are
-      </h2>
-
       <div className={styles.inner}>
-        <figure className={styles.media}>
-          <div className={styles.photoWrap}>
-            <Image
-              src="/images/about/mystree-founders-reception.webp"
-              alt="MyStree founders Dr. Surbhi Sinha and Dr. Smitha A.P with nutritionist Ms. Priyanka Savina at the clinic's reception in Indiranagar"
-              fill
-              quality={90}
-              sizes="(max-width: 899px) 90vw, 36rem"
-              className={styles.photo}
-            />
-          </div>
-        </figure>
+        <header className={styles.header}>
+          <p className={styles.eyebrow}>Our story</p>
+          <h2 id="who-heading" className={styles.title}>
+            Seeing the woman <em>beyond the diagnosis.</em>
+          </h2>
+        </header>
 
         <div className={styles.copy}>
-          <p>
-            MyStree is a women&apos;s health clinic on 13th Main Road, Indiranagar, Bengaluru, founded by obstetrician{" "}
+          <p className={styles.lead}>
+            MyStree was founded by{" "}
             <Link href="/doctors/dr-smitha-ap" className={styles.link}>
               Dr. Smitha A.P
             </Link>{" "}
-            and obstetrician and gynaecologist{" "}
+            and{" "}
             <Link href="/doctors/dr-surbhi-sinha" className={styles.link}>
               Dr. Surbhi Sinha
-            </Link>
-            .
+            </Link>{" "}
+            with a shared belief that women&apos;s healthcare should go beyond treating symptoms and addressing
+            medical conditions. Through years of clinical practice, they recognised that behind every diagnosis is a
+            woman with her own story, aspirations, concerns and experiences.
           </p>
           <p>
-            Under one roof, our gynaecologists, obstetricians, reproductive endocrinologist, nutritionist and pelvic
-            physiotherapist work together on your care, from a first period to menopause: PCOS, fertility, pregnancy,
-            high-risk pregnancy and recovery after birth.
+            At MyStree, we bring together clinical care, evidence-based medicine, preventive healthcare,
+            personalised attention and innovative technology to provide comprehensive women&apos;s healthcare across
+            every stage of life: from the first menstrual cycle through reproductive health, fertility, pregnancy,
+            motherhood and menopause.
           </p>
           <p>
-            We are open Monday to Saturday, 9 am to 8 pm, in person or by video. Every appointment is given the time
-            it needs, and your reports are explained in plain words.
+            We are dedicated to creating a safe and supportive environment where women feel comfortable expressing
+            their concerns, asking questions and making informed decisions about their health without fear or
+            judgement.
+          </p>
+          <p className={styles.statement}>
+            <strong>MyStree is more than a clinic.</strong> It is a commitment to seeing the woman beyond her
+            diagnosis and providing the care, understanding and compassion she deserves.
           </p>
         </div>
       </div>

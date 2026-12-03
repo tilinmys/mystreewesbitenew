@@ -1,26 +1,28 @@
 /*
- * HomeHero — Full-Bleed Clear Studio Background Hero (Zero Opaqueness).
+ * HomeHero: the watercolour silhouette (4 Dec 2026). Recorded in color.md
+ * ("Home hero: watercolour silhouette").
  *
- * Calibrated by font hierarchy & loaded font axes (src/app/layout.tsx):
- * - JetBrains Mono 500 eyebrow & metadata labels (no synthetic 600 weight)
- * - Fraunces 400 Display (opsz 144, SOFT 0, WONK 0) matching HomeTeam / HomeClosing
- * - Plus Jakarta Sans 400 editorial lead prose paired with 500 UI actions
- * - Zero horizontal dash rules (---), zero frosted mist layers, crisp grid axis
+ *   ground    #FDFAF5, sampled from the painting's own paper, so the stage
+ *             and the image never seam
+ *   ink       h1 #3E1E26 (text dark), italic "seen." Burgundy #800020 with
+ *             a hand-drawn #C2627B underline; standfirst #5C484D
+ *   actions   solid Oxblood pill, outlined Oxblood pill
+ *   type      JetBrains Mono 500 eyebrow and labels; Fraunces 400 h1 (the
+ *             light-ground contract weight, optical size following the set
+ *             size); Plus Jakarta Sans 400 standfirst, 600/500 actions
+ *
+ * Layout: desktop (1024px+) keeps the copy in the left column and the whole
+ * painting on the right, height-fitted, never cropped. Phones and tablets
+ * stack copy, the portrait painting (its head rising just under the
+ * buttons) and the clinic facts, and scroll normally.
  */
-/* 3 Dec 2026: the background is the user's upscaled "Come in, we're open"
-   door photo (dark navy door, yellow sign hanging on the right; the
-   generator's sparkle mark removed). The copy sits on the left over the
-   empty door, in white, on a gradient of the door's own deep navy, so the
-   left reads as the same door falling into shadow (a plum wash over the
-   navy turned muddy aubergine and left a seam). It clears over the sign,
-   which keeps its colours. Rose carries the accents: rose on navy.
-   Recorded in color.md ("Home hero: open-sign photo"). */
+
 .hero {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #0D1130;
-  color: #FFFFFF;
+  background: #FDFAF5;
+  color: #3E1E26;
 }
 
 .stage {
@@ -28,38 +30,30 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: clamp(560px, calc(100svh - 116px), 740px);
+  min-height: clamp(560px, calc(100svh - 120px), 760px);
   overflow: hidden;
-  background: #0D1130;
+  background: #FDFAF5;
 }
 
+/* Desktop: the media box takes the painting's own proportions, full stage
+   height, anchored right, so the figure shows whole, head to shoulders,
+   at every width. Its left and top edges fade into the paper. */
 .media {
   position: absolute;
-  inset: 0;
+  right: 0;
+  bottom: 0;
   z-index: -1;
-}
-
-/* Door-navy shadow under the left column, easing out over the sign. Same
-   hue as the door, so it deepens the photo instead of tinting it. */
-.media::after {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgb(9 12 36 / 0.9) 0%,
-      rgb(11 15 44 / 0.8) 34%,
-      rgb(13 18 52 / 0.42) 52%,
-      rgb(13 18 52 / 0) 68%
-    ),
-    linear-gradient(
-      180deg,
-      rgb(8 10 30 / 0.28) 0%,
-      transparent 24%,
-      transparent 74%,
-      rgb(8 10 30 / 0.4) 100%
-    );
-  content: "";
+  height: 100%;
+  aspect-ratio: 2560 / 1428;
+  max-width: 100%;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 12%),
+    linear-gradient(180deg, transparent 0%, #000 7%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 12%),
+    linear-gradient(180deg, transparent 0%, #000 7%);
+  mask-composite: intersect;
 }
 
 .media picture {
@@ -68,109 +62,142 @@
   display: block;
 }
 
+/* Never cropped: contained and sat on the stage's foot, so the shoulders
+   meet the bottom edge and the head always has paper above it. */
 .image {
-  object-fit: cover;
-  /* Preserve the brass handle and hanging sign whole on the right. */
-  object-position: right 42%;
+  object-fit: contain;
+  object-position: right bottom;
 }
 
-/* Mirrors SiteNavbar's 82rem rail and horizontal gutters so hero copy locks
-   cleanly to the left logo axis across desktop and laptop viewports. */
+/* A breath of paper behind the copy, so text never sits on a stray wash. */
+.media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(253 250 245 / 0.72) 0%,
+    rgb(253 250 245 / 0.5) 30%,
+    rgb(253 250 245 / 0) 50%
+  );
+  content: "";
+}
+
+/* Mirrors SiteNavbar's 82rem rail and gutters, so the copy sits on the
+   logo's axis. */
 .container {
   position: relative;
   width: 100%;
-  display: flex;
-  justify-content: flex-start;
   max-width: 82rem;
   margin: 0 auto;
-  padding: clamp(44px, 6.5svh, 76px) clamp(1rem, 3vw, 2.5rem) clamp(48px, 7svh, 80px);
+  padding: clamp(48px, 7svh, 84px) clamp(1rem, 3vw, 2.5rem) clamp(52px, 7.5svh, 88px);
 }
-
-/* ------------------------------------------- Sequential Editorial Text Column */
 
 .copyCol {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  max-width: 37.5rem;
+  max-width: 38rem;
   text-align: left;
 }
+
+/* ------------------------------------------------ eyebrow */
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  margin: 0 0 clamp(16px, 2.2svh, 22px);
+  gap: 0.6rem;
+  margin: 0 0 clamp(18px, 2.4svh, 24px);
+  color: var(--palette-burgundy, #800020);
   font-family: var(--font-mono), monospace !important;
   font-size: var(--type-metadata-tag, 0.6875rem) !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
   letter-spacing: 0.17em !important;
   text-transform: uppercase;
-  color: #F0D5DC;
 }
 
 .eyebrowDot {
+  flex-shrink: 0;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #F4B9C6;
-  box-shadow: 0 0 0 3px rgb(244 185 198 / 0.2);
-  flex-shrink: 0;
+  background: #C2627B;
+  box-shadow: 0 0 0 3px rgb(194 98 123 / 0.16);
 }
 
-/* Fraunces display, calibrated for a dark ground. White type on dark reads
-   heavier than it is (irradiation), so weight drops to 340 (a section
-   exception to the 400 contract, light grounds only). Size capped a little
-   lower and leading tightened so the three lines read as one block. */
+/* ------------------------------------------------ h1
+   A scoped exception to the global h1 size (recorded in color.md): the
+   hero's line is a full sentence and must set in two balanced lines on a
+   laptop. Weight stays at the 400 contract; optical size follows the size. */
 .hero .display {
-  margin: 0;
-  font-family: var(--font-serif), serif !important;
-  font-size: clamp(2.75rem, 4.3vw, 4.15rem) !important;
-  font-weight: 340 !important;
-  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
-  line-height: 1.04 !important;
-  letter-spacing: -0.012em !important;
-  color: #FFFFFF;
+  max-width: 13.5em;
+  margin: 0 0 0 -0.04em; /* the "B"'s side bearing: optically flush left */
+  color: #3E1E26;
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: clamp(2.5rem, 1.35rem + 3vw, 4rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.016em !important;
   text-wrap: balance;
-}
-
-/* The reveal masks need room for descenders, but must not add leading:
-   padding and negative margin cancel exactly. */
-.mask {
-  display: block;
-  overflow: hidden;
-  padding: 0 0.12em 0.1em 0;
-  margin-bottom: -0.1em;
-}
-
-.line {
-  display: block;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
 }
 
 .accent {
+  position: relative;
+  display: inline-block;
+  padding-right: 0.06em; /* the italic's overhang stays inside the box */
+  color: var(--palette-burgundy, #800020);
   font-style: italic;
-  font-weight: 340;
-  font-variation-settings: "opsz" 144, "SOFT" 55, "WONK" 0;
-  letter-spacing: 0;
-  color: #FADCE3;
+  font-weight: 400;
+  letter-spacing: -0.006em;
+  white-space: nowrap;
 }
 
-/* Plus Jakarta Sans 400 editorial lead stepping gently back under the H1 */
+/* Hand-drawn rose stroke under "seen.", drawn in once on load. */
+.swash {
+  position: absolute;
+  left: 0.02em;
+  right: 0.18em;
+  bottom: -0.08em;
+  width: calc(100% - 0.2em);
+  height: 0.2em;
+  overflow: visible;
+}
+
+.swash path {
+  fill: none;
+  stroke: #C2627B;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: swash-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 650ms forwards;
+}
+
+@keyframes swash-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ------------------------------------------------ standfirst */
+
 .subtitle {
+  max-width: 34rem;
   margin: clamp(20px, 2.8svh, 28px) 0 0;
-  max-width: 40ch;
+  color: var(--text-muted, #5C484D);
   font-family: var(--font-sans), sans-serif;
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
   font-weight: 400;
   line-height: 1.65;
-  letter-spacing: 0.002em;
-  color: rgb(236 238 250 / 0.84);
   text-wrap: pretty;
 }
 
-/* ------------------------------------------- Actions (Unified Pill Hierarchy) */
+/* ------------------------------------------------ actions */
 
 .ctas {
   display: flex;
@@ -184,25 +211,18 @@
   display: none;
 }
 
-/* Primary on-dark pill: Pure White with Deep Oxblood ink (14.3:1),
-   commanding unmistakable #1 priority over the ghost secondary pill. */
-.primary {
+.primary,
+.secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
   min-height: 3.25rem;
-  padding: 0 1.75rem;
-  border: 1.5px solid #FFFFFF;
   border-radius: 999px;
-  background: #FFFFFF;
-  color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-sans), sans-serif;
   font-size: var(--type-body, 0.9375rem);
-  font-weight: 600;
-  letter-spacing: 0.008em;
+  letter-spacing: 0.006em;
   text-decoration: none;
-  box-shadow: 0 12px 28px -12px rgb(12 2 6 / 0.6);
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
@@ -211,54 +231,43 @@
     box-shadow 180ms ease;
 }
 
-.primary:hover {
-  background: #FADCE3;
-  border-color: #FADCE3;
-  color: var(--palette-oxblood, #5C0017);
-  transform: translateY(-1px);
-  box-shadow: 0 16px 32px -12px rgb(12 2 6 / 0.68);
-}
-
-.primary:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 3px;
-}
-
-/* Secondary on-dark ghost pill: matching 999px radius and height, lighter weight */
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 3.25rem;
-  padding: 0 1.6rem;
-  border: 1.5px solid rgb(255 255 255 / 0.42);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.06);
+.primary {
+  padding: 0 1.75rem;
+  border: 1.5px solid var(--palette-oxblood, #5C0017);
+  background: var(--palette-oxblood, #5C0017);
   color: #FFFFFF;
-  font-family: var(--font-sans), sans-serif;
-  font-size: var(--type-body, 0.9375rem);
+  font-weight: 600;
+  box-shadow: 0 12px 26px -14px rgb(92 0 23 / 0.55);
+}
+
+.primary:hover {
+  border-color: var(--palette-burgundy, #800020);
+  background: var(--palette-burgundy, #800020);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px -14px rgb(92 0 23 / 0.6);
+}
+
+.secondary {
+  padding: 0 1.6rem;
+  border: 1.5px solid rgb(92 0 23 / 0.55);
+  background: rgb(255 255 255 / 0.55);
+  color: var(--palette-oxblood, #5C0017);
   font-weight: 500;
-  letter-spacing: 0.008em;
-  text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
 }
 
 .secondary:hover {
-  background: rgb(255 255 255 / 0.14);
-  border-color: #FFFFFF;
+  border-color: var(--palette-oxblood, #5C0017);
+  background: #FFFFFF;
   transform: translateY(-1px);
 }
 
+.primary:focus-visible,
 .secondary:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--focus-ring, #FF0040);
   outline-offset: 3px;
 }
 
-/* ------------------------------------------- Anchored Clinic Metadata Strip */
+/* ------------------------------------------------ clinic facts */
 
 .metaStrip {
   display: inline-grid;
@@ -266,9 +275,9 @@
   align-items: start;
   width: fit-content;
   max-width: 100%;
-  margin-top: clamp(26px, 3.8svh, 40px);
+  margin: clamp(28px, 4svh, 42px) 0 0;
   padding-top: clamp(16px, 2.2svh, 22px);
-  border-top: 1px solid rgb(255 255 255 / 0.14);
+  border-top: 1px solid rgb(92 0 23 / 0.14);
 }
 
 .metaItem {
@@ -280,7 +289,7 @@
 
 .metaItem + .metaItem {
   padding-left: 20px;
-  border-left: 1px solid rgb(255 255 255 / 0.14);
+  border-left: 1px solid rgb(92 0 23 / 0.14);
 }
 
 .metaItem:last-child {
@@ -288,42 +297,49 @@
 }
 
 .metaLabel {
+  color: rgb(128 0 32 / 0.78);
   font-family: var(--font-mono), monospace;
   font-size: var(--type-micro, 0.625rem);
   font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgb(246 216 224 / 0.8);
 }
 
 .metaValue {
+  margin: 0;
+  color: #3E1E26;
   font-family: var(--font-sans), sans-serif;
   font-size: var(--type-caption, 0.8125rem);
   font-weight: 500;
-  color: rgb(255 255 255 / 0.94);
   white-space: nowrap;
 }
 
-/* Match SiteNavbar calibrated laptop gutter (1025px-1420px) */
+/* ------------------------------------------------ laptop gutter
+   Matches SiteNavbar's calibrated gutter (1025px to 1420px). */
 @media (min-width: 1025px) and (max-width: 1420px) {
   .container {
     padding-inline: clamp(1rem, 2vw, 1.75rem);
   }
 }
 
-/* ------------------------------------------- Tablet Narrowing (768–1099px) */
+/* Short screens: the hero would be taller than the window, and the pinned
+   hero would be covered before its foot was seen. It scrolls instead. */
+@media (min-width: 1024px) and (max-height: 699px) {
+  .hero {
+    position: relative;
+  }
+}
 
-@media (max-width: 1099px) {
+/* ------------------------------------------------ small laptops
+   The profile moves further right as the window narrows; the copy column
+   narrows with it so the two never touch. */
+@media (min-width: 1024px) and (max-width: 1180px) {
   .copyCol {
-    max-width: 31rem;
+    max-width: 33rem;
   }
 
   .hero .display {
-    font-size: clamp(2.45rem, 4.4vw, 3.45rem) !important;
-  }
-
-  .metaStrip {
-    grid-template-columns: repeat(3, max-content);
+    font-size: clamp(2.5rem, 1rem + 3.4vw, 3.25rem) !important;
   }
 
   .metaItem {
@@ -333,84 +349,81 @@
   .metaItem + .metaItem {
     padding-left: 14px;
   }
-
-  .metaValue {
-    font-size: 12.5px;
-  }
 }
 
-/* ------------------------------------------- Mobile Full-Bleed (<= 767px) */
+/* ------------------------------------------------ phones and small tablets
+   Stacked: the copy on the paper, then the profile beneath it, rising out
+   of the paper. */
+@media (max-width: 1023px) {
+  /* The stacked hero is taller than the screen, so it scrolls with the
+     page (pinned, the next section would cover the painting). */
+  .hero {
+    position: relative;
+    background: #FCF4F2;
+  }
 
-@media (max-width: 767px) {
+  /* One column, in reading order: eyebrow, h1, standfirst, actions, the
+     painting, then the clinic facts. The wrappers dissolve
+     (display: contents) so each block is placed directly; the DOM and
+     heading order are unchanged. */
   .stage {
-    align-items: flex-end;
-    min-height: 760px;
-    height: auto;
-    padding-top: clamp(320px, 84vw, 365px);
-    background: #0D1130;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    background: #FCF4F2;
   }
 
-  /* Frame the hanging yellow sign cleanly in the upper mobile band, dissolving
-     smoothly into solid deep plum before the typography begins below it. */
-  .media {
-    inset: 0 0 auto 0;
-    height: clamp(355px, 92vw, 405px);
-  }
-
-  .image {
-    object-position: center 36%;
-  }
-
-  .media::after {
-    background: linear-gradient(
-      180deg,
-      rgb(8 10 30 / 0.1) 0%,
-      rgb(8 10 30 / 0) 24%,
-      rgb(13 17 48 / 0.08) 66%,
-      rgb(13 17 48 / 0.74) 86%,
-      #0D1130 100%
-    );
-  }
-
-  .container {
-    padding: 0 20px 84px;
-  }
-
+  .container,
   .copyCol {
-    width: 100%;
-    max-width: none;
-    align-items: flex-start;
+    display: contents;
+  }
+
+  .eyebrow,
+  .hero .display,
+  .subtitle,
+  .ctas,
+  .metaStrip {
+    position: relative;
+    z-index: 1;
+    margin-inline: 20px;
   }
 
   .eyebrow {
-    margin-bottom: 10px;
-    font-size: 9.5px !important;
-    letter-spacing: 0.12em !important;
-    white-space: nowrap;
+    order: 1;
+    align-self: flex-start;
+    margin-top: 32px;
+    margin-bottom: 14px;
+    font-size: 10px !important;
+    letter-spacing: 0.13em !important;
   }
 
   .hero .display {
-    font-size: clamp(2.25rem, 9.6vw, 2.9rem) !important;
-    line-height: 1.09 !important;
+    order: 2;
+    max-width: 12em;
+    margin-left: calc(20px - 0.04em);
+    font-size: clamp(2.375rem, 1.6rem + 3.4vw, 3rem) !important;
+    line-height: 1.08 !important;
   }
 
   .subtitle {
-    margin-top: 12px;
-    font-size: 15px;
-    line-height: 1.56;
+    order: 3;
+    max-width: 34rem;
+    margin-top: 16px;
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   .ctas {
+    order: 4;
     flex-wrap: nowrap;
-    width: 100%;
+    max-width: 30rem;
     gap: 10px;
-    margin-top: 20px;
+    margin-top: 24px;
   }
 
   .hero .ctas > * {
     flex: 1 1 0;
     min-width: 0;
-    justify-content: center;
     min-height: 3rem;
     padding: 0 0.85rem;
     font-size: 14px;
@@ -425,14 +438,102 @@
     display: inline;
   }
 
-  .metaStrip {
+  /* The portrait painting. Its top 30% is empty paper: that part slides up
+     behind the actions, so the head rises 24px under the buttons. The
+     paper fades in at the top and the shoulders fade out at the foot. */
+  .media {
+    --paint-w: min(100vw, 30rem);
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    z-index: 0;
+    order: 5;
+    width: var(--paint-w);
+    max-width: none;
+    aspect-ratio: 1200 / 2150;
+    margin: calc(24px - var(--paint-w) * 0.5375) 0 0 auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 27%, #000 84%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 27%, #000 84%, transparent 100%);
+    mask-composite: add;
+  }
+
+  .media::after {
     display: none;
+  }
+
+  .image {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* The clinic facts close the hero, on the paper under the painting. */
+  .metaStrip {
+    order: 6;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: auto;
+    max-width: 34rem;
+    margin-top: -8px;
+    margin-bottom: 32px;
+  }
+
+  .metaItem,
+  .metaItem + .metaItem {
+    padding: 0 10px;
+  }
+
+  .metaItem:first-child {
+    padding-left: 0;
+  }
+
+  .metaValue {
+    font-size: 12.5px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+}
+
+/* Tablets: the actions keep their natural width. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .eyebrow,
+  .hero .display,
+  .subtitle,
+  .ctas,
+  .metaStrip {
+    margin-inline: 40px;
+  }
+
+  .hero .display {
+    margin-left: calc(40px - 0.04em);
+  }
+
+  .ctas {
+    width: auto;
+  }
+
+  .hero .ctas > * {
+    flex: 0 0 auto;
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .eyebrow {
+    font-size: 9px !important;
+    letter-spacing: 0.11em !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero {
     position: relative;
+  }
+
+  .swash path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 
   .primary,

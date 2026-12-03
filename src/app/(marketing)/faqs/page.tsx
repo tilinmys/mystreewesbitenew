@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FaqHero } from "@/components/faqs/faq-hero";
 import { FaqTopics } from "@/components/faqs/faq-topics";
 import { FAQ_TOPICS } from "@/lib/faq-hub";
-import { SITE_URL } from "@/lib/clinic";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { CLINIC_ID, clinicNode, faqNode } from "@/lib/service-schema";
 
 const PATH = "/faqs";
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     siteName: "MyStree",
     locale: "en_IN",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

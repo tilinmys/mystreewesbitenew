@@ -18,7 +18,8 @@ import styles from "./home-faq.module.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function HomeFaq() {
+/** `faqCount` is the number of questions on /faqs, computed by the server page from lib/faq-hub.ts so it cannot drift. */
+export function HomeFaq({ faqCount }: { faqCount: number }) {
   const still = useStillAfterMount();
 
   return (
@@ -65,7 +66,7 @@ export function HomeFaq() {
 
         <div className={styles.foot}>
           <Link href="/faqs" className={styles.allLink}>
-            <span>Browse all 125 women&apos;s health FAQs</span>
+            <span>Browse all {faqCount} women&apos;s health FAQs</span>
             <ArrowRight size={15} strokeWidth={1.9} aria-hidden="true" />
           </Link>
         </div>

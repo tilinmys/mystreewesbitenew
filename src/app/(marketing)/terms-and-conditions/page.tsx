@@ -100,7 +100,7 @@ const SECTIONS: LegalSection[] = [
     body: (
       <ul>
         <li>
-          Each package page lists what is included and the price. Anything not listed, such as extra tests, scans,
+          Each package page lists what is included; the clinic confirms the price before you book. Anything not listed, such as extra tests, scans,
           medicines or procedures your doctor advises, is charged separately and explained to you first.
         </li>
         <li>

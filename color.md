@@ -3349,3 +3349,159 @@ The clinician and the booking pill now sit together in one glass bar:
 From 640px the bar is a full pill (999px radius) with the booking pill inset on the right, 3rem tall. On phones it is a 20px-radius panel with the booking pill full width below.
 
 The photo has a concentric ring: a 2px rose gradient rim (`#FBD3DC` → `#C2627B`), then a 2px gap in the card colour (`#3A0814`), then the photo. Initials use the same ring when there is no photo.
+
+## 03 Dec 2026: ServiceConcerns type scale on approved weights
+
+The open card had used off-spec Fraunces weights (330, 360, 450). Every weight now comes from the root setup: Fraunces 400/500 and Plus Jakarta Sans 400/500/600.
+
+| Role | Family | Weight | Size and spacing | Colour |
+|---|---|---|---|---|
+| Card title, closed and open | Plus Jakarta Sans | 600 (was 700) | | |
+| Summary | Plus Jakarta Sans | 400 | 15px | warm white 70% when open |
+| Headline | Fraunces | 400 | 30px → 40px, line-height 1.1, −0.018em | |
+| Headline italic | Fraunces italic | 400 | | `#F8C6D2` |
+| Story | Plus Jakarta Sans | 400 | 16px / 1.62 | |
+| Labels ("What we care for", "Your specialist") | Plus Jakarta Sans | 600 | 11px caps, 0.16em | |
+| Conditions | Plus Jakarta Sans | 500 | 15px | |
+| Doctor name | Fraunces | 500 | 19px | |
+| Doctor role | Plus Jakarta Sans | 400 | 14px | |
+| Booking pill | Plus Jakarta Sans | 600 (was 700) | | |
+
+## 04 Dec 2026: ServiceConcerns headline optical size and spacing
+
+- **Headline optical size:** the open-card headline no longer forces Fraunces `opsz 144`. That display cut was meant for very large type: at 30–40px its hairlines went spindly on the dark ground and the letters crowded. Optical sizing now follows the set size (`font-optical-sizing: auto`, the site default), and only `SOFT 50` is kept.
+- **Headline spacing:** tracking eased from −0.018em to −0.008em (italic −0.004em). Line-height is 1.12.
+- **Header to headline:** 20px from the summary to the fading hairline, then 28px to the headline (was about 8px).
+- **Card title:** −0.014em tracking, 1.18 line-height.
+- **Summary:** 1.45 line-height.
+- **Story:** limited to 31rem (about 62 characters a line), with 20px above it.
+- **Rendering:** the card uses grayscale antialiasing, so light-on-dark text does not render heavier than it is set.
+
+## 04 Dec 2026: About page carries Dr. Smitha's About, Mission and Vision; no fees anywhere
+
+### Words
+
+The About, Mission and Vision text is Dr. Smitha A.P's, as summarised by the user. Only two things changed: em dashes became a colon or comma (site rule), and the founders appear with their full names.
+
+### About page sections
+
+- **AboutMeet:** the h1 is "Because every woman deserves to be *seen.*".
+  - It stays on the global h1 contract. Only the measure is set (14ch, balanced over 3 lines).
+  - The lead names the clinic, its location and both founders.
+- **AboutWho, now "Our story":** the founders' photo is on hold, so the band is typographic. It keeps the oxblood L bracket.
+  - **Heading column (sticky from 900px):** a Plus Jakarta 600 caps eyebrow in Burgundy, then the h2 "Seeing the woman *beyond the diagnosis.*".
+  - **Story column:**
+    - The first paragraph is one size up.
+    - The body is `--type-body-lg` at 1.75 line-height.
+    - The closing paragraph is a Fraunces 400 statement in Oxblood on a 2px Burgundy rule, with its first sentence in 500.
+- **AboutPurpose:** now two white cards on the dark burgundy band: Mission and Vision. The values card is retired.
+  - Each card has the icon and title on one line, then the first sentence as a Fraunces lead in Oxblood above a `#F0E1E5` hairline, then the rest in sans.
+  - Centred beneath sits the belief line in white Fraunces with a `#F8C6D2` italic, then "MyStree. Beyond the ailment. For the woman within." in caps, warm white 78%.
+- **AboutFounders** (the photo of the three founders) is on hold until they approve the photos.
+
+### No fees anywhere
+
+No price or consultation fee appears anywhere on the site. This removed fees from:
+- the service booking cards, which now show duration only;
+- the doctors and team cards;
+- the FAQs;
+- the care chat.
+
+The booking page shows the fee before a patient confirms.
+
+## 04 Dec 2026: Home hero, watercolour silhouette
+
+The background is the user's watercolour: a woman's profile in burgundy washes, with no facial features, on warm paper. It is saved as `public/images/hero/mystree-hero-silhouette-{desktop,mobile}.webp`. The dark "Come in, we're open" hero is retired.
+
+### Colours (light ground)
+
+| Part | Colour |
+|---|---|
+| Stage | `#FDFAF5`, sampled from the painting's own paper, so there is no seam |
+| H1 | `#3E1E26` |
+| Italic "seen." | Burgundy `#800020`, with a hand-drawn `#C2627B` underline that draws in once (static for reduced motion) |
+| Standfirst | `#5C484D` |
+| Eyebrow, labels and dot | Burgundy |
+| Primary button | solid Oxblood |
+| Secondary button | Oxblood outline on white 55% |
+| Facts dividers | Oxblood 14% |
+
+### Typography
+
+- **H1:** "Because every woman deserves to be seen." (from Dr. Smitha's "About MyStree"). It is one text run with no per-line masks or forced breaks, which caused the old misalignment.
+  - Fraunces 400, the light-ground contract weight. Optical size follows the set size; SOFT 50.
+  - Balanced wrapping, line-height 1.06, −0.016em tracking.
+  - Pulled −0.04em left, so the "B" sits optically flush with the eyebrow.
+- **Scoped exception:** the H1 size is `clamp(2.5rem, 1.35rem + 3vw, 4rem)` (52px at 1024–1180, 38–40px on phones). This keeps it at two lines on laptops and three on phones.
+- **About page:** its H1 is back to "Meet MyStree", so no two pages share an H1.
+
+### Layout
+
+- **1024px and up:** copy on the left, the whole painting anchored right and top.
+  - From 1024 to 1180px the painting scales to the width, sits on the stage's foot and fades in at the top. The copy column is 33rem wide, so the profile never meets the text.
+- **Below 1024px:** stacked. The copy comes first, then the profile crop rises out of the paper (masked at the top), overlapping the facts slightly.
+
+### Search
+
+The eyebrow carries the clinic and locality. The standfirst names the specialties and 13th Main Road. The clinic facts are now a `<dl>`.
+
+## 04 Dec 2026: Home hero, cut fix and portrait painting for phones
+
+- Desktop (1024px+): the watercolour is shown whole (`object-fit: contain`), full stage height, anchored bottom-right, its left and top edges masked into the paper. Nothing is cropped at any checked size (1024×768, 1180×760, 1366×657, 1536×730, 1920×950). The stage is `clamp(560px, 100svh - 120px, 760px)` so the hero fits the first screen; below 700px of height the hero is not sticky, so the next section can never cover half the painting.
+- 1024–1180px: copy column 33rem, display `clamp(2.5rem, 1rem + 3.4vw, 3.25rem)`, so the h1 sets in two lines ("Because every woman / deserves to be seen.") and clears the profile.
+- Phones and tablets (≤1023px): a dedicated portrait painting (`mystree-hero-watercolour-portrait.webp`, 1200×2150). The order is eyebrow, h1, standfirst, actions, then the painting, which rises under the actions (its faded paper top sits behind them), then the clinic facts. Hero ground #FCF4F2 matches the paper. The h1 sets in three balanced lines on phones (375, 414) and two on tablets (820).
+- Both images: the generator's sparkle watermark is removed. The files are renamed `watercolour-*` to bust the image cache.
+
+## 04 Dec 2026: Service pages, compact phone grids (specialists and concerns)
+
+- ServiceSpecialists, phones (≤639px): the stacked cards (about 2,100px for four doctors) become one horizontal swipe row. Cards are `min(84%, 20rem)` wide so the next one peeks in, snap to the 1rem gutter, bleed to the screen edges and share one height; there is no scrollbar. A muted "Swipe to see all n specialists →" line sits under the row (phones only, aria-hidden). Each card drops the "Available in: Indiranagar" line (the page says it throughout), puts the next slot (14px 600, one line) beside a compact BOOK pill and sets the name at 19px so it holds one line. The section went from 2,088px to 662px at 375px. One card, tablet and desktop are unchanged.
+- ServiceConcerns, phones: each closed card is one tight row: 18px 600 title, 14px summary at 78% white, the "+" (38px) centred on the right, 8px between cards (101px a card, was 152px). The open card steps down: the headline to 26px / 1.15 and the story to 15px / 1.6, with tighter tray rows.
+- ServiceConcerns, closing (all widths): on an open card the "x" is sticky (80px from the top on phones, 104px from 1024px), so it stays in reach however far the card is scrolled. A "Show all concerns" text button (14px 600, 44px tap height, chevron up) at the card's foot also closes it. The card uses `overflow: clip` (not `hidden`) so the sticky button works.
+
+## 04 Dec 2026: SEO / AEO / GEO, compliance and ad-policy pass (no typography changes)
+
+Content and metadata only. No font, size, weight or colour was changed. The single layout touch is `.stage { grid-column: 2 }` in about-voices.module.css, which keeps a lone quote centred when the carousel has no arrows.
+
+- **Agents read what people read.** `/.well-known/search` and the Markdown version of /faqs now use `lib/faq-hub.ts`, the 56 questions on the page. The retired 134-question `faqs-data.ts` carried an old address (100 Feet Road, 560038); it has been corrected and marked retired.
+- **llms.txt.** No longer claims "published fixed prices". The fertility page (noindex by rule) is out of the agent service list.
+- **Structured data.** The clinic node gains:
+  - `sameAs`: the clinic's four live profiles, instagram/facebook `mystreeforyou`, LinkedIn `my-stree-for-you`, YouTube `@Mystreeforyou`
+  - `image`
+  - valid `medicalSpecialty` values ("Women's Health" is not one)
+  
+  Service breadcrumbs drop the fragment "Services" step (`/#services` is not a page).
+- **Share images.** One 1200×630 watercolour JPG (`/images/og/mystree-og-watercolour.jpg`, `DEFAULT_OG_IMAGE` in `lib/clinic.ts`) on every page that had none. Doctor and blog pages keep their own.
+- **Doctor meta descriptions.** Initials no longer split sentences. "Dr. Smitha A.P is the founder…" replaces "P is the founder…". Long descriptions end in "…", not a false full stop.
+- **Technical.**
+  - `/faq` is a 308 (permanent)
+  - sitemap `lastmod` is a fixed content date, and the home image entries are the current hero images
+  - service hero images keep their alt text
+  - `<html lang="en-IN">`
+  - new `app/manifest.ts`
+- **Keywords (existing answers only, one natural mention each, no new FAQs).** OB-GYN, woman gynaecologist in Indiranagar, CMH Road, first gynaecologist appointment, Pap smear and HPV test at the clinic, HPV vaccination, late or delayed period, HRT, first gynaecology visit, women's health physiotherapist, stress urinary incontinence, postnatal check, postnatal (postpartum) depression, PCOS (often called PCOD).
+- **Compliance.**
+  - **About quotes:** only Dr. Smitha's approved quote shows. The three drafts stay hidden until each person signs off (CCPA 2022, NMC 06.10.2026).
+  - **Hero meta:** "12 clinicians on the team", since one clinician is a urologist.
+  - **About Purpose:** "set a new standard" becomes "raise what women can expect from healthcare".
+  - **About Who:** "clinical excellence" becomes "clinical care".
+  - **Contact consent** now names the care area (DPDP).
+  - **Terms:** package price is confirmed before booking.
+  - **Packages:**
+    - "fixed-price" becomes "single"
+    - the "who it's for" titles are neutral ("For heavy or painful periods")
+- **Contact social links.** The old `mystreeclinic` handles did not exist (404), so the links now use the clinic's real profiles. The dead X link is removed.
+
+## 04 Dec 2026: Google Ads landing-page fixes (wording only)
+
+Wording, data and metadata only. No font, size, weight, colour, spacing or layout was changed.
+
+- **Home packages band.** "Planned care, at one clear price." becomes "Planned care, with every step listed."; the lead no longer says "all-inclusive" or "one upfront fee"; the chip "4 fixed-price plans" becomes "4 planned care packages". No price is shown anywhere, so none is claimed.
+- **Package data (`lib/packages.ts`).** Every visible "all-inclusive" becomes "one package" / "a single package"; the MTP meta title drops "All-Inclusive". The Care Journey tagline is now "For couples planning a pregnancy: a clear first step, with care and guidance."
+- **Package terms tab.** Now links to /terms-and-conditions in the same sentence as the call/WhatsApp line (existing link markup, no new styles).
+- **Home FAQ link.** "Browse all 125…" now shows the real count, computed from `FAQ_TOPICS` in `lib/faq-hub.ts` (56 today).
+- **Team wording.** "Reproductive endocrinologist" is removed from the default meta description, /team, /doctors, /team-2, the "What is MyStree?" FAQ and llms.txt, as no clinician with that title is on the current team.
+- **OB-GYN FAQ.** "senior" is dropped before "obstetricians and gynaecologists" where all four doctors are named.
+- **Doctor profiles.** "Book a Telemedicine" becomes "Book a video consult".
+- **Care chat (not mounted).** Abortion-related questions now get a call/WhatsApp handoff only, with no package link, name or price.
+- **Service concern headlines.** Outcome promises become neutral two-part headlines (for example "Help for broken sleep / and night sweats.", "The five-minute test that / checks early.").
+- **Second-person and outcome wording.** Nutrition: "Want help with cravings…"; PCOS FAQ (and its FAQPage JSON-LD): "…and medical treatment can help manage symptoms."

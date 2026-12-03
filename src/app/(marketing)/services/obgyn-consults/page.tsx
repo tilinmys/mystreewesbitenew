@@ -11,7 +11,7 @@ import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceReading } from "@/components/services/service-reading";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
 import { getArticles } from "@/lib/cms";
-import { SITE_URL, clinic } from "@/lib/clinic";
+import { SITE_URL, clinic, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { getDoctors } from "@/lib/doctors-repository";
 import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
 import styles from "@/components/services/service-page.module.css";
@@ -33,12 +33,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/services/obgyn-consults`,
     type: "website",
     siteName: "MyStree Women's Health Clinic",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Gynaecologist Consultations in Indiranagar, Bengaluru | MyStree",
     description:
       "15-minute consultations with gynaecologists who listen to your symptoms and respect your choices.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -60,7 +62,7 @@ const OBGYN_FAQS = [
   {
     question: "Can I see a woman gynaecologist in Indiranagar if I am unmarried, and will I need an internal exam?",
     answer:
-      "Yes. MyStree welcomes women of every age and marital status in complete privacy, with senior obstetricians and gynaecologists Dr. Smitha A.P, Dr. Surbhi Sinha, Dr. Raksha M and Dr. Isha Shetty. Many first 15-minute visits involve conversation only; an internal examination is suggested only when needed and always with your consent.",
+      "Yes. MyStree welcomes women of every age and marital status in complete privacy, with obstetricians and gynaecologists Dr. Smitha A.P, Dr. Surbhi Sinha, Dr. Raksha M and Dr. Isha Shetty. Many first 15-minute visits involve conversation only; an internal examination is suggested only when needed and always with your consent.",
   },
   {
     question: "Can I have a pelvic ultrasound in the same visit for heavy bleeding, PCOS or endometriosis?",

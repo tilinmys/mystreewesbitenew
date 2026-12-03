@@ -17,7 +17,7 @@ import styles from "./doctor-profile.module.css";
  * Band 1 (Velvet Rose Mist #EFE0E4): slim breadcrumb rail, 3-column desktop
  * profile summary (framed portrait, Fraunces doctor name + designation +
  * burgundy speciality accent + credentials, and right-aligned conditional
- * REG. NO stacked above primary Appointment & secondary Telemedicine CTAs).
+ * REG. NO stacked above primary Appointment & secondary video consult CTAs).
  *
  * Band 2 (Pure White #FFFFFF): full clinical Description / Overview followed by
  * structured Areas of Care, related clinic service links, and consultation card.
@@ -97,7 +97,12 @@ function seoTitle(doctor: Doctor, profile: DoctorProfile) {
 /** First sentence(s) ignoring Dr./Ms. dots, kept under 158 chars with a clean fallback. */
 function summaryOf(doctor: Doctor, profile: DoctorProfile) {
   const firstPara = (profile.paragraphs[0] ?? "").trim();
-  const safePara = firstPara.replace(/\b(Dr|Ms|Mrs|Mr|Prof|St)\./g, "$1\u0000");
+  // Titles and single-letter initials ("Dr. Smitha A.P", "Raksha M. Gowda")
+  // are not sentence ends (4 Dec 2026: the description had read "P is the
+  // founder of MyStree").
+  const safePara = firstPara
+    .replace(/\b(Dr|Ms|Mrs|Mr|Prof|St)\./g, "$1\u0000")
+    .replace(/\b([A-Z])\.(?=\s?[A-Z])/g, "$1\u0000");
   const rawSentences = safePara.match(/[^.]+\.(\s|$)/g) ?? (safePara ? [safePara] : []);
   let summary = "";
   for (const part of rawSentences) {
@@ -108,7 +113,8 @@ function summaryOf(doctor: Doctor, profile: DoctorProfile) {
   const normalized = summary.replace(/\u0000/g, ".").replace(/\s+/g, " ").trim();
   if (normalized.length >= 45 && normalized.length <= 158) return normalized;
   if (normalized.length > 158) {
-    return `${normalized.slice(0, 155).replace(/\s+\S*$/, "")}.`;
+    // Cut on a word and mark the cut, never a false full stop ("at every.").
+    return `${normalized.slice(0, 155).replace(/\s+\S*$/, "").replace(/[,;:]$/, "")}…`;
   }
   return `${doctor.name}, ${profile.role} at MyStree clinic in Indiranagar, Bengaluru.`.slice(0, 158);
 }
@@ -293,7 +299,7 @@ export default async function DoctorProfilePage({ params }: Props) {
                   rel="noopener noreferrer"
                   className={styles.secondaryCta}
                 >
-                  Book a Telemedicine
+                  Book a video consult
                 </a>
               </div>
             </div>

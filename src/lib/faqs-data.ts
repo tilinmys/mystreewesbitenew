@@ -16,6 +16,8 @@ export interface FAQCategory {
   faqs: FAQItem[];
 }
 
+/* RETIRED 4 Dec 2026: no page, schema or agent file reads this set any
+   more (lib/faq-hub.ts is the single FAQ source). Kept for reference only. */
 export const FAQ_CATEGORIES: FAQCategory[] = [
   {
     id: "general",
@@ -94,13 +96,13 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "loc-1",
         question: "Where is My Stree located in Indiranagar?",
-        answer: "My Stree is conveniently located on 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038. The clinic is positioned in a central, accessible commercial stretch of East Bengaluru, close to prominent dining and shopping landmarks with easy road and metro connectivity.",
+        answer: "My Stree is conveniently located on No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560008. The clinic is positioned in a central, accessible commercial stretch of East Bengaluru, close to prominent dining and shopping landmarks with easy road and metro connectivity.",
         internalLink: { label: "Get directions on Google Maps", href: "/contact" },
       },
       {
         id: "loc-2",
         question: "What is the address of My Stree Clinic in Bengaluru?",
-        answer: "The clinic address is 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038. For exact navigation assistance, building entrance landmarks, or cab drop-off points, please contact our clinic front desk via phone or WhatsApp at +91 63665 73772.",
+        answer: "The clinic address is No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560008. For exact navigation assistance, building entrance landmarks, or cab drop-off points, please contact our clinic front desk via phone or WhatsApp at +91 63665 73772.",
         internalLink: { label: "Contact our front desk", href: "/contact" },
       },
       {
@@ -123,7 +125,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         id: "loc-6",
-        question: "Is My Stree near 100 Feet Road, Indiranagar?",
+        question: "Is My Stree near No. 3366, 13th Main Road, HAL 2nd Stage, Indiranagar?",
         answer: "Yes, My Stree is on 13th Main Road, HAL 2nd Stage, Indiranagar, just off 100 Feet Road. This central location makes it convenient for patients commuting from nearby neighbourhoods such as Domlur, Koramangala, Ulsoor, CV Raman Nagar, and HAL 2nd Stage.",
         internalLink: { label: "Explore clinic access", href: "/contact" },
       },
@@ -308,7 +310,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "pc-14",
         question: "How long does PCOS treatment take?",
-        answer: "PCOS is a chronic metabolic and hormonal tendency rather than an infection that is cured in a week. Most women notice significant improvements in energy, skin, and cycle regularity within 3 to 6 months of consistent medical and nutritional care, with sustainable long-term maintenance.",
+        answer: "PCOS is a chronic metabolic and hormonal tendency rather than an infection that is cured in a week. Many women notice changes in energy, skin and cycles over some months of consistent medical and nutritional care, though this varies.",
         internalLink: { label: "Begin your PCOS journey", href: "/clinics/pcos" },
       },
     ],
@@ -438,7 +440,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "fe-5",
         question: "Can PCOS affect fertility?",
-        answer: "Yes, PCOS frequently causes delayed or absent ovulation, making it difficult to predict fertile days. However, PCOS-related fertility challenges are highly responsive to lifestyle adjustments, metabolic optimization, and medical ovulation induction under specialist supervision.",
+        answer: "Yes, PCOS frequently causes delayed or absent ovulation, making it difficult to predict fertile days. However, PCOS-related fertility concerns can often be managed with lifestyle changes, metabolic care and, where your doctor advises, ovulation treatment under specialist supervision.",
         internalLink: { label: "Explore PCOS and fertility", href: "/clinics/pcos" },
       },
       {
@@ -648,13 +650,13 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "ph-3",
         question: "Can pelvic-floor physiotherapy help after pregnancy?",
-        answer: "Yes. Following pregnancy and childbirth, many women experience stretched pelvic muscles, diastasis recti (abdominal separation), urinary leaking when coughing or sneezing, or pelvic pressure. Postpartum physiotherapy restores core and pelvic floor strength safely.",
+        answer: "Yes. Following pregnancy and childbirth, many women experience stretched pelvic muscles, diastasis recti (abdominal separation), urinary leaking when coughing or sneezing, or pelvic pressure. Postpartum physiotherapy works to rebuild core and pelvic floor strength.",
         internalLink: { label: "Learn about postpartum recovery", href: "/services/prenatal" },
       },
       {
         id: "ph-4",
         question: "Can I consult My Stree for pelvic-floor weakness?",
-        answer: "Yes. Symptoms like stress urinary incontinence, urinary urgency, or mild pelvic organ prolapse can be effectively evaluated and rehabilitated through targeted pelvic floor training and biofeedback, often avoiding the need for surgical interventions.",
+        answer: "Yes. Symptoms like stress urinary incontinence, urinary urgency, or mild pelvic organ prolapse can be effectively evaluated and rehabilitated through targeted pelvic floor training and biofeedback, and your doctor discusses whether surgery is ever needed.",
         internalLink: { label: "Book pelvic assessment", href: "/book" },
       },
       {
@@ -672,7 +674,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "ph-7",
         question: "Can I receive physiotherapy during pregnancy?",
-        answer: "Yes. Pregnancy-safe physiotherapy addresses pregnancy-related back pain, sciatica, sacroiliac joint instability, and symphysis pubis dysfunction (SPD), while preparing the pelvic floor muscles for a smoother labor and delivery.",
+        answer: "Yes. Pregnancy-safe physiotherapy addresses pregnancy-related back pain, sciatica, sacroiliac joint instability, and symphysis pubis dysfunction (SPD), while preparing the pelvic floor muscles for labour and delivery.",
         internalLink: { label: "View prenatal services", href: "/services/prenatal" },
       },
       {
@@ -684,7 +686,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "ph-9",
         question: "How many physiotherapy sessions might I need?",
-        answer: "The number of sessions varies depending on the condition being treated, chronicity, and individual muscle response. Many patients notice positive changes within 4 to 8 weekly sessions alongside consistent home exercise practice.",
+        answer: "The number of sessions varies depending on the condition being treated, chronicity, and individual muscle response. Your physiotherapist reviews progress with you at each weekly session alongside consistent home exercise practice.",
         internalLink: { label: "Consult pelvic specialist", href: "/services/pelvic-floor-physiotherapy" },
       },
     ],
@@ -722,7 +724,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "ad-5",
         question: "Can adolescents consult privately about sensitive health concerns?",
-        answer: "Yes. We respect adolescent privacy and provide a safe space where young girls can ask sensitive questions about physical changes, hygiene, emotions, and reproductive health with complete medical confidentiality.",
+        answer: "Yes. We respect adolescent privacy and provide a safe space where young girls can ask sensitive questions about physical changes, hygiene, emotions, and reproductive health in confidence, within the limits the law sets.",
         internalLink: { label: "Contact our team", href: "/contact" },
       },
       {
@@ -752,7 +754,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "ad-10",
         question: "Can nutrition counselling support PCOS care?",
-        answer: "Yes. Nutritional therapy is foundational to PCOS care. By focusing on glycemic control, healthy fats, fiber, and gut microbiome diversity, nutrition counselling helps lower fasting insulin, restore ovulation, and ease androgenic symptoms.",
+        answer: "Yes. Nutritional therapy is foundational to PCOS care. By focusing on glycemic control, healthy fats, fiber, and gut microbiome diversity, nutrition counselling can help with insulin levels, cycle regularity and androgen-related symptoms.",
         internalLink: { label: "Learn about PCOS clinic", href: "/clinics/pcos" },
       },
       {
@@ -870,7 +872,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         id: "bk-6",
         question: "What is the consultation fee at My Stree?",
-        answer: "Consultation fees at My Stree typically range from ₹600 to ₹1,000 depending on the clinical specialty (e.g., General OBGYN, Senior Specialist, Pelvic Floor Physiotherapy, or Clinical Nutrition) and visit duration. Exact fees are transparently displayed when you select your specialist.",
+        answer: "Consultation fees at My Stree depend on the clinical specialty and the visit duration. The exact fee is shown when you select your specialist on the booking page, before you confirm.",
         internalLink: { label: "View appointment details", href: "/book" },
       },
       {

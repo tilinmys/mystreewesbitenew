@@ -10,7 +10,7 @@ import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
 import { ServiceSpecialists } from "@/components/services/service-specialists";
 import styles from "@/components/services/service-page.module.css";
-import { SITE_URL, clinic } from "@/lib/clinic";
+import { SITE_URL, clinic, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { CLINIC_ID, breadcrumbNode, clinicNode, clinicianRef, faqNode } from "@/lib/service-schema";
 
 /*
@@ -70,6 +70,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}${PAGE_PATH}`,
     type: "website",
     siteName: "MyStree Women's Health Clinic",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -81,7 +82,7 @@ const PHYSIO_FAQS = [
   {
     question: "What happens at my first pelvic floor physiotherapy appointment in Indiranagar?",
     answer:
-      "You can book directly without a referral at our 13th Main Road clinic. Dr. Jasmine Flora starts in a private room with your symptoms, bladder, bowel and birth history, then assesses your posture, breathing and tummy muscles; any internal check is optional, explained first and done only with your consent.",
+      "You can book directly without a referral at our 13th Main Road clinic. Dr. Jasmine Flora, our women's health physiotherapist, starts in a private room with your symptoms, bladder, bowel and birth history, then assesses your posture, breathing and tummy muscles; any internal check is optional, explained first and done only with your consent.",
   },
   {
     question: "Are Kegel exercises right for everyone, or can they worsen pelvic pain?",
@@ -91,7 +92,7 @@ const PHYSIO_FAQS = [
   {
     question: "Can physiotherapy treat urine leakage or vaginismus without surgery?",
     answer:
-      "Supervised pelvic floor muscle training is NICE's recommended first treatment for stress urine leakage before surgery is considered. For vaginismus, gentle pacing, breathing, hands-on release of tight muscles and gradual dilator work help most women progress to comfortable intimacy and exams.",
+      "Supervised pelvic floor muscle training is NICE's recommended first treatment for stress urine leakage before surgery is considered. For vaginismus, gentle pacing, breathing, hands-on release of tight muscles and gradual dilator work help women progress to comfortable intimacy and exams.",
   },
   {
     question: "When can I exercise after childbirth, and does it help diastasis recti or pregnancy pelvic pain?",

@@ -38,7 +38,10 @@
   margin: 0 auto;
 }
 
+/* Always the middle column, so a single approved quote (no arrows) still
+   sits centred. */
 .stage {
+  grid-column: 2;
   display: flex;
   min-width: 0;
   flex-direction: column;

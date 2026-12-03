@@ -1,35 +1,26 @@
 /*
- * AboutWho: "Who we are" on /about. Recorded in color.md
- * ("03 Dec 2026: About 'Who we are' band").
+ * AboutWho: the MyStree story on /about. Recorded in color.md
+ * ("04 Dec 2026: About page carries Dr. Smitha's About, Mission and Vision").
  *
- * Proportions from the reference (1900px wide, composition 1402px):
- *   bracket   vertical line from the band's top padding down the left;
- *             horizontal line along the bottom, ending ~3.5% short of the
- *             text column's right edge
- *   photo     3:2, inset 44px from the vertical line and 35px from its top
- *   block     flat colour, from 4% left of the photo and 3% below its top,
- *             stopping 2% short of its right edge, dropping 15% below it
- *   columns   photo 625 : text 670, 63px apart; text top-aligned with photo
- *   text      regular sans ~20px, line height 1.75, ~60px between paras
+ * Typographic band (the founders' photo is on hold): Soft Rose-Linen
+ * #F5ECEF ground and the thin oxblood L bracket kept from the earlier
+ * "Who we are" band, so the page's rhythm is unchanged.
  *
- * Colours: ground Soft Rose-Linen #F5ECEF (the page's S03 tone), block flat
- * Burgundy #800020 (the reference's yellow), line Oxblood #5C0017 (its navy),
- * text #3E1E26.
+ *   header     Plus Jakarta 600 caps eyebrow (11px, 0.16em, Burgundy), then
+ *              the h2 contract in Fraunces with a Burgundy italic accent.
+ *   lead       the first paragraph, one step up (--type-lead), ink #3E1E26
+ *   body       --type-body-lg at 1.75 leading, ~64 characters a line
+ *   statement  the closing paragraph in Fraunces 400, Oxblood, on a
+ *              Burgundy rule, its first sentence in 500
+ *
+ * Phone first: one column. Side by side from 900px, the heading column
+ * sticky while the story scrolls past it.
  */
 
 .section.section {
   border-top: 0;
   padding: clamp(3rem, 2rem + 2.5vw, 4.5rem) var(--svc-pad-x, 1.25rem);
   background: #F5ECEF;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* The bracket is drawn on .inner: ::before is the vertical stroke, ::after
@@ -64,46 +55,41 @@
   height: 1.5px;
 }
 
-/* ------------------------------------------------ photograph */
+/* ------------------------------------------------ heading */
 
-.media {
-  position: relative;
+.header {
   min-width: 0;
-  /* Room for the block, which drops 15% of the photo's height below it
-     (10% of the width, since the photo is 3:2). */
-  margin: 0 0 10% 0;
 }
 
-.media::before {
-  position: absolute;
-  z-index: 0;
-  top: 3%;
-  right: 2%;
-  bottom: -15%;
-  left: -0.75rem;
-  background: var(--palette-burgundy, #800020);
-  content: "";
+.eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--palette-burgundy, #800020);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.photoWrap {
-  position: relative;
-  z-index: 1;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background: #EBD9DE;
+/* Size and weight from the global h2 contract; colour and measure here. */
+.title {
+  max-width: 13ch;
+  margin: 0;
+  color: var(--palette-oxblood, #5C0017);
+  text-wrap: balance;
 }
 
-/* The source is a portrait; this window keeps heads and shoulders. */
-.photo {
-  object-fit: cover;
-  object-position: center 38%;
+.title em {
+  color: var(--palette-burgundy, #800020);
+  font-style: italic;
 }
 
-/* ------------------------------------------------ text */
+/* ------------------------------------------------ story */
 
 .copy {
   min-width: 0;
-  padding-right: 0.25rem;
+  max-width: 40rem;
 }
 
 .copy p {
@@ -113,14 +99,38 @@
   font-size: var(--type-body-lg);
   font-weight: 400;
   line-height: 1.75;
-  letter-spacing: 0.005em;
+  text-wrap: pretty;
 }
 
 .copy p + p {
-  margin-top: 1.25em;
+  margin-top: 1.15em;
 }
 
-/* Founder names: links that read as text, as the reference has none. */
+.copy .lead {
+  font-size: var(--type-lead, 1.1875rem);
+  line-height: 1.65;
+}
+
+/* The line the section builds to: serif, Oxblood, on a Burgundy rule. */
+.copy .statement {
+  margin-top: 1.75rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--palette-burgundy, #800020);
+  color: var(--palette-oxblood, #5C0017);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50;
+}
+
+.statement strong {
+  font-weight: 500;
+}
+
+/* Founder names: links that read as text. */
 .link {
   /* A name never breaks across lines ("Dr. Smitha / A.P"). */
   white-space: nowrap;
@@ -149,14 +159,8 @@
     padding: 2rem 0 2.75rem 2rem;
   }
 
-  /* Tablet: the photo stops at a comfortable width instead of running
-     the full column. */
-  .media {
-    max-width: 34rem;
-  }
-
-  .media::before {
-    left: -1rem;
+  .copy .statement {
+    padding-left: 1.5rem;
   }
 }
 
@@ -164,63 +168,42 @@
 
 @media (min-width: 900px) {
   .inner {
-    grid-template-columns: minmax(0, 625fr) minmax(0, 670fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: start;
-    column-gap: clamp(2.5rem, 4.6%, 4rem);
-    /* 35px top and 44px left inset from the bracket, at the reference's
-       1402px composition, scaled. */
-    padding: clamp(1.5rem, 2.5%, 2.25rem) 0 clamp(2.25rem, 2.7%, 2.5rem) clamp(1.75rem, 3.1%, 2.75rem);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    padding: clamp(1.75rem, 2.5%, 2.25rem) 0 clamp(2.25rem, 2.7%, 2.75rem) clamp(1.75rem, 3.1%, 2.75rem);
   }
 
-  .media {
-    max-width: none;
-    margin: 0;
-    /* The block drops 15% of the photo's height below it. Padding
-       percentages resolve against width, and the photo is 3:2, so
-       15% of the height is 10% of the width. */
-    padding-bottom: 10%;
-  }
-
-  .media::before {
-    top: 2%;
-    right: 2%;
-    bottom: 0;
-    left: -4%;
-  }
-
-  .copy {
-    padding-right: 0;
+  .header {
+    position: sticky;
+    top: 7rem;
   }
 
   .copy p {
-    font-size: clamp(1.0625rem, 0.8rem + 0.45vw, 1.25rem);
+    font-size: clamp(1.0625rem, 0.85rem + 0.35vw, 1.1875rem);
   }
 
-  .copy p + p {
-    margin-top: 1.25em;
+  .copy .lead {
+    font-size: clamp(1.1875rem, 0.95rem + 0.45vw, 1.375rem);
   }
 
-  /* Lift the first line by its half-leading so its capitals align with
-     the photo's top edge, as in the reference. */
-  .copy {
-    margin-top: -0.375em;
-    font-size: clamp(1.0625rem, 0.8rem + 0.45vw, 1.25rem);
+  .copy .statement {
+    font-size: clamp(1.375rem, 1.05rem + 0.6vw, 1.625rem);
   }
 }
 
-/* ------------------------------------------------ scroll reveal
-   Progressive, as in the sections above. */
+/* ------------------------------------------------ scroll reveal */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .media,
+    .header,
     .copy {
       animation: who-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 50%;
+      animation-range: entry 0% entry 40%;
     }
 
     .copy {
-      animation-range: entry 10% entry 60%;
+      animation-range: entry 8% entry 45%;
     }
   }
 }

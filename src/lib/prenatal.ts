@@ -140,7 +140,7 @@ export const approachPrinciples: readonly Principle[] = [
   {
     number: "02",
     title: "Evidence-based Monitoring",
-    body: "Utilizing the latest in medical technology for fetal growth monitoring and risk assessment, grounded in global best practices.",
+    body: "Using current ultrasound technology for fetal growth monitoring and risk assessment, grounded in current clinical guidance.",
   },
   {
     number: "03",

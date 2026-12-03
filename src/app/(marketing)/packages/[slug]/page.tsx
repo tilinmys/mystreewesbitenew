@@ -214,7 +214,7 @@ export default async function PackagePage({ params }: Props) {
             <p key={notice}>{notice}</p>
           ))}
           <p>
-            For the full terms, call or WhatsApp <a href={`tel:${clinic.telephone}`}>{clinic.telephoneDisplay}</a> or
+            Read the <Link href="/terms-and-conditions">terms and conditions</Link>, or call or WhatsApp <a href={`tel:${clinic.telephone}`}>{clinic.telephoneDisplay}</a> or
             email <a href={`mailto:${clinic.email}`}>{clinic.email}</a> before you book.
           </p>
         </div>

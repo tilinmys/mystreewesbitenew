@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BlogHero } from "@/components/blog/blog-hero";
 import { FeaturedBlogSlider } from "@/components/blog/featured-blog-slider";
 import { BlogLatest } from "@/components/blog/blog-latest";
-import { SITE_URL } from "@/lib/clinic";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 import { assetUrl, authorName, formatDate, getPosts, plainText, toArticle, topicOf, type CmsPost } from "@/lib/cms";
 import { getDoctors } from "@/lib/doctors-repository";
 
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
       "Diving deep into female biology, hormonal science, and clinical truths. Evidence-based perspectives from MyStree Clinic.",
     url: `${SITE_URL}/blog`,
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

@@ -7,7 +7,7 @@ import { Team2MeetProviders } from "@/components/team-2/team-2-meet-providers";
 import { Team2ClosingBanner } from "@/components/team-2/team-2-closing-banner";
 import { getDoctors } from "@/lib/doctors-repository";
 import type { Doctor } from "@/lib/doctors";
-import { SITE_URL, clinic } from "@/lib/clinic";
+import { SITE_URL, clinic, DEFAULT_OG_IMAGE } from "@/lib/clinic";
 
 export const metadata: Metadata = {
   title: "Doctors & Care Team | MyStree Indiranagar, Bengaluru",
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     siteName: clinic.name,
     locale: "en_IN",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -69,7 +70,7 @@ function structuredData(doctors: readonly Doctor[]) {
         "@type": "MedicalOrganization",
         name: "Care Providers",
         description:
-          "Gynaecologists, obstetricians, a reproductive endocrinologist, a pelvic floor physiotherapist and a nutritionist.",
+          "Gynaecologists, obstetricians, a pelvic floor physiotherapist, a nutritionist and a dermatologist.",
       },
       {
         "@type": "MedicalOrganization",
