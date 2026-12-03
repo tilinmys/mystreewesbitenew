@@ -3132,3 +3132,169 @@ The radial legibility veil behind the copy and the soft mask hole together read 
 ## 03 Dec 2026: home journey accordion removed
 
 `HomeJourney` ("We're here to support you" / "Your journey at MyStree" accordion, `#how-it-works`) is no longer rendered on `/`, at the user's request. The component stays in `components/home/`, unused. The two links that pointed at `/#how-it-works` (the About "How MyStree works" pill and the footer "How a visit works") now point to `/faqs#booking`. Home rhythm: services (white) → doctors (`#F8F5F5`) → packages (white) → FAQ (`#F8F5F5`) → closing (burgundy).
+
+## 03 Dec 2026: About founder quote and care programmes
+
+`AboutFounder` (portrait and letter) is no longer rendered on `/about`, at the user's request ("remove the image, add a nice quote section"). The component stays in `components/about/`, unused. Section 02 is now **`AboutQuote`** and Section 03 the **care programmes**. New order: Meet → Quote → Programmes → Who → Purpose → Team → More → Finale.
+
+- **`AboutQuote`:** a white page with a blush sub-panel (`#FBF3F5`, `#F0DDE3` edge, faint white bloom top right, 20–24px corners, max 64rem, centred).
+  - The only ornament is an oversized Fraunces opening quote mark in deep cherry at 22% (`rgb(158 27 50 / 0.22)`).
+  - Quote: Fraunces 400, Oxblood, `clamp(1.875rem, 1.2rem + 2.8vw, 3.25rem)`, `opsz 144`, `SOFT 50`, max 20ch, balanced, with "feels heard." in burgundy true italic. Verbatim from Dr. Smitha A.P's founder letter: "Medicine works better when a woman feels heard."
+  - Support line (verbatim from the same letter): "I started MyStree with Dr. Surbhi Sinha to make that time." Plus Jakarta Sans 400, `--type-body-lg` (`--type-lead` from 640px).
+  - Attribution: a 3rem cherry rule, the name (Plus Jakarta Sans 600, Oxblood, links to her profile), and the role in JetBrains Mono 500 uppercase burgundy ("Founder and High-Risk Obstetrician, MyStree").
+- **Care programmes:** `<HomePackages standalone />` renders only the home page's four programme cards (same data, no prices) as a plain white section. There is no sticky intro, rising sheet or handle. The heading "Our 4 care programmes" becomes an `h2`, and the section id is `#care-programmes`. Top padding is halved after the white quote band. The home page is unchanged.
+
+## 03 Dec 2026: Home hero: open-sign photo & typography hierarchy (section exception)
+
+The home hero background is the user's photo of a "Come in, we're open" sign on a dark navy door, replacing the three-women studio photo.
+
+- **Files:** `/images/hero/mystree-hero-open-door-desktop.webp` and `/images/hero/mystree-hero-open-door-mobile.webp`, wired through `HOME_IMAGES.hero` / `heroMobile` fallbacks and the home page `preload()` calls.
+- **Composition & Grid Rail (desktop):** the sign stays whole on the right (`object-position: right 42%`, keeping the brass handle and chain visible); the copy sits on the **left** inside an `82rem` container mirroring `SiteNavbar`'s exact horizontal gutters (`clamp(1rem, 3vw, 2.5rem)`, `clamp(1rem, 2vw, 1.75rem)` at `1025–1420px`) so `h1` locks pixel-for-pixel to the `my stree` logo rail (`104px` at `1440`, `26px` at `1280`, `31px` at `1024`). A directional plum gradient (`rgb(36 4 14 / 0.9)` → `0.78` at 36% → `0.34` at 54% → `0` at 67%) deepens the left side into brand plum while leaving the yellow sign in full true colour. Ground fallback is `#2A0A16`.
+- **Phones (`<= 767px`):** the upper `.media` band (`height: clamp(355px, 92vw, 405px)`, `object-position: center 36%`) displays the hanging sign unobstructed and dissolves smoothly into solid `#2A0A16` before the single-line eyebrow, headline, lead, and dual pills begin below (`padding-top: clamp(320px, 84vw, 365px)`).
+- **Type & CTA hierarchy on dark:** eyebrow JetBrains Mono 500 (`--type-metadata-tag`, `0.17em`, `#F0D5DC`) with a `6px` blush indicator dot (`#F4B9C6`) and middot separator; `h1` Fraunces 400 (`opsz 144`, `SOFT 50`, `WONK 0`, `line-height: 1.09`, tracking `-0.01em`, `#FFFFFF`) with warm champagne-blush italic *personal* (`#FADCE3`, `SOFT 55`, tracking `0`); lead Plus Jakarta Sans 400 (`clamp(1rem, 1.15vw, 1.125rem)`, `line-height: 1.65`, `rgb(252 240 243 / 0.85)`, `max-width: 40ch`). Both CTAs share `999px` pill geometry and `3.25rem` (`52px`) height: primary "Book an appointment" is crisp `#FFFFFF` with `#5C0017` Oxblood ink (14.3:1, hover `#FADCE3`), outranking the ghost secondary "Meet our doctors →" (`rgb(255 255 255 / 0.06)`, `1.5px solid rgb(255 240 244 / 0.44)`, `#FFFFFF` ink); both use white focus rings on dark ground. Below a `1px solid rgb(255 235 240 / 0.16)` top rule, the 3-column `inline-grid` metadata strip (`Location | Clinic Hours | Specialists`) stays on a single horizontal row with vertical hairlines.
+
+## 03 Dec 2026: About programmes removed, quote compacted
+
+- `<HomePackages standalone />` was taken off `/about` (the option stays in the component, unused). About order: Meet → Quote → Who → Purpose → Team → More → Finale. The quote band (white) now leads straight into the rose-linen Who band.
+- **`AboutQuote` compacted:** section padding `clamp(2.25rem, 1.75rem + 1.5vw, 3.25rem)`; panel max 56rem with padding 2.5/3/3rem top by breakpoint; quote `clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem)`; mark `clamp(5.5rem, 4rem + 5vw, 8rem)`; tighter support and attribution gaps. The band is 409px at 1536 (was 522px).
+
+### Revision, 3 Dec 2026: Home hero retuned to the upscaled door photo (supersedes the open-sign notes above)
+
+- **Photo:** the user's upscaled photo (2400×1792). The sign now hangs on the **right**, so the copy is back on the left. The generator's sparkle mark was removed by patching the door's vertical grain from above it. Files: `/images/hero/mystree-hero-open-door-desktop.webp` and `-mobile.webp` (new names, because Next's image cache kept serving the old file under the old name).
+- **Overlay colour:** the plum wash over the navy door mixed into a muddy aubergine and left a visible seam. It is now **the door's own deep navy**: `rgb(9 12 36 / 0.9)` → `rgb(11 15 44 / 0.8)` at 34% → `rgb(13 18 52 / 0.42)` at 52% → clear at 68%, plus a navy top/bottom vignette. The left reads as the same door in shadow. Ground fallback (and the solid band under the copy on phones) is `#0D1130`. Rose carries the accents (rose on navy): eyebrow dot, italic "personal" `#FADCE3`, mono labels.
+- **Type on dark (section exception):** the display is Fraunces at **weight 340** (white type on dark reads heavier than it is, so the global 400 contract is for light grounds), `clamp(2.75rem, 4.3vw, 4.15rem)`, line height 1.04, -0.012em, `opsz 144`, `SOFT 50`. The reveal masks' padding and negative margin now cancel exactly (0.1em), so they add no leading. Subtitle is `rgb(236 238 250 / 0.84)`. Meta labels are `--type-micro`, meta values `--type-caption`. Hairlines are neutral white at 14% (were rose-tinted).
+- **Contrast** on the lightest door tone behind the copy (`rgb(30 36 80)`): headline 14.8:1, accent 11.5:1, eyebrow 10.7:1, subtitle 9.4:1, meta labels 7.6:1.
+- Nothing was added: the elements are those already in the component (dot eyebrow, white primary pill, ghost secondary pill, divided meta strip).
+
+## 03 Dec 2026: About founders' quote carousel (`AboutVoices`), section exception
+
+Replaces `AboutQuote` as Section 02 on `/about`. The component stays in `components/about/`, unused. Built to the user's reference.
+
+- **Layout:** plain white ground with no card. A soft rose "66" opening mark is centred above; the mark is an inline SVG (two teardrops, rose gradient `#F4DCE2` → `#E2B1BE`, 3.75–5.25rem wide), because Fraunces' quote glyph is too narrow. The quote is Fraunces 400, `opsz 144`, `SOFT 50`, Oxblood, `clamp(1.625rem, 1rem + 2.4vw, 2.875rem)`, line height 1.24, max 30ch, centred and balanced. The attribution is Plus Jakarta Sans 600, `--type-caption`, uppercase, 0.14em, Oxblood ("NAME, ROLE"). Thin chevrons (1.6 stroke, deep cherry `#9E1B32`, Oxblood on hover, 44px hit area) sit at the far edges. There are no dots.
+- **Behaviour:** auto-advances every 7s with a 700ms crossfade-rise. It pauses on hover, on focus and when the tab is hidden, and never auto-advances under reduced motion. ← → keys navigate. `aria-roledescription` is carousel/slide; the live region turns polite only after the visitor navigates. All slides share one grid cell, so the height never jumps (502px at 1536, 423px at 375).
+- **People and quotes:**
+  1. Dr. Smitha A.P, Founder: verbatim from her founder letter.
+  2. Dr. Surbhi Sinha, Co-founder: draft.
+  3. Ms. Priyanka Savina, Co-founder: draft.
+  4. Adarsh Vinayak, Co-founder and CTO: draft.
+
+  The three drafts were written at the user's request to suit each role and are marked `draft: true` in the code. **Each person must approve or rewrite their own line before launch.**
+
+## 03 Dec 2026: About founders' story band (`AboutFounders`), section exception
+
+Replaces `AboutTeam` ("Meet the MyStree team") on `/about`. `about-team.tsx` stays in the codebase, unused. Built to the user's reference. About order: Meet → Voices → Who → Purpose → **Founders** → More → Finale.
+
+- **Composition (≥900px):** a Warm Alabaster `#F8F5F5` panel runs from the left edge to **80%** of the width, with white beyond it. The copy sits in a 56fr column, starting on the page's 72rem content edge. The photo is in a 44fr column, overlapping the panel's end and bleeding to the screen edge, inset `clamp(3rem, 5vw, 5.25rem)` from the panel's top and bottom. Min height `clamp(30rem, 36vw, 40rem)`.
+- **Type:**
+  - Eyebrow "We are clinicians. We are listeners." is **Plus Jakarta Sans 700 uppercase**, 0.06em, Oxblood (`--type-caption`, `--type-ui` on desktop). This is a scoped exception to the mono-eyebrow rule, to match the reference.
+  - `h2` "We are passionate about women's health." uses the global contract, max 21ch (2 lines).
+  - The paragraph is `--type-lead` with line height 1.75. Its first sentence is `<strong>` 600 Oxblood (13.2:1); the rest is 400 `#5C484D` (7.8:1).
+  - The button "Meet our doctors" (→ `/doctors`) is solid Burgundy `#800020`, 6px radius, uppercase 0.12em, Plus Jakarta Sans 600 (10.8:1); it turns Oxblood on hover.
+- **Photo:** `/images/about/mystree-founders-doorway.webp`, chosen because the reception photo is already used in `AboutWho`. It is a 3:2 window on the portrait source, `object-position: center 26%`.
+- **Facts (as the user stated them):** founded by Dr. Smitha A.P, with co-founders Dr. Surbhi Sinha, Ms. Priyanka Savina and Adarsh Vinayak.
+- **Phones:** the panel runs full width with the copy, and the photo is 3:2, full width below it. No overflow at 375px.
+
+### Revision, 3 Dec 2026: ServiceSpecialists cards made uniform; one type system
+
+- **Uniform grid:** `.cards` is a CSS grid with `grid-auto-rows: 1fr`, so every card in every row has one height (410px at 1536 with 4 doctors, 393px at 768, 486px at 375). Two columns from 1100px; an odd last card (3 doctors) spans the row, centred at the same width; one doctor is a single 48rem card. Zone 1 (`.top`) takes any spare height and zone 2 (`.bottom`) has a fixed structure (`flex: none`), so the grey panels start on the same line across a row (measured: 432/432, 858/858) at an identical height (138px).
+- **Type system, by role:**
+  - **Name:** Plus Jakarta Sans 600, `--type-title-sm` on phones, `--type-title-md` (24px) from 640px, Oxblood.
+  - **Detail lines** (experience, fee line, expertise, languages): **one size, `--type-body` 15px**. Labels are 400 muted `#5C484D`; values are 400 dark `#3E1E26`. Hierarchy comes from weight and colour, not size.
+  - **Fee figure:** the card's decision figure, `--type-lead` 18px **700**, tabular, never splitting (`white-space: nowrap`).
+  - **Chips:** `--type-ui` 14px 400.
+  - **Badge:** `--type-label` 12px 600.
+  - **Zone 2:** labels `--type-ui` 14px 400 muted; values and slot `--type-body` 15px 600 (slot in deep cherry); BOOK `--type-body` 15px **700**, uppercase 0.12em.
+  - Before this, the cards used six sizes (13 / 14 / 15 / 21.6px plus mixed weights; the languages line was 13px 500) for three roles.
+
+### Revision, 3 Dec 2026: ServiceSpecialists cards compacted
+
+The type scale is unchanged. Spacing was tightened:
+- Info gap is 0.3rem.
+- Badge padding is 0.25/0.65rem; chip padding 0.25/0.6rem (two expertise chips now fit on one line).
+- Zone 1 padding is 1rem / 1.1rem with a 1.1rem gap; the portrait column is 8rem (8.5rem on tablet).
+- Zone 2 padding is 0.85rem / 1.1rem / 1rem with a 0.65rem gap.
+- Mode chip padding is 0.35/1rem.
+- BOOK is 2.875rem (46px) tall from 640px, still above the 44px target.
+
+Card height is 331px at 1536 (was 410) and 466px at 375 (was 486). Cards stay uniform, with the grey panels aligned in each row.
+
+## 03 Dec 2026: ServicePackages, "Explore your next steps" (service pages)
+
+A new section on service pages where a care package fits, built to the user's reference. It sits above `ServiceReading`, or above `ServiceClosing` where a page has no reading band.
+
+| Page | Packages | Position |
+| --- | --- | --- |
+| `/services/obgyn-consults` | Basic, Bloom, Hormonal IUD | above Reading |
+| `/services/fertility-clinic` | Basic, Bloom, Nutrition | above Closing |
+| `/services/nutrition-counselling` | Nutrition, Bloom | above Reading |
+| `/clinics/pcos` | Nutrition, Basic, Bloom | above Closing |
+
+MTP is never listed on service pages (Google Ads India abortion policy). No prices.
+
+- **Layout:** a left-aligned `h2` (Fraunces 400, `clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem)`, Oxblood) with a `--type-body-lg` muted lead. Below it, equal cards in a grid (`grid-auto-rows: 1fr`): 3 across from 1024px, 2 from 640px, 1 on phones; two cards cap at 48rem. The container matches `ServiceReading` (`min(70.3vw, 67.5rem)`), so left edges align (measured 220/220/220 at 1536).
+- **Card:** 16px radius, `#EBD9DE` edge. The title is an `h3` in Plus Jakarta Sans 600, `--type-title-sm`, Oxblood (the PACKAGE_NAV title). Copy is `priceFor`, `--type-body` 400 muted, flexed so the buttons align. The button is a solid Oxblood rectangle (8px radius) reading "Explore package", Plus Jakarta Sans 600 `--type-body`, Burgundy on hover. The card lifts 2px on hover.
+- **Ground adapts to its neighbour:** Soft Rose-Linen `#F5ECEF` with white cards when the white Reading band follows. When the rose-linen Closing band follows directly, the ground is white with `#F5ECEF` cards (`.section:has(+ [data-svc-band="closing"])`), so two rose grounds never touch.
+
+### Revision, 3 Dec 2026: ServicePackages rebuilt to the reference card (supersedes the card notes above)
+
+Measured from the user's reference (1888px) and matched:
+- **Ground and cards:** Warm Alabaster `#F8F5F5` ground with **tonal cards `#EFE6E9`, no border, no shadow, no hover lift**, 14px radius, ~25px padding. When the rose-linen Closing band follows: white ground with `#F5ECEF` cards.
+- **Section heading:** a **bold sans** (Plus Jakarta Sans 700, `clamp(1.5rem, 1.2rem + 1vw, 1.875rem)`, deep plum ink `#2B1219`), with a 17px muted lead. This is a scoped exception to the Fraunces h2 contract.
+- **Card title:** Plus Jakarta Sans **500** (scoped exception to the h3 600), `--type-title-md`, `--type-title-lg` (30px) from 1024px, ink `#2B1219`, one line.
+- **Copy:** `priceFor`, `--type-body-lg`, `--type-reading` (17px) from 1024px, 400 muted, line height 1.65, two lines.
+- **Button:** a solid **near-black plum `#2B0F17`** rectangle (Oxblood on hover), 8px radius, 54px tall from 1024px, Plus Jakarta Sans 600 at 17px, white. Specific labels: "Explore Basic", "Explore Bloom", "Explore nutrition care", "Explore IUD care". Buttons sit 40px below the copy and align across the row.
+- **Row width:** the reference's proportion, `min(79vw, 94rem)` (1500 of 1888px). It is wider than the reading band, so each title fits on one line. Cards are 251px at 1536 (reference 255px); gaps are 30px.
+- **Responsive:** 3 across from 1024px. Tablet: 2 across, with an odd third card centred on its own row. Phones: one column of equal 250px cards.
+
+## 03 Dec 2026: ServiceConcerns, grouped conditions with an expanding panel (service pages)
+
+`ServiceConcerns` replaces `ServiceConditions` (the "…conditions we treat" list) on all 10 service pages that had it: OB-GYN, PCOS, menopause, nutrition, pelvic floor, prenatal, psychology, dermatology, adolescent and health check. `service-conditions.tsx` stays in the codebase, unused. Built to the user's references, **with no images**.
+
+- **Content:** `src/lib/service-concerns.ts`. Each page's 12 conditions are grouped into the **3 things women search for most** (e.g. OB-GYN: period problems and PCOS / pregnancy and planning / intimate and preventive health). **Every previous condition is kept** as a group item, so no search term left any page. PCOS is written as "PCOS, also called PCOD". The PCOS page panel also names the proposed new term "polyendocrine metabolic ovarian syndrome (PMOS)"; **confirm this against the current international guideline before launch.**
+- **Section:** Soft Rose-Linen `#F5ECEF` (the conditions slot, so `data-svc-band="conditions"` is kept). Left: the h2 (global contract, Oxblood) with its last word in burgundy italic ("…for every *stage*"), plus the question "What matters most to you right now?" (Plus Jakarta Sans 500). Right: three equal tonal cards, with no photographs:
+  - Oxblood `#6A0E27 → #470716`, Burgundy `#8A0B2D → #5E0019`, Cherry `#A6223F → #79102A`, each with a faint top-left highlight.
+  - Title: Plus Jakarta Sans 700 white, `--type-title-sm` (`--type-title-md` from 1024px); summary line 400 at 88% white.
+  - A 44px white "+" circle in the top-right (it rotates 90° on hover). The whole card is the click target.
+  - Desktop is a 5 : 6 grid with cards 12rem tall (10rem on screens ≤800px tall); phones have one column of 152px cards.
+- **Panel:** a native `<dialog>` with `showModal`, so focus is trapped, Escape closes, a backdrop click closes, focus returns to the card and the page scroll locks.
+  - Desktop: a 42rem sheet slides in from the right, full height.
+  - Phones: a 92dvh sheet rises from the bottom with a 20px top radius.
+  - Inside:
+    - A band in the card's own tone with a white round close button.
+    - A Fraunces 400 headline (`opsz 144`, `SOFT 50`) ending in burgundy italic.
+    - One `--type-body-lg` muted paragraph.
+    - The group's conditions as white tiles (`#EEDDE2` edge, 12px radius, Plus Jakarta Sans 600 `--type-ui`): 2 across on phones, 3 from 640px.
+    - A footer pinned in view with a full-width `.cta-book` "Book appointment".
+  - The backdrop is `rgb(40 4 15 / 0.5)`. Animations are off under reduced motion.
+- **SEO:** closed dialogs stay in the server HTML, so every condition is crawlable (verified: 3 dialogs and 12 items on OB-GYN). There are no extra subheadings.
+
+## 03 Dec 2026: package FAQs trimmed to 3, localised
+
+Each `/packages/[slug]` FAQ (visible list and FAQPage JSON-LD, both from `pkg.faqs`) now has **3 questions**, chosen for what women search, with the location written in for local search and AI answers:
+
+| Package | Questions |
+| --- | --- |
+| Hormonal IUD | What it includes (Indiranagar, Bengaluru); how long the IUD stays in place; does the fitting hurt |
+| Care Journey Basic | What it includes; what a follicular scan is; how long to try before seeing a doctor |
+| Care Journey Bloom | What it includes; Bloom vs Basic; what a follicular scan is |
+| Nutrition Care | What it includes; is it only for weight loss; do I give up my usual food |
+| MTP | What it includes; is MTP legal in India; confidentiality (consent folded into that answer) |
+
+- The first question of each names "MyStree in Indiranagar, Bengaluru", and answers mention "13th Main Road, Indiranagar" or "our Indiranagar clinic" where natural.
+- PCOS is written as "PCOS (also called PCOD)".
+- The shared `TTC_FAQS` list was removed, because nothing used it any more.
+- No prices and no em dashes.
+
+## 03 Dec 2026: ServiceConcerns expands in place
+
+This replaces the earlier dialog panel. Clicking a concern card now opens it inside the section, with no modal and no page load.
+
+- **Rest:** cards are dark burgundy, `#561024` → `#34060F`.
+- **Hover and focus:** a brighter burgundy layer fades in, `#8A0B2D` → `#5C0017`. The white "+" circle turns a quarter.
+- **Open:** the other two cards fold away (grid rows 0fr, `inert`). The chosen card grows to show:
+  - a white Fraunces headline with a rose italic `#F6C3CF`;
+  - one short paragraph in white at 82%;
+  - the conditions as a numbered list on white 14% hairlines (two columns from 640px), not as cards;
+  - a white "Book appointment" pill with Oxblood text, full width under 480px.
+- **Close:** the "+" rotates into an "x". Clicking it, or pressing Escape, returns the three cards to their rest state.
+- Every condition stays in the server HTML. Reduced motion turns off all transitions.

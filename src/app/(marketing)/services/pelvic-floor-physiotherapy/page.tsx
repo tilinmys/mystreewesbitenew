@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
@@ -188,25 +189,7 @@ export default function PelvicFloorPhysiotherapyPage() {
         ]}
       />
 
-      <ServiceConditions
-        headingId="physio-conditions-heading"
-        heading="What pelvic floor physiotherapy helps with"
-        conditions={[
-          "Back pain and core weakness after birth",
-          "Bladder leaks when you cough, sneeze or run",
-          "C-section and episiotomy scar pain",
-          "Diastasis recti (tummy gap after pregnancy)",
-          "Feeling of heaviness or mild prolapse",
-          "Overactive bladder and sudden urgency",
-          "Painful sex (dyspareunia)",
-          "Pelvic pain and a tight pelvic floor",
-          "Pubic bone and pelvic girdle pain in pregnancy",
-          "Sciatica and SI joint pain in pregnancy",
-          "Tailbone pain (coccydynia)",
-          "Vaginismus",
-        ]}
-        cta={{ label: "Book a pelvic health assessment", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.pelvic} headingId="physio-conditions-heading" />
 
       <ServiceFit
         headingId="physio-fit-heading"

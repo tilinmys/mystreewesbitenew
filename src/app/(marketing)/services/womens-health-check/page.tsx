@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceHero } from "@/components/services/service-hero";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceFit } from "@/components/services/service-fit";
@@ -177,25 +178,7 @@ export default async function WomensHealthCheckPage() {
         ]}
       />
 
-      <ServiceConditions
-        headingId="health-check-scope-heading"
-        heading="What a preventive visit can cover"
-        conditions={[
-          "Annual gynaecology consultation",
-          "Breast health awareness and clinical breast exam",
-          "Cervical cancer screening advice",
-          "Hormone and thyroid checks where indicated",
-          "HPV test when advised by your doctor",
-          "Iron, vitamin D and blood sugar checks where needed",
-          "Menstrual cycle and discharge review",
-          "Pap smear (cervical cytology)",
-          "Pelvic examination only when clinically helpful",
-          "Pelvic ultrasound if clinically indicated",
-          "Perimenopause baseline review",
-          "Pre-pregnancy readiness check",
-        ]}
-        cta={{ label: "Book a health check", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.healthCheck} headingId="health-check-scope-heading" />
 
       <ServiceFit
         headingId="health-check-fit-heading"

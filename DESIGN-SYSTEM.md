@@ -83,9 +83,9 @@ public/images/…           webp/avif photography and illustrations
 | Route | Composition |
 | --- | --- |
 | `/` | `HomeHero` → `HomeServicesRow` (`#services`) → `HomeTeam` → `HomePackages` → `HomeJourney` → `HomeFaq` → `HomeClosing`. JSON-LD: clinic + WebSite + FAQPage. `revalidate = 300`. Hero images are preloaded per media query. |
-| `/services/*` (11 pages) and `/clinics/pcos` | Locked template (§7): `ServiceBand(ServiceHero)` → `ServiceSpecialists` → `ServiceConditions` → `ServicePlan`? → `ServiceFit` → `ServiceFaq` → `ServiceAsk` → `ServiceReading`? → `ServiceClosing`. Page root: `components/services/service-page.module.css`. |
+| `/services/*` (11 pages) and `/clinics/pcos` | Locked template (§7): `ServiceBand(ServiceHero)` → `ServiceSpecialists` → `ServiceConcerns` (3 grouped cards + panel) → `ServicePlan`? → `ServiceFit` → `ServiceFaq` → `ServiceAsk` → `ServicePackages`? (care packages, where one fits) → `ServiceReading`? → `ServiceClosing`. Page root: `components/services/service-page.module.css`. |
 | `/services/prenatal` | Same template (rebuilt 9 Oct). Legacy `components/prenatal/*` still exists. |
-| `/about` | `AboutMeet` (split burgundy panel + clinic photo, 3 Dec 2026) → `AboutFounder` (white, tinted cards) → `AboutWho` (rose-linen, founders photo) → `AboutPurpose` (dark burgundy, mission/vision/values) → `AboutTeam` → `AboutMore` → `AboutFinale`. Other `components/about/*` files are unused. |
+| `/about` | `AboutMeet` → `AboutVoices` (founders' quote carousel) → `AboutWho` (rose-linen) → `AboutPurpose` (dark burgundy) → `AboutFounders` (alabaster panel + founders photo) → `AboutMore` → `AboutFinale`. Other `components/about/*` files are unused. |
 | `/doctors`, `/team` (`/team-2` → `/team`) | `components/team-2/*`: hero, care model, comparison, roster roles, meet providers (directory), reviews, closing banner. |
 | `/doctors/[slug]` | Profile: sticky 3:4 portrait, `<dl>` of facts, Reg. No. (profile pages only). Copy in `lib/doctor-profiles.ts`. |
 | `/packages/[slug]` | Two-column tabs card + sticky price card (`components/packages`). |

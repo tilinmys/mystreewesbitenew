@@ -43,7 +43,7 @@ export function HomeHero() {
               <source media="(max-width: 767px)" srcSet={mobileSrc} />
               <Image
                 src={desktopSrc}
-                alt="Three women standing together in tailored rose, terracotta, and slate trousers in bright studio light"
+                alt="A “Come in, we're open” sign hanging on a dark blue clinic door"
                 fill
                 priority
                 fetchPriority="high"
@@ -57,7 +57,8 @@ export function HomeHero() {
           <div className={styles.container}>
             <div className={styles.copyCol}>
               <motion.p className={styles.eyebrow} {...step(0, 12)}>
-                Women&rsquo;s health clinic in Indiranagar, Bengaluru
+                <span className={styles.eyebrowDot} aria-hidden="true" />
+                <span>Women&rsquo;s health clinic &middot; Indiranagar, Bengaluru</span>
               </motion.p>
 
               <h1 id="hero-heading" className={styles.display}>
@@ -81,14 +82,14 @@ export function HomeHero() {
               </motion.p>
 
               <motion.div className={styles.ctas} {...step(0.4, 14)}>
-                <Link href="/book" className={`cta-book is-large ${styles.book}`}>
-                  <CalendarDays size={18} strokeWidth={1.8} aria-hidden="true" />
+                <Link href="/book" className={styles.primary}>
+                  <CalendarDays size={17} strokeWidth={1.85} aria-hidden="true" />
                   <span className={styles.bookLong}>Book an appointment</span>
                   <span className={styles.bookShort}>Book appointment</span>
                 </Link>
                 <Link href="/doctors" className={styles.secondary}>
-                  Meet our doctors
-                  <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <span>Meet our doctors</span>
+                  <ArrowRight size={16} strokeWidth={1.85} aria-hidden="true" />
                 </Link>
               </motion.div>
 

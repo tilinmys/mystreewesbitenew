@@ -7,12 +7,20 @@
  * - Plus Jakarta Sans 400 editorial lead prose paired with 500 UI actions
  * - Zero horizontal dash rules (---), zero frosted mist layers, crisp grid axis
  */
+/* 3 Dec 2026: the background is the user's upscaled "Come in, we're open"
+   door photo (dark navy door, yellow sign hanging on the right; the
+   generator's sparkle mark removed). The copy sits on the left over the
+   empty door, in white, on a gradient of the door's own deep navy, so the
+   left reads as the same door falling into shadow (a plum wash over the
+   navy turned muddy aubergine and left a seam). It clears over the sign,
+   which keeps its colours. Rose carries the accents: rose on navy.
+   Recorded in color.md ("Home hero: open-sign photo"). */
 .hero {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #BAC6CD;
-  color: var(--palette-oxblood, #5C0017);
+  background: #0D1130;
+  color: #FFFFFF;
 }
 
 .stage {
@@ -20,15 +28,38 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: clamp(560px, calc(100svh - 120px), 730px);
+  min-height: clamp(560px, calc(100svh - 116px), 740px);
   overflow: hidden;
-  background: #BAC6CD;
+  background: #0D1130;
 }
 
 .media {
   position: absolute;
   inset: 0;
   z-index: -1;
+}
+
+/* Door-navy shadow under the left column, easing out over the sign. Same
+   hue as the door, so it deepens the photo instead of tinting it. */
+.media::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(9 12 36 / 0.9) 0%,
+      rgb(11 15 44 / 0.8) 34%,
+      rgb(13 18 52 / 0.42) 52%,
+      rgb(13 18 52 / 0) 68%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(8 10 30 / 0.28) 0%,
+      transparent 24%,
+      transparent 74%,
+      rgb(8 10 30 / 0.4) 100%
+    );
+  content: "";
 }
 
 .media picture {
@@ -39,15 +70,20 @@
 
 .image {
   object-fit: cover;
-  object-position: right center;
+  /* Preserve the brass handle and hanging sign whole on the right. */
+  object-position: right 42%;
 }
 
+/* Mirrors SiteNavbar's 82rem rail and horizontal gutters so hero copy locks
+   cleanly to the left logo axis across desktop and laptop viewports. */
 .container {
   position: relative;
   width: 100%;
-  max-width: 1340px;
+  display: flex;
+  justify-content: flex-start;
+  max-width: 82rem;
   margin: 0 auto;
-  padding: clamp(32px, 5svh, 58px) clamp(20px, 5vw, 56px) clamp(52px, 7svh, 82px);
+  padding: clamp(44px, 6.5svh, 76px) clamp(1rem, 3vw, 2.5rem) clamp(48px, 7svh, 80px);
 }
 
 /* ------------------------------------------- Sequential Editorial Text Column */
@@ -56,39 +92,57 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: 32.5rem;
+  width: 100%;
+  max-width: 37.5rem;
   text-align: left;
 }
 
 .eyebrow {
-  margin: 0 0 clamp(14px, 2.1svh, 20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 clamp(16px, 2.2svh, 22px);
   font-family: var(--font-mono), monospace !important;
-  font-size: 11px !important;
+  font-size: var(--type-metadata-tag, 0.6875rem) !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
-  letter-spacing: 0.16em !important;
+  letter-spacing: 0.17em !important;
   text-transform: uppercase;
-  color: var(--palette-burgundy, #800020);
+  color: #F0D5DC;
 }
 
-/* Fraunces 400 Display Serif matching the site-wide editorial serif register */
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F4B9C6;
+  box-shadow: 0 0 0 3px rgb(244 185 198 / 0.2);
+  flex-shrink: 0;
+}
+
+/* Fraunces display, calibrated for a dark ground. White type on dark reads
+   heavier than it is (irradiation), so weight drops to 340 (a section
+   exception to the 400 contract, light grounds only). Size capped a little
+   lower and leading tightened so the three lines read as one block. */
 .hero .display {
   margin: 0;
   font-family: var(--font-serif), serif !important;
-  font-size: clamp(2.65rem, 4.4vw, 4.25rem) !important;
-  font-weight: 400 !important;
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
-  line-height: 1.08 !important;
-  letter-spacing: -0.022em !important;
-  color: var(--palette-oxblood, #5C0017);
+  font-size: clamp(2.75rem, 4.3vw, 4.15rem) !important;
+  font-weight: 340 !important;
+  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+  line-height: 1.04 !important;
+  letter-spacing: -0.012em !important;
+  color: #FFFFFF;
   text-wrap: balance;
 }
 
+/* The reveal masks need room for descenders, but must not add leading:
+   padding and negative margin cancel exactly. */
 .mask {
   display: block;
   overflow: hidden;
-  padding: 0 0.08em 0.1em 0;
-  margin-bottom: -0.08em;
+  padding: 0 0.12em 0.1em 0;
+  margin-bottom: -0.1em;
 }
 
 .line {
@@ -97,126 +151,191 @@
 
 .accent {
   font-style: italic;
-  font-weight: 400;
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
-  color: var(--palette-burgundy, #800020);
+  font-weight: 340;
+  font-variation-settings: "opsz" 144, "SOFT" 55, "WONK" 0;
+  letter-spacing: 0;
+  color: #FADCE3;
 }
 
-/* Plus Jakarta Sans 400 regular lead prose contrasting cleanly against serif 400 */
+/* Plus Jakarta Sans 400 editorial lead stepping gently back under the H1 */
 .subtitle {
-  margin: clamp(18px, 2.5svh, 24px) 0 0;
-  max-width: 41ch;
+  margin: clamp(20px, 2.8svh, 28px) 0 0;
+  max-width: 40ch;
   font-family: var(--font-sans), sans-serif;
-  font-size: clamp(1rem, 1.12vw, 1.075rem);
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   font-weight: 400;
-  line-height: 1.64;
-  letter-spacing: 0.004em;
-  color: var(--text-dark, #3E1E26);
+  line-height: 1.65;
+  letter-spacing: 0.002em;
+  color: rgb(236 238 250 / 0.84);
   text-wrap: pretty;
 }
 
-/* ------------------------------------------- Actions */
+/* ------------------------------------------- Actions (Unified Pill Hierarchy) */
 
 .ctas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 14px;
-  margin-top: clamp(24px, 3.2svh, 32px);
+  margin-top: clamp(26px, 3.6svh, 36px);
 }
 
 .bookShort {
   display: none;
 }
 
-.book {
-  font-weight: 500;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 26%),
-    0 12px 24px -10px rgb(92 0 23 / 0.42);
-}
-
-.secondary {
+/* Primary on-dark pill: Pure White with Deep Oxblood ink (14.3:1),
+   commanding unmistakable #1 priority over the ghost secondary pill. */
+.primary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 3.35rem;
-  padding: 0 1.55rem;
-  border: 1px solid color-mix(in srgb, var(--palette-oxblood, #5C0017) 30%, transparent);
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border: 1.5px solid #FFFFFF;
   border-radius: 999px;
-  background: var(--pure-white, #FFFFFF);
+  background: #FFFFFF;
   color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-sans), sans-serif;
-  font-size: var(--type-body);
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-size: var(--type-body, 0.9375rem);
+  font-weight: 600;
+  letter-spacing: 0.008em;
   text-decoration: none;
-  box-shadow: 0 8px 18px -12px rgb(61 0 15 / 0.22);
+  box-shadow: 0 12px 28px -12px rgb(12 2 6 / 0.6);
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
     color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.primary:hover {
+  background: #FADCE3;
+  border-color: #FADCE3;
+  color: var(--palette-oxblood, #5C0017);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px -12px rgb(12 2 6 / 0.68);
+}
+
+.primary:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* Secondary on-dark ghost pill: matching 999px radius and height, lighter weight */
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border: 1.5px solid rgb(255 255 255 / 0.42);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  color: #FFFFFF;
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--type-body, 0.9375rem);
+  font-weight: 500;
+  letter-spacing: 0.008em;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
     transform 180ms ease;
 }
 
 .secondary:hover {
-  background: var(--surface-mist, #FFF5F7);
-  border-color: var(--palette-burgundy, #800020);
-  color: var(--palette-burgundy, #800020);
+  background: rgb(255 255 255 / 0.14);
+  border-color: #FFFFFF;
   transform: translateY(-1px);
 }
 
 .secondary:focus-visible {
-  outline: 2px solid var(--focus-ring, #FF0040);
+  outline: 2px solid #FFFFFF;
   outline-offset: 3px;
 }
 
-/* ------------------------------------------- Clean Borderless Clinic Metadata */
+/* ------------------------------------------- Anchored Clinic Metadata Strip */
 
 .metaStrip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 14px 28px;
-  margin-top: clamp(24px, 3.4svh, 34px);
+  display: inline-grid;
+  grid-template-columns: repeat(3, max-content);
+  align-items: start;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(26px, 3.8svh, 40px);
+  padding-top: clamp(16px, 2.2svh, 22px);
+  border-top: 1px solid rgb(255 255 255 / 0.14);
 }
 
 .metaItem {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
+  padding-right: 20px;
+}
+
+.metaItem + .metaItem {
+  padding-left: 20px;
+  border-left: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.metaItem:last-child {
+  padding-right: 0;
 }
 
 .metaLabel {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: var(--type-micro, 0.625rem);
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--palette-burgundy, #800020);
+  color: rgb(246 216 224 / 0.8);
 }
 
 .metaValue {
   font-family: var(--font-sans), sans-serif;
-  font-size: 13.5px;
+  font-size: var(--type-caption, 0.8125rem);
   font-weight: 500;
-  color: var(--text-dark, #3E1E26);
+  color: rgb(255 255 255 / 0.94);
   white-space: nowrap;
+}
+
+/* Match SiteNavbar calibrated laptop gutter (1025px-1420px) */
+@media (min-width: 1025px) and (max-width: 1420px) {
+  .container {
+    padding-inline: clamp(1rem, 2vw, 1.75rem);
+  }
 }
 
 /* ------------------------------------------- Tablet Narrowing (768–1099px) */
 
 @media (max-width: 1099px) {
   .copyCol {
-    max-width: 28rem;
+    max-width: 31rem;
   }
 
   .hero .display {
-    font-size: clamp(2.4rem, 4.4vw, 3.35rem) !important;
+    font-size: clamp(2.45rem, 4.4vw, 3.45rem) !important;
   }
 
   .metaStrip {
-    gap: 12px 22px;
+    grid-template-columns: repeat(3, max-content);
+  }
+
+  .metaItem {
+    padding-right: 14px;
+  }
+
+  .metaItem + .metaItem {
+    padding-left: 14px;
+  }
+
+  .metaValue {
+    font-size: 12.5px;
   }
 }
 
@@ -227,32 +346,52 @@
     align-items: flex-end;
     min-height: 760px;
     height: auto;
-    padding-top: 290px;
-    background: #D6DFE4;
+    padding-top: clamp(320px, 84vw, 365px);
+    background: #0D1130;
+  }
+
+  /* Frame the hanging yellow sign cleanly in the upper mobile band, dissolving
+     smoothly into solid deep plum before the typography begins below it. */
+  .media {
+    inset: 0 0 auto 0;
+    height: clamp(355px, 92vw, 405px);
   }
 
   .image {
-    object-position: center top;
+    object-position: center 36%;
+  }
+
+  .media::after {
+    background: linear-gradient(
+      180deg,
+      rgb(8 10 30 / 0.1) 0%,
+      rgb(8 10 30 / 0) 24%,
+      rgb(13 17 48 / 0.08) 66%,
+      rgb(13 17 48 / 0.74) 86%,
+      #0D1130 100%
+    );
   }
 
   .container {
-    padding: 0 18px 86px;
+    padding: 0 20px 84px;
   }
 
   .copyCol {
+    width: 100%;
     max-width: none;
     align-items: flex-start;
   }
 
   .eyebrow {
     margin-bottom: 10px;
-    font-size: 10px !important;
-    letter-spacing: 0.14em !important;
+    font-size: 9.5px !important;
+    letter-spacing: 0.12em !important;
+    white-space: nowrap;
   }
 
   .hero .display {
-    font-size: clamp(2.25rem, 9.8vw, 2.95rem) !important;
-    line-height: 1.08 !important;
+    font-size: clamp(2.25rem, 9.6vw, 2.9rem) !important;
+    line-height: 1.09 !important;
   }
 
   .subtitle {
@@ -273,7 +412,7 @@
     min-width: 0;
     justify-content: center;
     min-height: 3rem;
-    padding: 0 0.75rem;
+    padding: 0 0.85rem;
     font-size: 14px;
   }
 
@@ -296,10 +435,12 @@
     position: relative;
   }
 
+  .primary,
   .secondary {
     transition: none;
   }
 
+  .primary:hover,
   .secondary:hover {
     transform: none;
   }

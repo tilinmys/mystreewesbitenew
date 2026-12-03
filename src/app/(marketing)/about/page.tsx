@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
 import { AboutFinale } from "@/components/about/about-finale";
-import { AboutFounder } from "@/components/about/about-founder";
+import { AboutVoices } from "@/components/about/about-voices";
 import { AboutMeet } from "@/components/about/about-meet";
 import { AboutMore } from "@/components/about/about-more";
 import { AboutWho } from "@/components/about/about-who";
 import { AboutPurpose } from "@/components/about/about-purpose";
-import { AboutTeam } from "@/components/about/about-team";
+import { AboutFounders } from "@/components/about/about-founders";
 import { SITE_URL, clinic } from "@/lib/clinic";
 import { CLINIC_ID, clinicNode, clinicianRef } from "@/lib/service-schema";
 
@@ -103,10 +103,10 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <AboutMeet />
-      <AboutFounder />
+      <AboutVoices />
       <AboutWho />
       <AboutPurpose />
-      <AboutTeam />
+      <AboutFounders />
       <AboutMore />
       <AboutFinale />
     </main>

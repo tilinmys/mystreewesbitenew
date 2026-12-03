@@ -41,7 +41,11 @@ const FEATURED = [
   },
 ] as const;
 
-export function HomePackages() {
+/**
+ * `standalone` renders only the four programme cards as their own section
+ * (used on /about); the default is the home page's two-stage section.
+ */
+export function HomePackages({ standalone = false }: { standalone?: boolean } = {}) {
   const cards: PackageCard[] = FEATURED.flatMap((item) => {
     const pkg = PACKAGES.find((p) => p.slug === item.slug);
     if (!pkg) return [];
@@ -55,5 +59,5 @@ export function HomePackages() {
       },
     ];
   });
-  return <HomePackagesView cards={cards} />;
+  return <HomePackagesView cards={cards} standalone={standalone} />;
 }

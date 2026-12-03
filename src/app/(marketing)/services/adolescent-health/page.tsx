@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
@@ -193,25 +194,7 @@ export default function AdolescentHealthPage() {
         ]}
       />
 
-      <ServiceConditions
-        headingId="adolescent-conditions-heading"
-        heading="Teen health concerns we help with"
-        conditions={[
-          "Acne and skin changes",
-          "Anxiety, low mood and stress",
-          "Early or late puberty",
-          "Eating concerns and nutrition",
-          "Cervical cancer prevention advice",
-          "Heavy or painful periods",
-          "Irregular or missed periods",
-          "Polycystic ovary syndrome (PCOS)",
-          "Sexual health and consent questions",
-          "Sleep problems",
-          "Thyroid problems",
-          "Vaginal discharge and infections",
-        ]}
-        cta={{ label: "Book a teen consultation", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.adolescent} headingId="adolescent-conditions-heading" />
 
       <ServiceFit
         headingId="adolescent-fit-heading"

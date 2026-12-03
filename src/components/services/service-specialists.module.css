@@ -61,19 +61,17 @@
 
 /* ---------------------------------------------------------------- grid */
 
+/* Uniform grid (3 Dec 2026): a CSS grid whose rows all share one height
+   (grid-auto-rows: 1fr), so every card in every row is the same size. */
 .cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
   gap: 1rem;
+  max-width: 48rem;
   margin: 1.5rem auto 0;
   padding: 0;
   list-style: none;
-}
-
-.cards > .card {
-  flex: 1 1 100%;
-  max-width: 48rem;
 }
 
 /* ---------------------------------------------------------------- card */
@@ -96,8 +94,10 @@
   box-shadow: 0 14px 32px -22px rgb(92 0 23 / 0.35);
 }
 
-/* Zone 1 */
+/* Zone 1 takes any spare height, so zone 2 (fixed structure) starts at the
+   same line in every card of a row. */
 .top {
+  flex: 1 1 auto;
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   align-items: start;
@@ -158,14 +158,14 @@
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.4rem;
+  gap: 0.3rem;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.3rem 0.7rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 999px;
   background: #FBEFF2;
   color: var(--palette-burgundy, #800020);
@@ -179,7 +179,7 @@
   margin: 0.15rem 0 0;
   color: var(--palette-oxblood, #5C0017);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-title-xs);
+  font-size: var(--type-title-sm);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -194,28 +194,37 @@
   color: var(--palette-burgundy, #800020);
 }
 
+/* One body size for every detail line (experience, fee, expertise,
+   languages): 15px. Hierarchy comes from weight and colour, not size:
+   muted 400 labels, dark values. The fee is the card's decision figure,
+   so it alone steps up (18px, 700), as in the reference. */
 .experience,
 .fee {
   margin: 0;
   color: var(--text-dark, #3E1E26);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-ui);
+  font-size: var(--type-body);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* Muted lead-in labels: "Consultation", "Expertise:", "Speaks:". */
 .label {
   color: var(--text-muted, #5C484D);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-ui);
+  font-size: var(--type-body);
   font-weight: 400;
 }
 
 .feeValue {
   color: var(--text-dark, #3E1E26);
-  font-weight: 600;
+  font-size: var(--type-lead);
+  font-weight: 700;
+  letter-spacing: -0.005em;
   font-variant-numeric: tabular-nums;
+  /* The figure never splits ("₹700 for 15 / mins"); on narrow cards it
+     moves whole to its own line under the label. */
+  white-space: nowrap;
 }
 
 /* Label, then value. The label never sits alone on its own line: the chip
@@ -244,38 +253,38 @@
 }
 
 .chip {
-  padding: 0.35rem 0.7rem;
+  padding: 0.25rem 0.6rem;
   border-radius: 0.4rem;
   background: #F5EEF0;
   color: var(--text-dark, #3E1E26);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-caption);
-  font-weight: 500;
+  font-size: var(--type-ui);
+  font-weight: 400;
   line-height: 1.3;
 }
 
 .languages {
   color: var(--text-dark, #3E1E26);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-caption);
-  font-weight: 500;
+  font-size: var(--type-body);
+  font-weight: 400;
 }
 
 /* Zone 2 */
 .bottom {
   display: flex;
-  flex: 1 1 auto;
+  flex: none;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 0.9rem;
-  padding: 1rem;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
   background: #F8F5F5;
 }
 
 /* Outlined mode chip, the reference's "In-person". */
 .mode {
   align-self: flex-start;
-  padding: 0.5rem 1.4rem;
+  padding: 0.35rem 1rem;
   border: 1px solid var(--palette-burgundy, #800020);
   border-radius: 0.5rem;
   background: #FFFFFF;
@@ -290,7 +299,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
-  gap: 0.9rem 1rem;
+  gap: 0.75rem 1rem;
 }
 
 .metaItem {
@@ -303,7 +312,7 @@
 .metaLabel {
   color: var(--text-muted, #5C484D);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-caption);
+  font-size: var(--type-ui);
   font-weight: 400;
   line-height: 1.3;
 }
@@ -311,7 +320,7 @@
 .metaValue {
   color: var(--text-dark, #3E1E26);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-ui);
+  font-size: var(--type-body);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -322,7 +331,7 @@
   gap: 0.35rem;
   color: #9E1B32;
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-ui);
+  font-size: var(--type-body);
   font-weight: 600;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
@@ -344,8 +353,8 @@
   background: var(--palette-oxblood, #5C0017);
   color: #FFFFFF;
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-ui);
-  font-weight: 600;
+  font-size: var(--type-body);
+  font-weight: 700;
   line-height: 1;
   letter-spacing: 0.12em;
   text-decoration: none;
@@ -445,13 +454,13 @@
 /* ---------------------------------------------------------------- 480px+ */
 @media (min-width: 480px) {
   .top {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    gap: 1.25rem;
-    padding: 1.25rem;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1rem 1.1rem;
   }
 
   .bottom {
-    padding: 1.1rem 1.25rem 1.25rem;
+    padding: 0.85rem 1.1rem 1rem;
   }
 
   /* Labels and the BOOK pill on one row, as in the reference. */
@@ -471,41 +480,35 @@
 /* ---------------------------------------------------------------- tablet+ */
 @media (min-width: 640px) {
   .top {
-    grid-template-columns: 10rem minmax(0, 1fr);
+    grid-template-columns: 8.5rem minmax(0, 1fr);
   }
 
   .section .name {
-    font-size: var(--type-title-sm);
-  }
-
-  .metaLabel {
-    font-size: var(--type-ui);
-  }
-
-  .metaValue,
-  .slot {
-    font-size: var(--type-body);
+    font-size: var(--type-title-md);
   }
 
   .book {
-    min-height: 3.25rem;
-    padding: 0 2.25rem;
+    min-height: 2.875rem;
+    padding: 0 2rem;
   }
 }
 
 /* ---------------------------------------------------------------- 2 x 2 */
 @media (min-width: 1100px) {
-  .cards {
+  .cards:not([data-count="1"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 78rem;
   }
 
-  .cards:not([data-count="1"]) > .card {
-    flex: 0 1 calc(50% - 0.5rem);
-    max-width: calc(50% - 0.5rem);
+  /* An odd last card (3 doctors) centres in the row below, same width. */
+  .cards:not([data-count="1"]) > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.5rem);
   }
 
   .top {
-    grid-template-columns: 9rem minmax(0, 1fr);
+    grid-template-columns: 8rem minmax(0, 1fr);
   }
 }
 

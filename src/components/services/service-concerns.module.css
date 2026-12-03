@@ -1,0 +1,408 @@
+/*
+ * ServiceConcerns: grouped conditions on service pages, expanding in place.
+ * Recorded in color.md ("ServiceConcerns expands in place").
+ *
+ *   ground   Soft Rose-Linen #F5ECEF
+ *   card     dark burgundy #561024 -> #34060F at rest; hover warms it to
+ *            #8A0B2D -> #5C0017; the open card stays dark (the content
+ *            reads on it)
+ *   content  white serif headline with a rose italic (#F6C3CF), white 82%
+ *            text, a numbered editorial list on white 14% hairlines, a
+ *            white booking pill with Oxblood ink
+ *
+ * Height animations use the grid-template-rows 0fr -> 1fr technique, so the
+ * content never leaves the DOM.
+ */
+
+.section {
+  padding: var(--svc-pad-y) var(--svc-pad-x);
+  border-top: 0;
+  background: #F5ECEF;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------ intro */
+
+.heading {
+  max-width: 14ch;
+  margin: 0;
+  color: var(--palette-oxblood, #5C0017);
+}
+
+.heading em {
+  color: var(--palette-burgundy, #800020);
+  font-style: italic;
+}
+
+.question {
+  margin: 1rem 0 0;
+  color: var(--text-dark, #3E1E26);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------ cards */
+
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: linear-gradient(150deg, #561024 0%, #34060F 100%);
+  color: #FFFFFF;
+  isolation: isolate;
+  transition:
+    grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    margin-top 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease;
+}
+
+.card + .card {
+  margin-top: 0.75rem;
+}
+
+/* Hover warms the card: a brighter burgundy layer fades in. */
+.card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(150deg, #8A0B2D 0%, #5C0017 100%);
+  opacity: 0;
+  content: "";
+  transition: opacity 320ms ease;
+}
+
+.card:not(.open):hover::before,
+.card:not(.open):focus-within::before {
+  opacity: 1;
+}
+
+/* The two cards that fold away while one is open. */
+.folded {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card + .folded,
+.folded + .card {
+  margin-top: 0;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.body {
+  position: relative;
+  display: flex;
+  min-height: 9.5rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem 4.5rem 1.25rem 1.25rem;
+}
+
+.open .body {
+  min-height: 0;
+  justify-content: flex-start;
+  padding-right: 1.25rem;
+}
+
+.head {
+  padding-right: 0;
+}
+
+.open .head {
+  padding-right: 3.5rem;
+}
+
+.section .cardTitle {
+  margin: 0;
+  color: #FFFFFF;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-title-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.cardSummary {
+  margin: 0.45rem 0 0;
+  color: rgb(255 255 255 / 0.85);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Closed: the button covers the whole card, the circle sits top-right.
+   Open: only the circle is the button (the content below stays usable). */
+.toggle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.open .toggle {
+  inset: 0 0 auto auto;
+  width: auto;
+  height: auto;
+}
+
+.icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--palette-oxblood, #5C0017);
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.5);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:not(.open) .toggle:hover .icon {
+  transform: rotate(90deg);
+}
+
+/* "+" turns into "x". */
+.open .icon {
+  transform: rotate(45deg);
+}
+
+.toggle:focus-visible {
+  outline: none;
+}
+
+.toggle:focus-visible .icon {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------ expanded content */
+
+.detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.open .detail {
+  grid-template-rows: 1fr;
+}
+
+.detailClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.detailInner {
+  padding-top: 1.5rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 360ms ease 120ms,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.open .detailInner {
+  opacity: 1;
+  transform: none;
+}
+
+.headline {
+  max-width: 22ch;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  color: #FFFFFF;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.375rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+
+.headline em {
+  color: #F6C3CF;
+  font-style: italic;
+}
+
+.text {
+  max-width: 36rem;
+  margin: 0.9rem 0 0;
+  color: rgb(255 255 255 / 0.82);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* Editorial numbered list on hairlines, not cards. */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 2rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.num {
+  color: #F6C3CF;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--type-label);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.itemText {
+  color: #FFFFFF;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* White pill on the dark card: the booking action, Oxblood ink. */
+.book {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--palette-oxblood, #5C0017);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.55);
+  transition: background-color 180ms ease;
+}
+
+.book:hover {
+  background: #FADCE3;
+}
+
+.book:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------ tablet */
+
+@media (min-width: 640px) {
+  .body {
+    min-height: 10.5rem;
+    padding: 1.5rem 5rem 1.5rem 1.5rem;
+  }
+
+  .open .body {
+    padding: 1.75rem 1.75rem 1.75rem;
+  }
+
+  .toggle {
+    padding: 1.25rem;
+  }
+
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones: the booking pill runs full width. */
+@media (max-width: 479px) {
+  .book {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------ desktop */
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+
+  .body {
+    min-height: 12rem;
+  }
+
+  .section .cardTitle {
+    font-size: var(--type-title-md);
+  }
+
+  .open .body {
+    padding: 2rem 2rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .body {
+    min-height: 10rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before,
+  .detail,
+  .detailInner,
+  .icon,
+  .book {
+    transition: none;
+  }
+
+  .card:not(.open) .toggle:hover .icon {
+    transform: none;
+  }
+}

@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
@@ -194,25 +195,7 @@ export default async function DermatologyPage() {
         ]}
       />
 
-      <ServiceConditions
-        headingId="dermatology-conditions-heading"
-        heading="Skin and hair concerns we care for"
-        conditions={[
-          "Acne along the jaw and chin",
-          "Dandruff and scalp conditions",
-          "Eczema and dry, itchy skin",
-          "Excess facial or body hair",
-          "Fungal skin infections",
-          "Genital skin conditions",
-          "Hair fall after delivery",
-          "Hair thinning and hair loss",
-          "Hives and skin allergies",
-          "Melasma and dark patches",
-          "Skin changes in pregnancy",
-          "Teenage acne",
-        ]}
-        cta={{ label: "Book a skin consultation", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.dermatology} headingId="dermatology-conditions-heading" />
 
       <ServiceFit
         headingId="dermatology-fit-heading"

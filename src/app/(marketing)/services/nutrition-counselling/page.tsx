@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
 import { ServiceAsk } from "@/components/services/service-ask";
+import { ServicePackages } from "@/components/services/service-packages";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
@@ -189,25 +191,7 @@ export default async function NutritionCounsellingPage() {
         ]}
       />
 
-      <ServiceConditions
-        headingId="nutrition-conditions-heading"
-        heading="What our nutritionist helps with"
-        conditions={[
-          "Anaemia and low iron",
-          "Bloating and acidity",
-          "Breastfeeding and postpartum recovery",
-          "Diabetes and prediabetes",
-          "Emotional and stress eating",
-          "Gestational diabetes",
-          "High cholesterol",
-          "Menopause and bone health",
-          "PCOS and insulin resistance",
-          "Pregnancy nutrition",
-          "Thyroid conditions",
-          "Weight loss and weight gain",
-        ]}
-        cta={{ label: "Book a nutrition consultation", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.nutrition} headingId="nutrition-conditions-heading" />
 
       <ServiceFit
         headingId="nutrition-fit-heading"
@@ -237,6 +221,8 @@ export default async function NutritionCounsellingPage() {
         }}
         faqs={{ label: "Read the FAQs", href: "/faqs" }}
       />
+
+      <ServicePackages slugs={["nutrition-care-3-months", "care-journey-bloom"]} />
 
       <ServiceReading
         headingId="nutrition-reading-heading"

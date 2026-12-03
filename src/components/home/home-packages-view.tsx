@@ -43,7 +43,7 @@ const WHATSAPP_URL = `https://wa.me/${clinic.telephone.replace("+", "")}?text=${
   "Hello MyStree, could you help me choose a care package?",
 )}`;
 
-export function HomePackagesView({ cards }: { cards: PackageCard[] }) {
+export function HomePackagesView({ cards, standalone = false }: { cards: PackageCard[]; standalone?: boolean }) {
   const still = useStillAfterMount();
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -60,11 +60,13 @@ export function HomePackagesView({ cards }: { cards: PackageCard[] }) {
   return (
     <section
       ref={sectionRef}
-      className={styles.section}
-      id="packages"
-      aria-labelledby="packages-heading"
+      className={`${styles.section} ${standalone ? styles.standalone : ""}`}
+      id={standalone ? "care-programmes" : "packages"}
+      aria-labelledby={standalone ? "programmes-heading" : "packages-heading"}
     >
-      {/* Stage 1: Short sticky editorial banner with enlarged botanical engraving */}
+      {/* Stage 1: Short sticky editorial banner with enlarged botanical engraving.
+          Left out when standalone (/about shows only the programme cards). */}
+      {standalone ? null : (
       <div className={styles.introStage}>
         <motion.div
           className={styles.introInner}
@@ -105,13 +107,20 @@ export function HomePackagesView({ cards }: { cards: PackageCard[] }) {
           </div>
         </motion.div>
       </div>
+      )}
 
       {/* Stage 2: Rising top-scroll curtain revealing the 4 care package cards */}
       <div className={styles.cardsCurtain}>
         <div className={styles.curtainInner}>
-          <div className={styles.curtainHandle} aria-hidden="true" />
+          {standalone ? null : <div className={styles.curtainHandle} aria-hidden="true" />}
           <div className={styles.rowHead}>
-            <h3 className={styles.curtainHeading}>Our 4 care programmes</h3>
+            {standalone ? (
+              <h2 id="programmes-heading" className={styles.curtainHeading}>
+                Our 4 care programmes
+              </h2>
+            ) : (
+              <h3 className={styles.curtainHeading}>Our 4 care programmes</h3>
+            )}
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.speak}>
               <span>Need help choosing? Ask our care team</span>
               <ArrowUpRight size={15} strokeWidth={1.85} className={styles.speakIcon} aria-hidden="true" />

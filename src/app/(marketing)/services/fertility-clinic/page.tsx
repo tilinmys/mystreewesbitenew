@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ServiceAsk } from "@/components/services/service-ask";
+import { ServicePackages } from "@/components/services/service-packages";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
 import { ServiceFaq } from "@/components/services/service-faq";
@@ -140,6 +141,8 @@ export default function FertilityClinicPage() {
         whatsapp={{ label: "WhatsApp the clinic", href: whatsapp }}
         faqs={{ label: "Read the FAQs", href: "/faqs" }}
       />
+
+      <ServicePackages slugs={["care-journey-basic", "care-journey-bloom", "nutrition-care-3-months"]} />
 
       <ServiceClosing
         headingId="fertility-closing-heading"

@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
@@ -196,25 +197,7 @@ export default async function PrenatalPage() {
         ]}
       />
 
-      <ServiceConditions
-        headingId="prenatal-conditions-heading"
-        heading="Pregnancy conditions we care for"
-        conditions={[
-          "Antenatal and breastfeeding preparation",
-          "Cervical insufficiency",
-          "Fetal growth restriction",
-          "Gestational diabetes",
-          "High blood pressure and preeclampsia",
-          "Pelvic girdle pain in pregnancy",
-          "Pre-conception planning",
-          "Pregnancy after 35",
-          "Previous caesarean (VBAC counselling)",
-          "Recurrent pregnancy loss",
-          "Thyroid disorders in pregnancy",
-          "Twin pregnancy",
-        ]}
-        cta={{ label: "Book a pregnancy consultation", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.prenatal} headingId="prenatal-conditions-heading" />
 
       <ServiceFit
         headingId="prenatal-fit-heading"

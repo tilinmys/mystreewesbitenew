@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
 import { ServiceAsk } from "@/components/services/service-ask";
+import { ServicePackages } from "@/components/services/service-packages";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
@@ -167,25 +169,7 @@ export default function PcosPage() {
         ]}
       />
 
-      <ServiceConditions
-        headingId="pcos-conditions-heading"
-        heading="PCOS concerns we look at"
-        conditions={[
-          "Acne along the jaw and chin",
-          "Difficulty getting pregnant",
-          "Extra facial or body hair",
-          "Hair thinning",
-          "Heavy periods after long gaps",
-          "Insulin resistance and blood sugar",
-          "Irregular or missed periods",
-          "Low mood and anxiety",
-          "Raised cholesterol",
-          "Sleep problems and tiredness",
-          "Teen PCOS concerns",
-          "Weight changes",
-        ]}
-        cta={{ label: "Book a PCOS consultation", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.pcos} headingId="pcos-conditions-heading" />
 
       <ServiceFit
         headingId="pcos-fit-heading"
@@ -215,6 +199,8 @@ export default function PcosPage() {
         }}
         faqs={{ label: "Read the FAQs", href: "/faqs" }}
       />
+
+      <ServicePackages slugs={["nutrition-care-3-months", "care-journey-basic", "care-journey-bloom"]} />
 
       <ServiceClosing
         headingId="pcos-closing-heading"

@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
@@ -201,25 +202,7 @@ export default async function PsychologyPage() {
         ]}
       />
 
-      <ServiceConditions
-        headingId="psychology-conditions-heading"
-        heading="What our psychologist and psychiatrist help with"
-        conditions={[
-          "Anxiety and panic",
-          "Body image and eating worries",
-          "Feeling low or depressed",
-          "Grief and loss",
-          "Stress during infertility and fertility treatment",
-          "Life changes and transitions",
-          "Miscarriage and pregnancy loss",
-          "Mood changes before periods (PMDD)",
-          "Postpartum depression and anxiety",
-          "Pregnancy worries and fear of birth",
-          "Relationship and couple difficulties",
-          "Stress and burnout",
-        ]}
-        cta={{ label: "Book a counselling session", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.psychology} headingId="psychology-conditions-heading" />
 
       <ServiceFit
         headingId="psychology-fit-heading"

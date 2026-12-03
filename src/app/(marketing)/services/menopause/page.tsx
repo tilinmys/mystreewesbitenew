@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceBand } from "@/components/services/service-band";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceFit } from "@/components/services/service-fit";
 import { ServiceHero } from "@/components/services/service-hero";
@@ -200,25 +201,7 @@ export default async function MenopausePage() {
         ]}
       />
 
-      <ServiceConditions
-        headingId="menopause-conditions-heading"
-        heading="Menopause concerns we care for"
-        conditions={[
-          "Bladder leaks and urgency",
-          "Brain fog and poor concentration",
-          "Early and premature menopause",
-          "Heavy or irregular periods in perimenopause",
-          "Hot flushes and night sweats",
-          "Joint pain and muscle aches",
-          "Low libido and painful sex",
-          "Mood changes and anxiety",
-          "Osteoporosis and bone health",
-          "Sleep problems",
-          "Vaginal dryness",
-          "Weight gain and metabolic changes",
-        ]}
-        cta={{ label: "Book a menopause consultation", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.menopause} headingId="menopause-conditions-heading" />
 
       <ServiceFit
         headingId="menopause-fit-heading"

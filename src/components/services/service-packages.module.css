@@ -1,0 +1,214 @@
+/*
+ * ServicePackages: "Explore your next steps" on service pages. Recorded in
+ * color.md ("ServicePackages rebuilt to the reference").
+ *
+ * Measured from the user's reference (1888px): warm off-white ground;
+ * cards one shade deeper, NO border and NO shadow, ~14px radius, ~25px
+ * padding, 30px gaps; bold sans section heading ~30px with a 17px grey
+ * line; card titles large (~30px) but medium weight; 17px grey copy at
+ * ~1.65; a solid near-black rectangular button (~54px, 6-8px radius,
+ * semibold white label) ~45px below the copy.
+ *
+ * MyStree mapping: ground Warm Alabaster #F8F5F5, cards #EFE6E9 (a rose
+ * shade deeper); before the rose-linen Closing band the ground turns white
+ * with #F5ECEF cards, so two rose grounds never touch. Near-black becomes
+ * deep plum: ink #2B1219, button #2B0F17.
+ *
+ * Scoped exception: the section heading is a bold sans, not the Fraunces
+ * h2 contract, and card titles are 500, not the h3 600, to match the
+ * reference.
+ */
+
+.section {
+  padding: var(--svc-pad-y) var(--svc-pad-x);
+  border-top: 0;
+  background: #F8F5F5;
+
+  --pkg-card: #EFE6E9;
+  --pkg-ink: #2B1219;
+}
+
+.section:has(+ [data-svc-band="closing"]) {
+  background: var(--svc-paper, #FFFFFF);
+
+  --pkg-card: #F5ECEF;
+}
+
+.inner {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 44rem;
+}
+
+/* Bold sans section heading (scoped exception to the serif h2). */
+.section .heading {
+  margin: 0;
+  color: var(--pkg-ink);
+  font-family: var(--font-sans), system-ui, sans-serif !important;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.lead {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted, #5C484D);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tonal card: no border, no shadow, the shade alone separates it. */
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border-radius: 0.875rem;
+  background: var(--pkg-card);
+}
+
+/* Large but medium weight (scoped exception to the h3 600). */
+.section .title {
+  margin: 0;
+  color: var(--pkg-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-title-md);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  flex: 1 1 auto;
+  margin: 0.9rem 0 0;
+  color: var(--text-muted, #5C484D);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* Solid near-black rectangle, pinned to the card foot so buttons align. */
+.button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.75rem;
+  padding: 0 1.25rem;
+  border-radius: 0.5rem;
+  background: #2B0F17;
+  color: #FFFFFF;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.button:hover {
+  background: var(--palette-oxblood, #5C0017);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--focus-ring, #FF0040);
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    max-width: 52rem;
+  }
+
+  .cards[data-count="2"],
+  .cards[data-count="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Tablet, three cards: the odd last one centres on its own row. */
+  .cards[data-count="3"] > .card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* The reference's proportion: the row spans ~79% of the page (1500 of
+     1888px), wide enough that each title sets on one line and the copy in
+     two. */
+  .inner {
+    width: min(79vw, 94rem);
+    max-width: none;
+  }
+
+  .cards {
+    gap: 1.875rem;
+    margin-top: 2.75rem;
+  }
+
+  .cards[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards[data-count="3"] > .card:last-child {
+    grid-column: auto;
+    width: auto;
+  }
+
+  .cards[data-count="2"] {
+    max-width: 52rem;
+  }
+
+  .card {
+    padding: 1.6rem 1.6rem 1.6rem;
+  }
+
+  .section .title {
+    font-size: var(--type-title-lg);
+  }
+
+  .text {
+    font-size: var(--type-reading);
+  }
+
+  .button {
+    min-height: 3.375rem;
+    margin-top: 2.5rem;
+    font-size: var(--type-reading);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

@@ -1,0 +1,180 @@
+/*
+ * AboutQuote: founder's quote on /about. Recorded in color.md
+ * ("03 Dec 2026: About founder quote and care programmes").
+ *
+ *   page    pure white
+ *   panel   blush sub-panel #FBF3F5 with a #F0DDE3 edge and a faint white
+ *           bloom top right (the founder band's letter-card tones)
+ *   mark    oversized Fraunces opening quote in deep cherry #9E1B32 at 22%
+ *   quote   Fraunces 400, Oxblood, key phrase in true italic, burgundy
+ */
+
+.section.section {
+  border-top: 0;
+  padding: clamp(2.25rem, 1.75rem + 1.5vw, 3.25rem) var(--svc-pad-x, 1.25rem);
+  background: var(--pure-white, #FFFFFF);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.panel {
+  position: relative;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1.75rem;
+  overflow: hidden;
+  border: 1px solid #F0DDE3;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(70% 80% at 100% 0%, rgb(255 255 255 / 0.75), transparent 70%),
+    #FBF3F5;
+  text-align: center;
+}
+
+/* The only ornament: one oversized opening mark, sitting behind the quote's
+   first line. */
+.mark {
+  position: absolute;
+  top: -0.05em;
+  left: 50%;
+  color: rgb(158 27 50 / 0.22);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(5.5rem, 4rem + 5vw, 8rem);
+  font-weight: 400;
+  line-height: 1;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.quote {
+  position: relative;
+  margin: 0;
+}
+
+.quote p {
+  max-width: 20ch;
+  margin: 0 auto;
+  color: var(--palette-oxblood, #5C0017);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+  text-wrap: balance;
+}
+
+.quote em {
+  color: var(--palette-burgundy, #800020);
+  font-style: italic;
+}
+
+.support {
+  max-width: 34rem;
+  margin: 0.9rem auto 0;
+  color: var(--text-dark, #3E1E26);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.attribution {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.rule {
+  width: 3rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background: #9E1B32;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.name {
+  color: var(--palette-oxblood, #5C0017);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--type-body-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.name:hover {
+  color: var(--palette-burgundy, #800020);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.name:focus-visible {
+  outline: 2px solid var(--focus-ring, #FF0040);
+  outline-offset: 3px;
+}
+
+.role {
+  color: var(--palette-burgundy, #800020);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--type-metadata-tag);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 2.75rem 3rem 2.25rem;
+    border-radius: 1.5rem;
+  }
+
+  .support {
+    font-size: var(--type-lead);
+  }
+}
+
+@media (min-width: 1024px) {
+  .panel {
+    padding: 3rem 4rem 2.5rem;
+  }
+}
+
+/* Progressive scroll reveal, as in the other /about bands. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .panel {
+      animation: quote-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+
+@keyframes quote-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

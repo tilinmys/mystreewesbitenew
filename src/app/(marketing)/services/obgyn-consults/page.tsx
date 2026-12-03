@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { ServiceBand } from "@/components/services/service-band";
+import { ServicePackages } from "@/components/services/service-packages";
 import { ServiceHero } from "@/components/services/service-hero";
 import { ServiceClosing } from "@/components/services/service-closing";
-import { ServiceConditions } from "@/components/services/service-conditions";
+import { ServiceConcerns } from "@/components/services/service-concerns";
+import { SERVICE_CONCERNS } from "@/lib/service-concerns";
 import { ServiceFaq } from "@/components/services/service-faq";
 import { ServiceAsk } from "@/components/services/service-ask";
 import { ServiceFit } from "@/components/services/service-fit";
@@ -201,25 +203,7 @@ export default async function ObgynConsultsPage() {
       {/* SECTION — conditions, revealed with the Roll Call animation.
           Clinical scope only, alphabetical, no outcome claims. */}
 
-      <ServiceConditions
-        headingId="obgyn-conditions-heading"
-        heading="Gynaecology conditions we treat"
-        conditions={[
-          "Adenomyosis",
-          "Cervical cancer screening and prevention advice",
-          "Endometriosis",
-          "Heavy or painful periods",
-          "High-risk pregnancy",
-          "Irregular periods",
-          "Pain during intercourse (dyspareunia)",
-          "Perimenopause",
-          "Polycystic ovary syndrome (PCOS)",
-          "Pre-conception planning",
-          "Recurrent pregnancy loss",
-          "Uterine fibroids",
-        ]}
-        cta={{ label: "Book a consultation", href: "/book" }}
-      />
+      <ServiceConcerns data={SERVICE_CONCERNS.obgyn} headingId="obgyn-conditions-heading" />
 
       <ServiceFit
         headingId="obgyn-fit-heading"
@@ -249,6 +233,8 @@ export default async function ObgynConsultsPage() {
         }}
         faqs={{ label: "Read the FAQs", href: "/faqs" }}
       />
+
+      <ServicePackages slugs={["care-journey-basic", "care-journey-bloom", "hormonal-iud-care"]} />
 
       <ServiceReading
         headingId="obgyn-reading-heading"

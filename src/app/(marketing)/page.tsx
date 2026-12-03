@@ -73,12 +73,12 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  preload("/images/hero/mystree-hero-fullbleed-desktop.webp", {
+  preload("/images/hero/mystree-hero-open-door-desktop.webp", {
     as: "image",
     fetchPriority: "high",
     media: "(min-width: 768px)",
   });
-  preload("/images/hero/mystree-hero-everyday-mobile.webp", {
+  preload("/images/hero/mystree-hero-open-door-mobile.webp", {
     as: "image",
     fetchPriority: "high",
     media: "(max-width: 767px)",

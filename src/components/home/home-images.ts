@@ -29,7 +29,8 @@ export const HOME_IMAGES = {
     width: 2880,
     height: 1620,
     ready: false,
-    fallback: "/images/hero/mystree-hero-fullbleed-desktop.webp",
+    // 3 Dec 2026: the "Come in, we're open" door sign (user-supplied photo).
+    fallback: "/images/hero/mystree-hero-open-door-desktop.webp",
   },
   heroMobile: {
     src: "/images/home/mystree-hero-hands-care-mobile.webp",
@@ -37,7 +38,7 @@ export const HOME_IMAGES = {
     width: 1440,
     height: 2560,
     ready: false,
-    fallback: "/images/hero/mystree-hero-everyday-mobile.webp",
+    fallback: "/images/hero/mystree-hero-open-door-mobile.webp",
   },
   clinic: {
     src: "/images/home/mystree-reception-indiranagar.webp",

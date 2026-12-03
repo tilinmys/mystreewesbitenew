@@ -603,3 +603,29 @@
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------- standalone
+   /about (3 Dec 2026): only the programme cards, as a plain white section in
+   the page's rhythm: no sticky intro, no rising sheet, no handle. The h2
+   keeps the curtain heading's size, overriding the global h2 contract. */
+.standalone .cardsCurtain {
+  margin-top: 0;
+  /* Half the top padding: it follows the white quote band, and two full
+     paddings stacked read as a gap rather than a step. */
+  padding: clamp(1.5rem, 1rem + 1.25vw, 2.25rem) var(--svc-pad-x, 1.25rem) clamp(3rem, 2rem + 2.5vw, 4.5rem);
+  border-top: 0;
+  border-radius: 0;
+  background: var(--pure-white, #FFFFFF);
+  box-shadow: none;
+}
+
+.standalone .curtainInner {
+  max-width: 72rem;
+}
+
+.section.standalone .curtainHeading {
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.15 !important;
+  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+}

@@ -127,34 +127,6 @@ const TTC_STEPS = [
   },
 ] as const;
 
-const TTC_FAQS: readonly QA[] = [
-  {
-    question: "What is a follicular scan?",
-    answer:
-      "A follicular scan is an ultrasound that tracks the follicle, the small fluid sac in the ovary that holds an egg, as it grows through your cycle. A series of scans shows whether you are ovulating and roughly when, which helps you time sex and tells your doctor whether ovulation needs looking into.",
-  },
-  {
-    question: "When in my cycle are follicular scans done?",
-    answer:
-      "Usually from the first half of your cycle, a few days apart, until the follicle releases its egg. The exact days depend on the length of your cycle, so your gynaecologist sets them at your first consultation.",
-  },
-  {
-    question: "How long should we try before seeing a doctor?",
-    answer:
-      "See a doctor if you have not conceived after 12 months of regular unprotected sex, or after 6 months if you are 35 or older. See one sooner if your periods are irregular or absent, or you have a known condition such as PCOS or endometriosis.",
-  },
-  {
-    question: "Should my partner come to the consultations?",
-    answer:
-      "Your partner is welcome. Fertility depends on both partners, so your gynaecologist may suggest a semen analysis; tests that are not listed in the package are separate from it.",
-  },
-  {
-    question: "Does this package guarantee a pregnancy?",
-    answer:
-      "No package can. It gives you a clear look at your cycle and ovulation, nutrition advice before pregnancy, and a gynaecologist to explain your next steps.",
-  },
-];
-
 /* ------------------------------------------------------------ packages */
 
 export const PACKAGES: readonly CarePackage[] = [
@@ -245,42 +217,19 @@ export const PACKAGES: readonly CarePackage[] = [
     faqHeading: "Hormonal IUD questions, answered",
     faqs: [
       {
-        question: "What does Hormonal IUD Care at MyStree include?",
+        question: "What does Hormonal IUD Care at MyStree in Indiranagar, Bengaluru include?",
         answer:
-          "Hormonal IUD Care is an all-inclusive package at MyStree in Indiranagar, Bengaluru. It covers a consultation with a gynaecologist before the procedure, the device, the fitting, a consultation after the procedure, medication as prescribed by the gynaecologist and procedure-related consumables. Terms and conditions apply.",
-      },
-      {
-        question: "What is a hormonal IUD?",
-        answer:
-          "A hormonal IUD, or intrauterine system, is a small, flexible T-shaped device placed in the uterus that slowly releases a low dose of a progestogen hormone. Your gynaecologist explains what it is used for and whether it suits you.",
+          "Hormonal IUD Care is an all-inclusive package at MyStree on 13th Main Road, Indiranagar, Bengaluru. It covers a consultation with a gynaecologist before the procedure, the device, the fitting, a consultation after the procedure, medication as prescribed by the gynaecologist and procedure-related consumables. Terms and conditions apply.",
       },
       {
         question: "How long does a hormonal IUD stay in place?",
-        answer: "Several years. Your gynaecologist will tell you when yours should be checked and replaced.",
-      },
-      {
-        question: "Does the fitting hurt?",
         answer:
-          "Many women feel cramping, similar to period pain, while the device is fitted, and it usually settles within minutes to a few days. Your gynaecologist can talk you through pain relief at your consultation.",
+          "Several years. Your gynaecologist at MyStree in Indiranagar will tell you when yours should be checked and replaced, and the follow-up consultation is part of the package.",
       },
       {
-        question: "Will it change my periods?",
+        question: "Does a hormonal IUD fitting hurt?",
         answer:
-          "Irregular bleeding and spotting are common for the first few months, and periods often change after that. Your gynaecologist explains what to expect for you.",
-      },
-      {
-        question: "Can I get pregnant after the IUD is removed?",
-        answer: "Yes. Your gynaecologist can talk to you about planning a pregnancy after removal.",
-      },
-      {
-        question: "What should I watch for after the fitting?",
-        answer:
-          "Cramps and light bleeding for a few days are expected. Contact the clinic or a doctor promptly if you have severe or worsening pain in your lower abdomen, a fever, unusual or smelly discharge, pain during sex, or you cannot feel the threads.",
-      },
-      {
-        question: "Who should not have a hormonal IUD?",
-        answer:
-          "It is not suitable during pregnancy, with a current pelvic or sexually transmitted infection, with unexplained vaginal bleeding, or with some cancers. Your gynaecologist checks this at the consultation before your fitting.",
+          "Many women feel cramping, similar to period pain, while the device is fitted, and it usually settles within minutes to a few days. Fitting takes 15 to 20 minutes in the procedure room at our Indiranagar clinic, and your gynaecologist talks you through pain relief beforehand.",
       },
     ],
     closing: "Hormonal IUD care in Indiranagar, with care before and after.",
@@ -388,9 +337,9 @@ export const PACKAGES: readonly CarePackage[] = [
     faqHeading: "MTP questions, answered",
     faqs: [
       {
-        question: "What does the MTP Care Package at MyStree include?",
+        question: "What does the MTP Care Package at MyStree in Indiranagar, Bengaluru include?",
         answer:
-          "The MTP Care Package is all-inclusive at MyStree in Indiranagar, Bengaluru. It covers two gynaecologist consultations, two scans, a CBC test and medication as prescribed by the gynaecologist. Terms and conditions apply.",
+          "The MTP Care Package is all-inclusive at MyStree on 13th Main Road, Indiranagar, Bengaluru. It covers two gynaecologist consultations, two scans, a CBC test and medication as prescribed by the gynaecologist. Terms and conditions apply.",
       },
       {
         question: "Is medical termination of pregnancy legal in India?",
@@ -398,29 +347,9 @@ export const PACKAGES: readonly CarePackage[] = [
           "Yes, under the Medical Termination of Pregnancy Act, 1971, as amended in 2021. A pregnancy can be terminated up to 20 weeks on the opinion of one registered medical practitioner, and between 20 and 24 weeks for specified categories of women on the opinion of two. Beyond 24 weeks it is allowed only for substantial fetal abnormalities, on the decision of a medical board.",
       },
       {
-        question: "Do I need my husband's or family's consent?",
-        answer:
-          "No. Under the MTP Act, an adult woman's own written consent is enough. If you are under 18, or unable to consent, written consent from a guardian is required.",
-      },
-      {
         question: "Will my information be kept confidential?",
         answer:
-          "Yes. The MTP Act prohibits a registered medical practitioner from revealing the name and other details of a woman whose pregnancy has been terminated, except to a person authorised by law.",
-      },
-      {
-        question: "Why are scans and a blood test needed?",
-        answer:
-          "The first scan confirms that the pregnancy is inside the uterus and how many weeks along it is, which decides which options are suitable. The CBC checks for anaemia. The follow-up scan, if your doctor advises it, confirms that the treatment is complete.",
-      },
-      {
-        question: "When should I get urgent help afterwards?",
-        answer:
-          "Get urgent medical help if you soak two or more large pads an hour for two hours in a row, have severe pain that does not ease with the medicines you were given, a fever, foul-smelling discharge, or feel faint. Call the clinic or go to the nearest emergency department.",
-      },
-      {
-        question: "When can I start contraception?",
-        answer:
-          "Fertility can return within about two weeks, so it is worth starting contraception straight away. Your gynaecologist can talk through the options at your consultation or follow-up.",
+          "Yes. The MTP Act prohibits a registered medical practitioner from revealing the name and other details of a woman whose pregnancy has been terminated, except to a person authorised by law. An adult woman's own written consent is enough; no husband's or family's consent is needed.",
       },
     ],
     closing: "MTP care in Indiranagar, with a doctor beside you from consultation to follow-up.",
@@ -481,15 +410,19 @@ export const PACKAGES: readonly CarePackage[] = [
     faqHeading: "Trying to conceive, answered",
     faqs: [
       {
-        question: "What does the Care Journey Basic package include?",
+        question: "What does the Care Journey Basic package at MyStree in Indiranagar, Bengaluru include?",
         answer:
-          "MyStree Care Journey: Basic is a package at MyStree in Indiranagar, Bengaluru. It includes 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Terms and conditions apply.",
+          "MyStree Care Journey: Basic is a package for women and couples trying to conceive at MyStree on 13th Main Road, Indiranagar, Bengaluru. It includes 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Terms and conditions apply.",
       },
-      ...TTC_FAQS,
       {
-        question: "What is the difference between Basic and Bloom?",
+        question: "What is a follicular scan?",
         answer:
-          "Both include 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Bloom adds one yoga or fitness session of your choice and one dermatology consultation.",
+          "A follicular scan is an ultrasound that tracks the follicle, the small fluid sac in the ovary that holds an egg, as it grows through your cycle. At our Indiranagar clinic, a series of scans shows whether you are ovulating and roughly when, which helps you time sex and tells your doctor whether ovulation needs looking into.",
+      },
+      {
+        question: "How long should we try before seeing a doctor?",
+        answer:
+          "See a doctor if you have not conceived after 12 months of regular unprotected sex, or after 6 months if you are 35 or older. See one sooner if your periods are irregular or absent, or you have a known condition such as PCOS (also called PCOD) or endometriosis.",
       },
     ],
     closing: "Start trying to conceive with the right care, in Indiranagar.",
@@ -568,15 +501,19 @@ export const PACKAGES: readonly CarePackage[] = [
     faqHeading: "Care Journey: Bloom, answered",
     faqs: [
       {
-        question: "What does the Care Journey Bloom package include?",
+        question: "What does the Care Journey Bloom package at MyStree in Indiranagar, Bengaluru include?",
         answer:
-          "MyStree Care Journey: Bloom is a package at MyStree in Indiranagar, Bengaluru. It includes 2 gynaecologist consultations, 3 follicular scans, 1 nutrition consultation, 1 yoga or fitness session of your choice and 1 dermatology consultation. Terms and conditions apply.",
+          "MyStree Care Journey: Bloom is a package for women and couples trying to conceive at MyStree on 13th Main Road, Indiranagar, Bengaluru. It includes 2 gynaecologist consultations, 3 follicular scans, 1 nutrition consultation, 1 yoga or fitness session of your choice and 1 dermatology consultation. Terms and conditions apply.",
       },
-      ...TTC_FAQS,
       {
-        question: "What is the difference between Bloom and Basic?",
+        question: "What is the difference between Care Journey Bloom and Basic?",
         answer:
-          "Basic includes 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Bloom adds one yoga or fitness session of your choice and one dermatology consultation.",
+          "Both include 2 gynaecologist consultations, 3 follicular scans and 1 nutrition consultation. Bloom adds one yoga or fitness session of your choice and one dermatology consultation, all in the same Indiranagar clinic.",
+      },
+      {
+        question: "What is a follicular scan?",
+        answer:
+          "A follicular scan is an ultrasound that tracks the follicle, the small fluid sac in the ovary that holds an egg, as it grows through your cycle. At our Indiranagar clinic, a series of scans shows whether you are ovulating and roughly when, which helps you time sex and tells your doctor whether ovulation needs looking into.",
       },
     ],
     closing: "More support for your journey, all in one clinic in Indiranagar.",
@@ -717,34 +654,19 @@ export const PACKAGES: readonly CarePackage[] = [
     faqHeading: "Nutrition Care, answered",
     faqs: [
       {
-        question: "What does the 3-month Nutrition Care programme include?",
+        question: "What does the 3-month Nutrition Care programme at MyStree in Indiranagar, Bengaluru include?",
         answer:
-          "MyStree Nutrition Care is a 3-month package at MyStree in Indiranagar, Bengaluru. It includes a detailed assessment, 6 personalised diet plans, 6 follow-up sessions, phone and WhatsApp support and an end-of-journey review. Terms and conditions apply.",
+          "MyStree Nutrition Care is a 3-month package at MyStree on 13th Main Road, Indiranagar, Bengaluru. It includes a detailed assessment, 6 personalised diet plans, 6 follow-up sessions, phone and WhatsApp support and an end-of-journey review. Terms and conditions apply.",
       },
       {
-        question: "Are blood tests included?",
+        question: "Is this nutrition programme only for weight loss?",
         answer:
-          "Not necessarily. Investigations and tests are based on individual requirements and are not necessarily included in the package fee. Existing reports are reviewed as part of your assessment.",
-      },
-      {
-        question: "Is this only for weight loss?",
-        answer:
-          "No. Plans are built around your health goals, which may include PCOS, thyroid, blood sugar, digestion, energy, pregnancy planning or menopause, as well as weight.",
+          "No. Plans are built around your health goals, which may include PCOS (also called PCOD), thyroid, blood sugar, digestion, energy, pregnancy planning or menopause, as well as weight.",
       },
       {
         question: "Will I have to give up the food I usually eat?",
         answer:
-          "No. Plans are built around your food preferences and routine, with practical meal options rather than a fixed chart.",
-      },
-      {
-        question: "How do the follow-ups and support work?",
-        answer:
-          "You have 6 follow-up sessions over the 3 months, where your plan is reviewed and adjusted, and guidance over phone and WhatsApp in between when you are unsure what to eat.",
-      },
-      {
-        question: "I have a medical condition. Is that a problem?",
-        answer:
-          "No. Medical conditions and laboratory results are managed in coordination with your treating physician where required, and your nutrition goals are set around your health markers.",
+          "No. Your nutritionist builds plans around your food preferences and routine, including Indian home cooking, with practical meal options rather than a fixed chart.",
       },
     ],
     closing: "Three months, six plans, six follow-ups, in Indiranagar.",
