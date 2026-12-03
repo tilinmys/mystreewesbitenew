@@ -1,0 +1,133 @@
+[
+  {
+    "slug": "dr-smitha-ap",
+    "sort_order": 0,
+    "published": true,
+    "category": "Founder",
+    "name": "Dr. Smitha A.P",
+    "title": "Founder and High-Risk Obstetrician",
+    "specialty": "Obstetrics",
+    "image": "/drsmitha.webp",
+    "bio": "Dr. Smitha specializes in High Risk Obstetrics and In-utero Fetal Programming with a keen interest in treatment of endocrine disorders, recurrent pregnancy loss, bad obstetric history and high risk pregnancy. She strongly believes in patient care that goes beyond the illness by holistically approaching the care with the right mix of evidence-based medicine and personalized care.",
+    "background": "Alumnus of Dr. B.R. Ambedkar Medical College, Bangalore and Diplomate of the National Board. Active member of BSOG and ISUOG.",
+    "credentials": [
+      "MBBS, DNB (Obstetrics & Gynaecology)",
+      "23 years experience, 15 in speciality"
+    ],
+    "languages": [
+      "English",
+      "Kannada",
+      "Hindi",
+      "Tamil"
+    ],
+    "experience": null,
+    "action_label": null,
+    "booking_url": "https://my-stree.com/booking/appointment/2",
+    "founder": true,
+    "practises_elsewhere": false
+  },
+  {
+    "slug": "dr-surbhi-sinha",
+    "sort_order": 1,
+    "published": true,
+    "category": "Co-Founder",
+    "name": "Dr. Surbhi Sinha",
+    "title": "Co-Founder, Obstetrician and Gynaecologist",
+    "specialty": "Fertility",
+    "image": "/drsurbhi.webp",
+    "bio": "Dr. Surbhi Sinha is an obstetrician and gynaecologist and a co-founder of MyStree. She sees women for gynaecology, fertility consultations, early pregnancy and minimal access surgery.",
+    "background": null,
+    "credentials": [
+      "MBBS, MS (Obstetrics & Gynaecology), DNB",
+      "13 years experience, 9 in speciality",
+      "Reg. No. MAH 2018 0000672 KTK"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "experience": null,
+    "action_label": null,
+    "booking_url": "https://my-stree.com/booking/appointment/1",
+    "founder": true,
+    "practises_elsewhere": false
+  },
+  {
+    "slug": "priyanka-savina",
+    "sort_order": 2,
+    "published": true,
+    "category": "Nutrition",
+    "name": "Priyanka Savina",
+    "title": "Nutritionist and Counsellor",
+    "specialty": "Nutrition",
+    "image": "/priyankasavina.webp",
+    "bio": "Priyanka Savina is a nutritionist and counsellor at MyStree. She works with women on nutrition for PCOS, pregnancy and recovery after birth, with meal plans built around their food habits and routines.",
+    "background": null,
+    "credentials": [
+      "Diploma in Nutrition and Health Education, M.Sc Counselling Psychology",
+      "10 years experience"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Kannada"
+    ],
+    "experience": null,
+    "action_label": null,
+    "booking_url": "https://my-stree.com/booking/appointment/3",
+    "founder": false,
+    "practises_elsewhere": false
+  },
+  {
+    "slug": "dr-jasmine-flora",
+    "sort_order": 3,
+    "published": true,
+    "category": "Physiotherapy",
+    "name": "Dr. Jasmine Flora",
+    "title": "Obstetric and Gynaecological Physiotherapist",
+    "specialty": "Pelvic Health",
+    "image": "/drjasmineflora.webp",
+    "bio": "Dr. Jasmine Flora is an obstetric and gynaecological physiotherapist at MyStree with 21 years of experience. She works with women on pelvic floor rehabilitation, diastasis recti and recovery after birth.",
+    "background": null,
+    "credentials": [
+      "BPT, MPT (Obstetrics and Gynaecology Physiotherapy)",
+      "21 years experience"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil"
+    ],
+    "experience": null,
+    "action_label": null,
+    "booking_url": "https://my-stree.com/booking/appointment/5",
+    "founder": false,
+    "practises_elsewhere": false
+  },
+  {
+    "slug": "dr-sitaram-m",
+    "sort_order": 4,
+    "published": true,
+    "category": "Urology & Andrology",
+    "name": "Dr. Sitaram M",
+    "title": "Urologist & Andrologist",
+    "specialty": "Andrology",
+    "image": "/drsitaram.jpg",
+    "bio": "Dr. Sitaram M is a Urologist and Andrologist with 12 years of experience in these fields. He practises at Androcare Institute of Andrology & Men's Health in Jubilee Hills and LB Nagar, Hyderabad.",
+    "background": null,
+    "credentials": [
+      "MBBS, MS (General Surgery), MCh (Urology)",
+      "12 years experience"
+    ],
+    "languages": [
+      "English",
+      "Telugu",
+      "Hindi"
+    ],
+    "experience": null,
+    "action_label": "Request an Appointment",
+    "booking_url": "https://my-stree.com/booking",
+    "founder": false,
+    "practises_elsewhere": true
+  }
+]

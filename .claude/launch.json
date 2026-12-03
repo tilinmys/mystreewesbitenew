@@ -5,6 +5,8 @@
       "name": "mystree-dev",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
+        "--prefix",
+        "frontend",
         "run",
         "dev"
       ],
@@ -14,6 +16,8 @@
       "name": "mystree-prod",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
+        "--prefix",
+        "frontend",
         "run",
         "start",
         "--",
@@ -21,6 +25,20 @@
         "3100"
       ],
       "port": 3100
+    },
+    {
+      "name": "content-api",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "app.main:app",
+        "--app-dir",
+        "backend",
+        "--port",
+        "8000"
+      ],
+      "port": 8000
     },
     {
       "name": "remind-landing",

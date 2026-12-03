@@ -19,3 +19,6 @@ graphify-out/
 remind-for-her/
 remind-for-her-standalone.html
 build_standalone.js
+
+# raw photo library (personal photos, 364 MB): never commit
+/images/

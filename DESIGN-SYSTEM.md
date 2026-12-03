@@ -41,16 +41,18 @@ Audited 3 Dec 2026 from the code on `main` (with uncommitted work). This file de
 
 ### Data sources (all read on the server, then cached)
 
+Repo layout (4 Dec 2026): the Next.js app is in `frontend/` (paths below are relative to `frontend/src`); the Python content API is in `backend/` (see `backend/README.md`).
+
 | Data | Where it comes from | Code |
 | --- | --- | --- |
-| Clinicians | Supabase REST (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, read-only RLS). Falls back to the committed seed. | `lib/doctors-repository.ts` → `lib/doctors.ts` (seed). Pages must not import the seed directly. |
+| Clinicians | Content API (`CONTENT_API_URL`, `backend/`), then Supabase REST (`SUPABASE_URL`, `SUPABASE_ANON_KEY`), then the committed seed. | `lib/doctors-repository.ts` → `lib/doctors.ts` (seed). Pages must not import the seed directly. |
 | Live booking slots and fees | `https://my-stree.com/api/doctors` and `/api/availability` (cached 5 min, past times dropped, 30 min lead on today) | `lib/booking.ts`, `app/api/availability/route.ts`, client hook `lib/use-live-availability.ts` |
 | Blog | Admin CMS `{CMS_API_URL}/website/blogs` (defaults to `mystree-backend.fly.dev`). Fresh connection per GET because the two Fly machines hold different data. | `lib/cms.ts`, `lib/cms-http.ts`, media proxied by `app/cms-media/[...path]` |
 | Clinic facts (name, phone, address) | Constants | `lib/clinic.ts`. This is the only place they may be written. |
-| Packages | Constants | `lib/packages.ts` (pages), `lib/package-nav.ts` (navbar) |
-| FAQs | Constants | `lib/faq-hub.ts` (/faqs), `lib/faq.ts`, `lib/faqs-data.ts`, `components/home/home-faq-data.ts` |
+| Packages | Content API when `CONTENT_API_URL` is set (`/packages/[slug]`), else constants | `lib/packages-repository.ts` → `lib/packages.ts`; home/service cards, navbar (`lib/package-nav.ts`), sitemap and llms.txt still read the constants |
+| FAQs | Content API when `CONTENT_API_URL` is set (/faqs), else constants | `lib/faq-repository.ts` → `lib/faq-hub.ts` (/faqs), `lib/faq.ts`, `lib/faqs-data.ts`, `components/home/home-faq-data.ts` |
 | Service JSON-LD | Helpers | `lib/service-schema.ts`. There is one clinic entity (`/#clinic`); never declare a second. |
-| Cache refresh | `POST /api/revalidate/doctors`, `/api/revalidate/blog` (`x-revalidate-secret`) | `app/api/revalidate/*` |
+| Cache refresh | `POST /api/revalidate/{doctors,packages,faqs,blog}` (`x-revalidate-secret`); the content API calls it after each admin write | `app/api/revalidate/*` |
 
 Note: `lib/supabase.ts` reads `NEXT_PUBLIC_SUPABASE_*`, while the repository reads `SUPABASE_*`. `.env.example` documents only the second pair.
 
