@@ -69,7 +69,7 @@
   font-family: var(--font-serif), serif !important;
   font-size: clamp(2.35rem, 3.85vw, 3.45rem) !important;
   font-weight: 400 !important;
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
   line-height: 1.06 !important;
   letter-spacing: -0.024em !important;
   color: var(--palette-oxblood, #5C0017);
@@ -183,7 +183,7 @@
   font-family: var(--font-serif), serif !important;
   font-size: clamp(1.38rem, 2.05vw, 1.82rem) !important;
   font-weight: 500 !important;
-  font-variation-settings: "opsz" 72, "SOFT" 0, "WONK" 0;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
   line-height: 1.18 !important;
   letter-spacing: -0.02em !important;
   color: var(--palette-oxblood, #5C0017);
@@ -627,5 +627,5 @@
   font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem) !important;
   font-weight: 400 !important;
   line-height: 1.15 !important;
-  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
 }

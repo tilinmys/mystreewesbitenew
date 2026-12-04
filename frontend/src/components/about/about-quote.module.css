@@ -49,7 +49,7 @@
   font-size: clamp(5.5rem, 4rem + 5vw, 8rem);
   font-weight: 400;
   line-height: 1;
-  font-variation-settings: "opsz" 144, "SOFT" 50;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
   transform: translateX(-50%);
   pointer-events: none;
   user-select: none;
@@ -69,7 +69,7 @@
   font-weight: 400;
   line-height: 1.14;
   letter-spacing: -0.015em;
-  font-variation-settings: "opsz" 144, "SOFT" 50;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
   text-wrap: balance;
 }
 

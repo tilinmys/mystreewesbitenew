@@ -363,6 +363,27 @@ main h2 {
   letter-spacing: -0.025em !important;
 }
 
+/* One Fraunces cut on every page (4 Dec 2026, client: "make the font the
+   same across every page"): the home hero's soft cut, SOFT 50 and WONK 0,
+   with the optical size following the text size. Set on body so every serif
+   line inherits it (Plus Jakarta Sans and JetBrains Mono have no SOFT or
+   WONK axis, so they ignore it), and locked on page headings. Only the
+   engraved "mystree" wordmark artwork keeps its own cut. */
+body {
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+
+main h1,
+main h2,
+main h3,
+main h1 *,
+main h2 *,
+main h3 * {
+  font-optical-sizing: auto !important;
+  font-variation-settings: "SOFT" 50, "WONK" 0 !important;
+}
+
 main [role="dialog"] h2 {
   font-size: var(--type-display-subhead) !important;
   font-weight: 400 !important;

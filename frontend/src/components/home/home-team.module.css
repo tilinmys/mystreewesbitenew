@@ -41,7 +41,7 @@
   font-family: var(--font-serif), serif !important;
   font-size: clamp(2.15rem, 3.4vw, 3.1rem) !important;
   font-weight: 400 !important;
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
   line-height: 1.1 !important;
   letter-spacing: -0.024em !important;
   color: var(--palette-oxblood, #5C0017);

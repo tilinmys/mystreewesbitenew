@@ -66,7 +66,7 @@
   font-family: var(--font-serif), serif !important;
   font-size: clamp(2.5rem, 4vw, 3.75rem) !important;
   font-weight: 400 !important;
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
   line-height: 1.08 !important;
   letter-spacing: -0.025em !important;
   color: #5C0017;

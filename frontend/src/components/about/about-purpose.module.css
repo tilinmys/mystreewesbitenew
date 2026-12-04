@@ -102,7 +102,7 @@
   line-height: 1.15;
   letter-spacing: -0.012em;
   font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 50;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
 }
 
 /* The statement itself: serif, a step above the body, Oxblood. */
@@ -118,7 +118,7 @@
   letter-spacing: -0.004em;
   text-wrap: pretty;
   font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 50;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
 }
 
 .text {
@@ -149,7 +149,7 @@
   letter-spacing: -0.008em;
   text-wrap: balance;
   font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 50;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
 }
 
 .belief em {

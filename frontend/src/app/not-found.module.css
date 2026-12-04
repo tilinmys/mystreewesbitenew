@@ -1,0 +1,100 @@
+/* Site-wide 404. Tokens only; type comes from the global main h1 contract. */
+
+.page {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 1rem;
+  min-height: 60vh;
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  padding: clamp(var(--m-section), 8vw, 7rem) var(--gutter);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--palette-burgundy);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--type-metadata-tag);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-dark);
+}
+
+.title em {
+  color: var(--palette-burgundy);
+  font-style: italic;
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--text-dark);
+  font-size: var(--type-body-lg);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.primary {
+  background: var(--midnight-chamber);
+  color: var(--pure-white, #FFFFFF);
+}
+
+.primary:hover {
+  background: var(--palette-burgundy);
+}
+
+.secondary {
+  border: 1px solid var(--palette-burgundy);
+  color: var(--midnight-chamber);
+}
+
+.secondary:hover {
+  background: var(--surface-mist);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--palette-burgundy);
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary {
+    transition: none;
+  }
+}

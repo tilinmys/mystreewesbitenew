@@ -48,7 +48,7 @@
   margin: 0;
   color: var(--svc-on-wine, #FFFFFF);
   text-wrap: balance;
-  font-variation-settings: "opsz" 144, "SOFT" 50;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
 }
 
 .titleAccent {

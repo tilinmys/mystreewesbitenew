@@ -3605,3 +3605,14 @@ Client request: cards with a lot of content felt heavy on phones. Each dense car
 - **Doctor profile credentials card** (`doctor-profile.module.css`): facts become a two-column ledger (mono label 6.75rem left, value right) so each fact is one row. 453px to 366px.
 
 Rules for future phone cards: one idea per row, labels inline rather than stacked, secondary words hidden with a `.wideOnly` span rather than rewritten, tap targets at least 44px (42px only for paired secondary buttons), spacing from the `--m-*` tokens.
+
+## 04 Dec 2026: One Fraunces cut on every page (client: "make the font the same across every page")
+
+The families were already the same everywhere (Fraunces 400 headings, Plus Jakarta Sans copy, JetBrains Mono labels), but Fraunces was drawn in different cuts: the home hero used the soft cut (`SOFT 50`, `WONK 0`, optical size automatic), while other headings used the sharp cut (`SOFT 0`) and fixed optical sizes (`opsz` 48, 72, 96 or 144). Those read as different fonts.
+
+- **The rule:** every Fraunces line uses the home hero cut, `font-variation-settings: "SOFT" 50, "WONK" 0` with `font-optical-sizing: auto` (the optical size follows the text size). Only weight, size and italic change.
+- `globals.css`: set on `body` (Plus Jakarta Sans and JetBrains Mono have no SOFT or WONK axis, so they ignore it) and locked with `!important` on `main h1, h2, h3` and their children, next to the existing heading contract.
+- All 29 per-component overrides changed to the same value; no fixed `opsz` remains.
+- Single exception: the engraved "mystree" wordmark in the package closing card (`service-closing.module.css`, `SOFT 100, WONK 1`), which is artwork rather than text.
+- New site-wide 404 (`src/app/not-found.tsx`): unmatched URLs such as `/clinics` showed Next's built-in page in the system font. It now has the navbar, a Fraunces 400 heading, Plus Jakarta Sans copy, a mono eyebrow, and two pill links. It is noindex.
+- Audit: 13 pages at 1280px, every visible Fraunces element computes `"SOFT" 50, "WONK" 0` / `auto`. The only other family seen is Next's dev overlay badge, which does not ship.
