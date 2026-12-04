@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { getBatchNextSlots, getBookingDoctors, type BookingDoctor } from "@/lib/booking";
+import { getDoctors } from "@/lib/doctors-repository";
 import { ServiceSpecialistsGrid } from "./service-specialists-grid";
 import styles from "./service-specialists.module.css";
 
@@ -17,7 +18,7 @@ export type SpecialistEntry = {
   tag: string;
   /** Two short areas relevant to this page. */
   focus: readonly string[];
-  /** Site profile path, when there is one. */
+  /** Fallback profile path; the card finds the profile by name first. */
   profileHref?: string;
 };
 
@@ -29,16 +30,34 @@ export type ServiceSpecialistsProps = {
   headingId?: string;
 };
 
+/** "Dr. Raksha M" and "Raksha M." both become "raksham": no title, letters only. */
+function nameKey(name: string) {
+  return name.replace(/^(dr|ms|mrs|mr|miss)\.?\s+/i, "").toLowerCase().replace(/[^a-z]/g, "");
+}
+
 export async function ServiceSpecialists({
   heading,
   lead,
   specialists,
   headingId = "service-specialists-heading",
 }: ServiceSpecialistsProps) {
-  const roster = await getBookingDoctors();
-  const matched = specialists
-    .map((entry) => ({ entry, doctor: roster.find((item) => item.id === entry.bookingId) }))
-    .filter((row): row is { entry: SpecialistEntry; doctor: BookingDoctor } => Boolean(row.doctor));
+  const [roster, profiles] = await Promise.all([getBookingDoctors(), getDoctors()]);
+
+  // Every card links to its clinician's profile (4 Dec 2026, client: "make
+  // sure the profile is clickable"). Matched by name, the same way the
+  // profile page finds its booking record, so a page never has to remember
+  // the link and a stale hand-written one cannot point at the wrong doctor.
+  // One map, one lookup per card: O(profiles + cards).
+  const profileByName = new Map(profiles.map((doctor) => [nameKey(doctor.name), `/doctors/${doctor.slug}`]));
+  const byId = new Map(roster.map((doctor) => [doctor.id, doctor]));
+
+  const matched: { entry: SpecialistEntry; doctor: BookingDoctor }[] = [];
+  for (const entry of specialists) {
+    const doctor = byId.get(entry.bookingId);
+    if (!doctor) continue;
+    const profileHref = profileByName.get(nameKey(doctor.name)) ?? entry.profileHref;
+    matched.push({ entry: { ...entry, profileHref }, doctor });
+  }
 
   // The booking system is unreachable or lists none of these clinicians.
   if (matched.length === 0) return null;

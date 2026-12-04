@@ -3,12 +3,20 @@
  * Recorded in color.md ("ServiceConcerns expands in place").
  *
  *   ground   Soft Rose-Linen #F5ECEF
- *   card     dark burgundy #561024 -> #34060F at rest; hover warms it to
- *            #8A0B2D -> #5C0017; the open card stays dark (the content
- *            reads on it)
+ *   row      closed: transparent on the ground, Oxblood title, muted
+ *            summary, mono burgundy number, hairline rules; hover tints it
+ *            burgundy at 5%
+ *   card     open: dark burgundy #561024 -> #34060F (the content reads on it)
  *   content  white serif headline with a rose italic (#F6C3CF), white 82%
  *            text, a numbered editorial list on white 14% hairlines, a
  *            white booking pill with Oxblood ink
+ *
+ * Closed rows (4 Dec 2026, client: "this is consuming so much space"):
+ * at rest each concern is a slim text row on the rose ground (mono number,
+ * Oxblood title, muted summary, outlined "+"), separated by hairlines,
+ * about 95px instead of 200px. Opening a row fades the dark burgundy panel
+ * in behind it and the content unfolds in place; the open state is as
+ * before. Side padding is the same closed and open, so text never shifts.
  *
  * Height animations use the grid-template-rows 0fr -> 1fr technique, so the
  * content never leaves the DOM. Only the OPEN card's detail animates its
@@ -64,8 +72,11 @@
 /* ------------------------------------------------ cards */
 
 .cards {
+  --cc-rule: rgb(92 0 23 / 0.14);
+
   margin: 0;
   padding: 0;
+  border-bottom: 1px solid var(--cc-rule);
   list-style: none;
 }
 
@@ -74,29 +85,49 @@
   overflow: hidden;
   overflow: clip;
   border-radius: 0.875rem;
-  background: linear-gradient(150deg, #561024 0%, #34060F 100%);
-  color: #FFFFFF;
+  background-color: transparent;
+  box-shadow: inset 0 1px 0 var(--cc-rule);
+  color: var(--palette-oxblood, #5C0017);
   isolation: isolate;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* Off-screen cards skip paint work while the page scrolls. */
   contain: layout paint;
-  transition: opacity 280ms ease;
+  transition:
+    opacity 280ms ease,
+    background-color 220ms ease;
 }
 
-.card + .card {
-  margin-top: 0.75rem;
+/* Closed rows are square, so the hairlines run straight edge to edge. */
+.card:not(.open) {
+  border-radius: 0;
 }
 
-/* Hover warms the card: a brighter burgundy layer fades in. */
+/* Open: the row lifts off the list as a dark panel, with breathing room,
+   and the hairlines around it step aside. */
+.open {
+  margin-block: 0.5rem;
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+.open + .card {
+  box-shadow: none;
+}
+
+/* The dark panel, faded in when the row opens. */
 .card::before {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(150deg, #8A0B2D 0%, #5C0017 100%);
+  background: linear-gradient(150deg, #561024 0%, #34060F 100%);
   opacity: 0;
   content: "";
-  transition: opacity 320ms ease;
+  transition: opacity 360ms ease;
+}
+
+.open::before {
+  opacity: 1;
 }
 
 /* The open card gains depth: a soft rose light falls from the top right. */
@@ -119,13 +150,13 @@
 /* Warm on real hover only: on touch, :hover sticks after a tap and the
    card would stay lit. Keyboard focus warms it on every device. */
 @media (hover: hover) and (pointer: fine) {
-  .card:not(.open):hover::before {
-    opacity: 1;
+  .card:not(.open):hover {
+    background-color: rgb(128 0 32 / 0.05);
   }
 }
 
-.card:not(.open):has(.toggle:focus-visible)::before {
-  opacity: 1;
+.card:not(.open):has(.toggle:focus-visible) {
+  background-color: rgb(128 0 32 / 0.05);
 }
 
 /* While one card is open the others stay in place, quieter, one tap away. */
@@ -161,15 +192,11 @@
 .body {
   position: relative;
   display: flex;
-  min-height: 9.5rem;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.25rem 4.5rem 1.25rem 1.25rem;
+  padding: 1.15rem 4.25rem 1.15rem 1.125rem;
 }
 
 .open .body {
-  min-height: 0;
-  justify-content: flex-start;
   padding-right: 1.25rem;
 }
 
@@ -185,23 +212,41 @@
   color: rgb(255 232 238 / 0.7);
 }
 
+/* Row type (4 Dec 2026): the title is set like the section heading,
+   Fraunces 400, so the list reads as editorial headings rather than UI
+   labels; the summary is a quiet Plus Jakarta line beneath it. */
 .section .cardTitle {
   margin: 0;
-  color: #FFFFFF;
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--type-title-sm);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.014em;
+  color: inherit;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  transition: color 200ms ease;
 }
 
 .cardSummary {
-  margin: 0.5rem 0 0;
-  color: rgb(255 255 255 / 0.85);
+  max-width: 36rem;
+  margin: 0.4rem 0 0;
+  color: var(--text-muted, #5C484D);
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: var(--type-body);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:not(.open):hover .cardTitle {
+    color: var(--palette-burgundy, #800020);
+  }
+}
+
+.card:not(.open):has(.toggle:focus-visible) .cardTitle {
+  color: var(--palette-burgundy, #800020);
 }
 
 /* Closed: the button covers the whole card, the circle sits top-right.
@@ -210,9 +255,9 @@
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: flex-end;
-  padding: 1rem;
+  padding: 0 1rem;
   border: 0;
   border-radius: 0.875rem;
   background: transparent;
@@ -254,8 +299,26 @@
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Closed: a quiet outlined "+" on the rose ground; it fills on hover. */
+.card:not(.open) .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid rgb(128 0 32 / 0.35);
+  background: transparent;
+  color: var(--palette-burgundy, #800020);
+  box-shadow: none;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .card:not(.open) .toggle:hover .icon {
+    border-color: var(--palette-burgundy, #800020);
+    background: var(--palette-burgundy, #800020);
+    color: #FFFFFF;
     transform: rotate(90deg);
   }
 }
@@ -272,6 +335,10 @@
 .toggle:focus-visible .icon {
   outline: 2px solid #FFFFFF;
   outline-offset: 3px;
+}
+
+.card:not(.open) .toggle:focus-visible .icon {
+  outline-color: var(--palette-burgundy, #800020);
 }
 
 /* ------------------------------------------------ expanded content */
@@ -606,8 +673,7 @@
 
 @media (min-width: 640px) {
   .body {
-    min-height: 10.5rem;
-    padding: 1.5rem 5rem 1.5rem 1.5rem;
+    padding: 1.3rem 5rem 1.3rem 1.75rem;
   }
 
   .open .body {
@@ -615,7 +681,11 @@
   }
 
   .toggle {
-    padding: 1.25rem;
+    padding: 0 1.5rem;
+  }
+
+  .open .toggle {
+    padding: 0;
   }
 
   .panel {
@@ -638,10 +708,8 @@
 }
 
 /* ------------------------------------------------ phones
-   Compact list: each closed card is one tight row (title, one line, the
-   "+" centred on the right), about 88px instead of 152px, so all three
-   fit on one screen with the heading. The open card steps its type down
-   one size and tightens its rhythm. */
+   Rows tighten a little more; the open card steps its type down one size
+   and tightens its rhythm. */
 @media (max-width: 639px) {
   .inner {
     gap: 1.25rem;
@@ -653,40 +721,33 @@
     line-height: 1.5;
   }
 
-  .card + .card {
-    margin-top: 0.5rem;
-  }
-
   .body {
-    min-height: 0;
-    padding: 1rem 4rem 1.0625rem 1.125rem;
+    padding: 1rem 3.25rem 1rem 0;
   }
 
   .toggle {
-    align-items: center;
-    padding: 0 0.875rem;
+    padding: 0 0.25rem;
   }
 
   .card:not(.open) .icon {
-    width: 2.375rem;
-    height: 2.375rem;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 
   .section .cardTitle {
-    font-size: 1.125rem;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    line-height: 1.22;
   }
 
   .cardSummary {
     margin-top: 0.3rem;
-    color: rgb(255 255 255 / 0.78);
     font-size: var(--type-ui);
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
+  /* Closed rows sit on the page's own text edge; the open panel has its
+     own inner margin. */
   .open .body {
-    padding: 1.125rem;
+    padding: 1.125rem 1rem;
   }
 
   .open .head {
@@ -756,11 +817,7 @@
   }
 
   .body {
-    min-height: 12rem;
-  }
-
-  .section .cardTitle {
-    font-size: var(--type-title-md);
+    padding: 1.4rem 5.5rem 1.4rem 2rem;
   }
 
   .open .body {
@@ -772,12 +829,6 @@
   }
 }
 
-@media (min-width: 1024px) and (max-height: 800px) {
-  .body {
-    min-height: 10rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card::before,
@@ -786,6 +837,7 @@
   .layer,
   .item,
   .icon,
+  .cardTitle,
   .book,
   .book svg,
   .closeFoot {

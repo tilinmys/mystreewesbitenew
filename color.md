@@ -3616,3 +3616,146 @@ The families were already the same everywhere (Fraunces 400 headings, Plus Jakar
 - Single exception: the engraved "mystree" wordmark in the package closing card (`service-closing.module.css`, `SOFT 100, WONK 1`), which is artwork rather than text.
 - New site-wide 404 (`src/app/not-found.tsx`): unmatched URLs such as `/clinics` showed Next's built-in page in the system font. It now has the navbar, a Fraunces 400 heading, Plus Jakarta Sans copy, a mono eyebrow, and two pill links. It is noindex.
 - Audit: 13 pages at 1280px, every visible Fraunces element computes `"SOFT" 50, "WONK" 0` / `auto`. The only other family seen is Next's dev overlay badge, which does not ship.
+
+## 04 Dec 2026: Booking form, one question at a time (supersedes "one page, four numbered sections")
+
+Client request: make booking very simple, one question per screen with a Next button, everything tappable. `/packages/[slug]/book` is now a stepped form inside the same white card. Fonts and colours are unchanged: Fraunces 400 questions, Plus Jakarta Sans answers, JetBrains Mono count and labels, burgundy accents, the one `.cta-book`.
+
+- **Flow (9 questions, then review):**
+  1. Who is this visit for?
+  2. Name (plus "And your name?" when booking for someone else)
+  3. Age (optional)
+  4. Been to MyStree before? (optional)
+  5. Mobile number
+  6. WhatsApp or phone call
+  7. Day
+  8. Time of day
+  9. Note and email (optional)
+  10. Check and send
+- **Frame:** Back (left) and "3 of 9" in mono (right), a 3px burgundy progress bar, the question in Fraunces at `--type-title-md` (`--type-title-sm` on phones), a hint in muted body text, the answer, then one primary button. Optional questions carry a small mono "Optional" tag and a "Skip this question" text button.
+- **Taps move on:** a pointer tap on an answer card moves to the next question after 260ms. Keyboard users choose with arrows and press Enter or Next (auto-advance only follows `event.detail > 0`). Enter on a text answer moves on.
+- **Answer cards:** full-width stacked cards with a centred radio mark and a chevron. Times are a 4-up grid (2-up on phones). Days stay as a calendar grid, with "Any day works for me" as a full-width last row.
+- **Errors:** only after Next on that question, and they clear as the answer becomes valid. Focus goes to the field. Focus moves to each new question (its field, or its heading on a choice screen), and the card scrolls into view when needed.
+- **Review:** four two-line rows (Who / Contact / When / Note), each with a mono label and its own Change link. Change walks through only that group's screens; the button then reads "Save and review" and returns to the review. Consent and Send sit on this screen only.
+- **Phones:** the question card now comes first, with the package card and "What happens next" below it; the page head is tighter (30px title, 15px lead). Card min-height is 26rem on phones and 30rem from 640px, so short and tall questions do not make the page jump.
+- **Motion:** each question slides in 1rem from the direction of travel (340ms). The progress bar eases. Both are off under reduced motion.
+- Removed the one-page rules (sections, segmented control, pills, name row, submit row, multi-error summary list).
+
+## 04 Dec 2026: Specialist cards always open the clinician's profile
+
+Client: "make sure the profile is clickable". Some service-page cards (for example Dr. Raksha M and Dr. Isha Shetty on OB-GYN consults and the women's health check) had no profile link, so they were plain text.
+
+- `service-specialists.tsx` now finds each clinician's profile by name (the same name key the profile page uses to find its booking record), using one map, so it is O(n). A page's hand-written `profileHref` is only a fallback. Every card on all 11 service pages links, and every link opens the matching doctor.
+- `service-specialists-grid.tsx` / `.module.css`: the whole white top zone (photo, name, facts, chips) is one tap target, using a stretched name link. A burgundy chevron follows the name as the visible cue. On hover (fine pointers only) the name turns burgundy and the chevron nudges 3px; the nudge is off under reduced motion. The photo keeps its own link and "View profile" bar on wider screens. The Book button in the bottom zone stays a separate target.
+
+## 04 Dec 2026: ServiceConcerns, closed cards become compact text rows
+
+Client: the three tall dark cards used too much space ("make it a text, when clicking it expand it"). Closed, each concern is now a slim row; opening it brings in the dark panel.
+
+- **Closed row:** transparent on the Rose-Linen ground, separated by hairlines at Oxblood 14%. Each row has:
+  - a JetBrains Mono burgundy number (01, 02, 03, from a CSS counter, so no markup)
+  - the title in Plus Jakarta Sans 600 Oxblood
+  - the summary in muted body text
+  - an outlined burgundy "+" (2.5rem; 2.25rem on phones), centred on the right
+
+  The whole row is the button. On hover (fine pointers only) the row tints burgundy at 5% and the "+" fills burgundy with a white glyph and turns 90 degrees.
+- **Open:** the dark burgundy gradient fades in behind the row (360ms), which gains a 0.875rem radius and 0.5rem breathing room. The hairlines next to it step aside. The number turns rose (#F6C3CF), and the content unfolds in place as before (headline, story, conditions panel, specialist and booking, close). Side padding is identical closed and open from 640px, so the text does not shift.
+- **Sizes:** each row is about 98px on desktop and phones (was 200px on desktop and 88 to 152px on phones). The psychology section went from about 760px to about 390px on desktop. The removed min-heights were 9.5rem, 10.5rem, 12rem and 10rem.
+- Titles use `text-wrap: pretty` so phone rows do not break after a single word.
+
+## 04 Dec 2026: ServiceConcerns rows, numbers removed and serif titles (refines the entry above)
+
+Client: remove the 01/02/03 numbers and make the typography nicer.
+
+- Numbers removed (the CSS counter and its grid column are gone). Rows now start on the page's text edge on phones, and at the open panel's inner padding from 640px.
+- **Row title:** Fraunces 400 (was Plus Jakarta Sans 600), `clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem)` (24px on desktop, 20px on phones), line-height 1.2, tracking -0.012em, Oxblood. So the list reads as editorial headings in the same voice as the section heading and the open panel's headline. On hover or keyboard focus it warms to Burgundy (fine pointers only), and it stays white in the open panel.
+- **Summary:** Plus Jakarta Sans 400 muted, 15px (14px on phones), line-height 1.5, at most 36rem wide, `text-wrap: pretty`. On desktop it now sits on one line.
+- Rows are 103px on desktop and phones.
+
+## 04 Dec 2026: Booking review screen refined ("Check your request")
+
+Client: make the review step nicer, with better typography.
+
+- **Heading:** "Check your request" (Fraunces 400, the global h2 contract). Hint below: "Nothing is booked until we speak. Change anything below."
+- **Rows:** a white list with a 1rem radius and Oxblood hairlines. There are four rows: Who, Contact, When and Note. Each row has:
+  - a 2.25rem rose circle (2rem on phones) with a burgundy lucide icon: UserRound, Phone or MessageCircle (it follows the chosen contact method), CalendarDays, or PenLine
+  - a small muted label in Plus Jakarta Sans 500, sentence case
+  - the answer in Fraunces 400 at 1.1875rem (1.125rem on phones), Midnight Chamber
+  - one muted caption line, for example "32 years · for myself · first visit", "We will message you on WhatsApp" or "Morning, 9 am to 12 pm". The Note row reads "Nothing added" when it is empty.
+
+  Rows tint to surface-soft on hover. Names typed all in lower case are shown title-cased here and in the ending greeting (display only; the value sent is untouched).
+- **Change:** a soft burgundy pill that gains a hairline border on hover. Screen readers hear "Change who the visit is for" and so on. On phones the label and Change share the first line, and the answer runs full width below.
+- **Consent:** a white box with a 1rem radius and a custom 1.375rem checkbox (burgundy with a white tick when checked). When ticked, the whole box tints rose with a wine border.
+- **Send:** the button sits above one muted caption: "No payment now · We reply Mon to Sat, 9 am to 8 pm". Each half is kept whole, so phones break at the dot. On phones the button is full width and the caption is centred.
+- Checked at 1280, 375 and 360 with no overflow. Animations follow the reduced-motion list.
+
+## 04 Dec 2026: About opening band, photo background and centred copy (supersedes the split layout in "03 Dec 2026: About opening band")
+
+Client: move the image to the background, centre the content, tune the typography, and be very careful with the overlay opacity.
+
+- **Layout:** one stacked band. The reception photo (`mystree-clinic-reception-indiranagar.webp`, unchanged, alt text kept) fills it with `object-fit: cover`: `object-position` is 62% 50% on phones and 50% 55% from 900px. The copy is centred on top, at most 46rem wide.
+- **Height:**
+
+  | Screen | min-height |
+  | --- | --- |
+  | Phones and tablets | `clamp(34rem, 100svh - 8rem, 40rem)` |
+  | From 900px | `clamp(32rem, 40vw, 40rem)` |
+  | ≥900px wide and ≤780px tall | `clamp(28rem, 36vw, 34rem)` |
+
+  The 50 : 50 grid and the navbar-edge alignment are gone.
+- **Photo:** `filter: saturate(0.82)`, so its teal arch does not fight the burgundy.
+- **Scrim (three layers, bottom to top):**
+  1. Tone: velvet-deep `rgb(82 0 20)`, top to bottom, at 0.66, then 0.56 at 38%, 0.62 at 70% and 0.78 at the foot. Phones use 0.70 / 0.62 / 0.68 / 0.80.
+  2. Focus: an oxblood `rgb(61 0 16)` ellipse at the centre, 0.50 fading to 0.30 at the half radius, then to clear. It is 72% × 60% of the band (95% × 62% on phones).
+  3. Bloom: a warm `rgb(255 240 244)` light top left at 0.08 (0.06 on phones).
+
+  Combined, the scrim is about 0.79 behind the copy and about 0.65 at the edges, so the arch, logo and shelves still read.
+- **Measured contrast:** the minimum over the photo's own pixels, sampled under each text box.
+
+  | Text | Desktop 1440 | Phone 375 |
+  | --- | --- | --- |
+  | Eyebrow | 5.7:1 | 6.2:1 |
+  | h1 | 7.0:1 | 8.0:1 |
+  | Lead | 8.4:1 | 7.5:1 |
+  | Outline button | 8.3:1 | 8.0:1 |
+
+  All are above AA.
+- **Type:**
+  - Eyebrow: JetBrains Mono 500, tracking 0.22em, `--svc-on-wine-meta`, between two 1.75rem hairlines at `rgb(250 220 227 / 0.55)`.
+  - h1 "Meet *MyStree*": on the global contract, white, max 16ch and balanced, with a faint wide shadow `0 2px 24px rgb(40 0 10 / 0.35)`.
+  - Lead: Plus Jakarta Sans 400, `--type-lead` from 900px (`--type-body-lg` below), line height 1.65, max 38rem, `text-wrap: pretty`, `--svc-on-wine-soft`, with a shadow `0 1px 12px rgb(40 0 10 / 0.4)`.
+- **Actions:** a centred pair of pills of equal size (52px, Plus Jakarta Sans 600, 0.08em uppercase).
+  - Primary: white with Oxblood ink, as before.
+  - Secondary "Meet our doctors" (was an underlined link): a frosted outline, border white at 0.6, fill white at 0.08, 6px backdrop blur. On hover the border turns full white and the fill goes to 0.16.
+  - Below 480px both pills are full width. The focus ring stays white.
+- **Motion:** the copy rises 14px and the photo settles from scale 1.05 over 1400ms, only under `prefers-reduced-motion: no-preference`.
+- Checked at 360, 375, 768, 1024 and 1440 with no horizontal overflow.
+
+## 04 Dec 2026: About opening band, whole clinic in view (refines the entry above)
+
+Client: the clinic was not fully visible.
+
+- **Why it was cropped:** the photo is 1.6 : 1, but the band was about 2.8 : 1 at 1920 (`clamp(32rem, 40vw, 40rem)`), so `cover` cut away the ceiling, floor and desk.
+- **Height:** from 900px the band is `max(32rem, min(100svh - 7.5rem, 62.5vw))`. It fills the first screen under the header, up to the photo's own ratio. The short-laptop override is removed (the formula covers it), and `object-position` from 900px is now 50% 50%.
+
+  | Screen | Band | Photo height shown |
+  | --- | --- | --- |
+  | 1920 × 1000 | 877px | 74% (was about 57%) |
+  | 1440 × 900 | 777px | 87% |
+  | 1366 × 768 | 645px | 77% |
+
+- **Scrim (desktop and tablet):** the edges are lighter so the room reads, and the focus is tighter and stronger behind the copy.
+  - Tone: 0.60, then 0.48 at 38%, 0.52 at 70% and 0.70 at the foot.
+  - Focus ellipse: 48% × 52%, 0.56 fading to 0.36 at 55%, then clear.
+
+  Phone values are unchanged.
+- **Measured minimum contrast over the photo's pixels:**
+
+  | Text | 1366 | 1440 | 1920 |
+  | --- | --- | --- | --- |
+  | Eyebrow | 5.5:1 | 5.7:1 | 5.8:1 |
+  | h1 | 6.6:1 | 6.8:1 | 7.2:1 |
+  | Lead | 6.2:1 | 6.3:1 | 6.8:1 |
+  | Outline button | 6.9:1 | 6.4:1 | 6.7:1 |
+
+  All are above AA.

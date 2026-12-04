@@ -190,8 +190,50 @@
   text-decoration: none;
 }
 
-.nameLink:hover {
+/* The whole white top zone opens the profile (4 Dec 2026, client: "make
+   sure the profile is clickable"): the name link stretches over it, so the
+   photo, name, facts and chips are one tap target. The photo link sits on
+   top for its own hover zoom; both go to the same profile. The Book button
+   lives in the bottom zone and stays its own target. */
+.top[data-linked] {
+  position: relative;
+  cursor: pointer;
+}
+
+.top[data-linked] .nameLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.top[data-linked] .portrait {
+  z-index: 1;
+}
+
+.nameChevron {
+  display: inline-block;
+  margin-left: 0.2rem;
   color: var(--palette-burgundy, #800020);
+  vertical-align: -0.12em;
+  transition: transform 180ms ease;
+}
+
+.nameLink:hover,
+.top[data-linked]:hover .nameLink {
+  color: var(--palette-burgundy, #800020);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .top[data-linked]:hover .nameChevron {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nameChevron {
+    transition: none;
+  }
 }
 
 /* One body size for every detail line (experience, fee, expertise,

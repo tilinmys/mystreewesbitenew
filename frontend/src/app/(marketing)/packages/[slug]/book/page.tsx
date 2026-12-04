@@ -82,8 +82,8 @@ export default async function PackageBookingPage({ params }: Props) {
             Book <em>{shortName(pkg.name)}</em>
           </h1>
           <p className={s.lead}>
-            Four short steps, about two minutes. We call you to agree the day and time of your first visit, so nothing is
-            fixed until you are happy with it.
+            A few quick questions, one at a time, about a minute. We then call you to agree the day and time of your
+            first visit, so nothing is fixed until you are happy with it.
           </p>
         </div>
       </header>

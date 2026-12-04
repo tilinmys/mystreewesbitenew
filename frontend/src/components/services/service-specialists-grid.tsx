@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Stethoscope } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronRight, Stethoscope } from "lucide-react";
 
 import type { BookingDoctor, NextSlot } from "@/lib/booking";
 import { useLiveAvailabilityById } from "@/lib/use-live-availability";
@@ -74,7 +74,7 @@ export function ServiceSpecialistsGrid({
           return (
             <li key={doctor.id} className={styles.card}>
               {/* Zone 1, white: portrait and who she is. */}
-              <div className={styles.top}>
+              <div className={styles.top} data-linked={entry.profileHref ? "" : undefined}>
                 {entry.profileHref ? (
                   <Link
                     href={entry.profileHref}
@@ -104,8 +104,15 @@ export function ServiceSpecialistsGrid({
                       <Link
                         href={entry.profileHref}
                         className={styles.nameLink}
+                        aria-label={`${doctor.name}, view profile`}
                       >
                         {doctor.name}
+                        <ChevronRight
+                          className={styles.nameChevron}
+                          size={18}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                        />
                       </Link>
                     ) : (
                       doctor.name
