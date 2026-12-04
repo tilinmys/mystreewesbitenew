@@ -17,7 +17,7 @@ from . import __version__
 from .config import Settings, get_settings
 from .db import Base, make_engine, make_session_factory
 from .repositories import Conflict, NotFound, OrderMismatch
-from .routers import admin, public
+from .routers import admin, bookings, public
 from .seed import seed_database
 
 log = logging.getLogger("mystree")
@@ -44,7 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="MyStree content API",
         version=__version__,
-        description="Clinicians, care packages and FAQs for my-stree.com, with an admin API for edits.",
+        description="Clinicians, care packages, FAQs and package booking requests for my-stree.com, with an admin API.",
         lifespan=lifespan,
     )
     app.dependency_overrides[get_settings] = lambda: settings
@@ -53,7 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=settings.cors_origins,
-            allow_methods=["GET", "POST", "PUT", "DELETE"],
+            allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
             allow_headers=["Authorization", "Content-Type"],
         )
 
@@ -75,6 +75,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(public.router)
     app.include_router(admin.router)
+    app.include_router(bookings.public_router)
+    app.include_router(bookings.admin_router)
     return app
 
 

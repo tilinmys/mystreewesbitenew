@@ -88,6 +88,30 @@ Validation (422) mirrors what the site can render: specialties from the
 /doctors filter list, non-empty credentials, slug format, and unknown fields
 rejected, so a dashboard typo fails instead of vanishing.
 
+### Package booking requests
+
+Sent by the website's `/packages/{slug}/book` form, through its own
+`/api/package-bookings` route (the browser never calls this API).
+
+| | |
+| --- | --- |
+| `POST /v1/package-bookings` | `X-Intake-Key: <INTAKE_API_KEY>`. 201 `{reference, status, createdAt}`; 200 for the same `idempotencyKey` again (a double tap stores one row); 422 for an unknown or unpublished package, a past day, a Sunday or a day over 120 days ahead |
+| `GET /v1/admin/package-bookings?status=new&limit=50&before=<id>` | newest first, keyset pages: pass the returned `nextCursor` as `before` |
+| `GET /v1/admin/package-bookings/{reference}` | one request, e.g. `MS-7K2-9QD` |
+| `PATCH /v1/admin/package-bookings/{reference}` | `{"status": "...", "adminNote": "..."}`; status is one of `new`, `contacted`, `confirmed`, `cancelled`, `completed` |
+| `DELETE /v1/admin/package-bookings/{reference}` | erase on request (DPDP) |
+
+Stored per request: who the care is for (name, optional age, the booker's name
+when it is someone else), +91 mobile, optional email, call or WhatsApp,
+preferred day (or any) and time window, visited before, a note of up to 500
+characters, and the exact consent sentence with its timestamp. No medical
+history is asked for. Phone numbers are normalised to `+91XXXXXXXXXX`.
+
+`BOOKING_NOTIFY_WEBHOOK_URL`, if set, receives `{event, reference, packageSlug,
+packageName, preferredDate, preferredTime, contactMethod}` per new request, never names or numbers. Set a
+retention rule (for example delete `completed` and `cancelled` rows after 12 months) in the
+dashboard or a scheduled job; the API does not expire rows on its own.
+
 ### Field names
 
 Each resource uses the website's own type, so the site needs no remapping:
@@ -110,6 +134,7 @@ app/
   schemas.py       request/response validation: the API contract
   repositories.py  every query lives here
   routers/public.py, routers/admin.py
+  routers/bookings.py  package booking intake + admin list/update/delete
   security.py      bearer-token check (constant-time)
   revalidate.py    website refresh after writes
   seed.py          python -m app.seed
@@ -141,5 +166,5 @@ cd frontend && node scripts/export-content-seeds.mjs   # writes ../backend/seeds
   `frontend/src/lib/clinic.ts`, read synchronously by ~50 files and JSON-LD.
 - **Per-user admin accounts:** one shared token today. Put the dashboard's
   own login in front of it, or swap `security.py` for JWT/OIDC.
-- **Appointment requests / patient data:** deliberately not stored here.
-  Storing them would need DPDP 2023 consent, retention and access controls.
+- **Clinical records / patient history:** deliberately not stored here. Only
+  package booking requests are kept, with explicit consent (see above).

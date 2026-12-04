@@ -10,14 +10,14 @@
  *   price card 240px           24rem (384px), straddles the band's foot
  *   title ~30px, 2 lines       52px Fraunces 400
  *   accordion rows 34px        54px, 12px apart
- *   stats 40px / watermark     64px figures over a faint serif "mystree"
+ *   (stats band removed 4 Dec 2026; its "mystree" watermark now sits in
+ *   the closing card, service-closing.module.css .wordmark)
  *
  * Changes from the reference: the hero ground is Uranian Mist, not lilac;
  * the cut-out photograph stands on the price card instead of floating; the
  * price card leads with what is included rather than a struck-out price
  * (MyStree has no "original" price to show); the stats are verifiable
- * package facts, not patient counts or ratings (NMC notice, 06.10.2026);
- * the watermark says "mystree".
+ * package facts, not patient counts or ratings (NMC notice, 06.10.2026).
  */
 
 .page {
@@ -524,71 +524,6 @@
   display: none;
 }
 
-/* ------------------------------------------------------------ why MyStree */
-
-.why {
-  position: relative;
-  overflow: clip;
-  padding: calc(var(--svc-pad-y) * 1.2) var(--pkg-pad-x);
-  background: var(--surface-soft);
-}
-
-/* The reference's oversized serif word, here the clinic's name. Decorative:
-   aria-hidden in the markup, and pale enough to sit under body text. */
-.watermark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  color: color-mix(in oklab, var(--twilight-wine) 6%, var(--surface-soft));
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(8rem, 26vw, 25rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  user-select: none;
-  white-space: nowrap;
-}
-
-.whyInner {
-  position: relative;
-  max-width: var(--pkg-block);
-  margin: 0 auto;
-}
-
-.stats {
-  display: grid;
-  gap: 2rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.stat {
-  display: grid;
-  gap: 0.5rem;
-  max-width: 18rem;
-}
-
-.statFigure {
-  color: var(--twilight-wine);
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(2.75rem, 4.2vw, 4rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums;
-}
-
-.statLabel {
-  margin: 0;
-  color: var(--midnight-chamber);
-  font-size: 1.0625rem;
-  line-height: 1.4;
-}
-
 /* ------------------------------------------------------------ /packages index */
 
 .indexGrid {
@@ -654,10 +589,6 @@
 
   .actions {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .facts div {
@@ -809,4 +740,70 @@
   color: var(--text-dark, #3E1E26);
   font-size: 0.8125rem;
   line-height: 1.48;
+}
+
+/* ------------------------------------------------------------ phone: compact summary card (4 Dec 2026)
+   The card sits above the tabs on phones, so it must read in one glance:
+   tighter padding, a denser tick list, and the two actions side by side
+   (book takes the wider column). 565px tall before, see color.md. */
+
+@media (max-width: 639px) {
+  .priceCard {
+    padding: 1.125rem 1.125rem 1rem;
+    border-radius: var(--m-radius);
+  }
+
+  .cardEyebrow {
+    margin-bottom: 0.375rem;
+  }
+
+  .priceFor {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .covers {
+    gap: 0.375rem;
+    margin-top: 0.875rem;
+    padding-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .covers li {
+    padding-left: 1.125rem;
+  }
+
+  .actions {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .actions :global(.cta-book) {
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .call {
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .terms {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .notices {
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.875rem;
+    font-size: 0.75rem;
+  }
 }

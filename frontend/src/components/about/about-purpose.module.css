@@ -17,7 +17,7 @@
 
 .section.section {
   border-top: 0;
-  padding: clamp(3rem, 2rem + 2.5vw, 4.5rem) var(--svc-pad-x, 1.25rem);
+  padding: clamp(var(--m-section), 2rem + 2.5vw, 4.5rem) var(--svc-pad-x, 1.25rem);
   background: linear-gradient(180deg, #561024 0%, #42091A 100%);
   color: #FFFFFF;
 }

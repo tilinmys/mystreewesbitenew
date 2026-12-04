@@ -4,7 +4,7 @@
   background-color: #FFFFFF;
   color: var(--text-dark, #3E1E26);
   overflow: hidden;
-  padding: clamp(4.5rem, 7vw, 6.5rem) clamp(1.5rem, 4vw, 3rem) clamp(2.25rem, 4vw, 3.25rem);
+  padding: clamp(4.5rem, 7vw, 6.5rem) clamp(var(--m-gutter), 4vw, 3rem) clamp(2.25rem, 4vw, 3.25rem);
 }
 
 .radialAura {

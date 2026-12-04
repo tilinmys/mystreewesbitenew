@@ -162,7 +162,7 @@
 
 @media (max-width: 639px) {
   .section {
-    padding: 1.85rem 0 2.1rem;
+    padding: var(--m-section) 0;
   }
 
   .section .heading {

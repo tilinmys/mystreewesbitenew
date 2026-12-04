@@ -451,11 +451,11 @@
 /* --------------------------------------------------------------- phones */
 @media (max-width: 639px) {
   .introStage {
-    padding: 1.35rem 0 1.65rem;
+    padding: var(--m-section-tight) 0 2rem;
   }
 
   .introInner {
-    padding: 0 16px;
+    padding: 0 var(--m-gutter);
   }
 
   .top {
@@ -469,7 +469,7 @@
 
   .lead {
     margin-top: 8px;
-    font-size: 14.25px;
+    font-size: 15px;
     line-height: 1.52;
   }
 
@@ -479,8 +479,8 @@
   }
 
   .highlightChip {
-    padding: 4px 9px;
-    font-size: 11px;
+    padding: 4px 10px;
+    font-size: 12px;
   }
 
   .art {
@@ -495,7 +495,7 @@
 
   .cardsCurtain {
     margin-top: -14px;
-    padding: 12px 14px 1.85rem;
+    padding: 12px var(--m-gutter) var(--m-section);
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
   }
@@ -519,7 +519,7 @@
 
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 11px;
+    gap: var(--m-gap);
   }
 
   .card {

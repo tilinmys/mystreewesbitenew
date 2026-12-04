@@ -290,7 +290,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: 3.25rem 1.25rem;
+    padding: var(--m-section) var(--m-gutter);
   }
 
   .tableCard {
@@ -321,7 +321,7 @@
  */
 @media (max-width: 768px) {
   .mobileView {
-    gap: 0.5rem;
+    gap: var(--m-gap);
     margin-top: 1.25rem;
   }
 

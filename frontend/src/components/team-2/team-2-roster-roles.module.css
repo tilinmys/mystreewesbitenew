@@ -155,7 +155,7 @@
 
 @media (max-width: 640px) {
   .section {
-    padding: 3rem 1.25rem;
+    padding: var(--m-section) var(--m-gutter);
   }
 
   .grid {

@@ -27,7 +27,7 @@
 
 /* One vertical rhythm for every /about band (spacing audit, 3 Dec 2026). */
 .section {
-  padding: clamp(3rem, 2rem + 2.5vw, 4.5rem) 1.25rem;
+  padding: clamp(var(--m-section), 2rem + 2.5vw, 4.5rem) 1.25rem;
 }
 
 .inner {

@@ -15,7 +15,9 @@ Routers never build queries; swap this module to change storage.
 
 from __future__ import annotations
 
+import secrets
 from collections.abc import Iterable, Sequence
+from datetime import datetime, timezone
 from typing import Any, Generic, TypeVar
 
 from sqlalchemy import func, select
@@ -205,3 +207,86 @@ class FaqTopicRepo(_Repo[models.FaqTopic]):
         self.session.flush()
         self.session.refresh(row)
         return row, created
+
+
+# ----------------------------------------------------------- package bookings
+
+# Crockford base32 without I, L, O, U: nothing a caller can misread aloud.
+_REF_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+
+
+def _new_reference() -> str:
+    code = "".join(secrets.choice(_REF_ALPHABET) for _ in range(6))
+    return f"MS-{code[:3]}-{code[3:]}"
+
+
+class BookingRepo:
+    """Package booking requests. Every lookup uses a unique index: O(1)/O(log n)."""
+
+    def __init__(self, session: Session) -> None:
+        self.session = session
+
+    def by_reference(self, reference: str) -> models.PackageBooking:
+        row = self.session.scalar(
+            select(models.PackageBooking).where(models.PackageBooking.reference == reference.upper())
+        )
+        if row is None:
+            raise NotFound(reference)
+        return row
+
+    def create(
+        self, data: schemas.PackageBookingCreate, package_name: str
+    ) -> tuple[models.PackageBooking, bool]:
+        """Insert a request. Returns (row, created); a repeated idempotency key
+        returns the first row instead of a duplicate."""
+        existing = self.session.scalar(
+            select(models.PackageBooking).where(
+                models.PackageBooking.idempotency_key == data.idempotency_key
+            )
+        )
+        if existing is not None:
+            return existing, False
+
+        # 32^6 (about a billion) codes: the loop almost never runs twice.
+        reference = _new_reference()
+        while self.session.scalar(
+            select(models.PackageBooking.id).where(models.PackageBooking.reference == reference)
+        ):
+            reference = _new_reference()
+
+        fields = data.model_dump(exclude={"consent"})
+        row = models.PackageBooking(
+            **fields,
+            reference=reference,
+            package_name=package_name,
+            consented_at=datetime.now(timezone.utc),
+        )
+        self.session.add(row)
+        self.session.flush()
+        self.session.refresh(row)
+        return row, True
+
+    def page(self, *, status: str | None, limit: int, before: int | None) -> tuple[list[models.PackageBooking], int | None]:
+        """Newest first, keyset-paginated by id: O(limit) per page at any depth
+        (no OFFSET scan)."""
+        query = select(models.PackageBooking).order_by(models.PackageBooking.id.desc()).limit(limit + 1)
+        if status:
+            query = query.where(models.PackageBooking.status == status)
+        if before is not None:
+            query = query.where(models.PackageBooking.id < before)
+        rows = list(self.session.scalars(query))
+        has_more = len(rows) > limit
+        rows = rows[:limit]
+        return rows, (rows[-1].id if has_more and rows else None)
+
+    def update(self, reference: str, data: schemas.PackageBookingUpdate) -> models.PackageBooking:
+        row = self.by_reference(reference)
+        for field, value in data.model_dump(exclude_unset=True).items():
+            setattr(row, field, value)
+        self.session.flush()
+        self.session.refresh(row)
+        return row
+
+    def delete(self, reference: str) -> None:
+        self.session.delete(self.by_reference(reference))
+        self.session.flush()

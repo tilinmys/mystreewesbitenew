@@ -18,7 +18,8 @@ const TILE_EASE = [0.22, 1, 0.36, 1] as const;
  *           and a single primary MyStree Burgundy pill CTA linking to /doctors.
  *   Right — 3-over-2 staggered rounded-square portrait mosaic of MyStree's
  *           multidisciplinary clinicians (editorial monochrome over 5 curated
- *           MyStree tonal tiles, warming gently on hover/focus).
+ *           MyStree tonal tiles, warming gently on hover/focus). Five tiles
+ *           only; Jigyasa Thakur is the 5th (client request, 4 Dec 2026).
  */
 
 type FeaturedMember = {
@@ -62,10 +63,10 @@ const BOTTOM_ROW: readonly FeaturedMember[] = [
     tone: "taupe",
   },
   {
-    slug: "dr-raksha-m",
-    name: "Dr. Raksha M",
-    role: "Obstetrics & Gynaecology",
-    src: "/images/specialists/dr-raksha-m-cutout.webp",
+    slug: "jigyasa-thakur",
+    name: "Ms. Jigyasa Thakur",
+    role: "Consultant Psychologist",
+    src: "/images/specialists/jigyasa-thakur-cutout.webp",
     tone: "garnet",
   },
 ];

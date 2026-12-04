@@ -44,6 +44,17 @@ class Settings(BaseSettings):
     seed_on_startup: bool = True
     seeds_dir: Path = BACKEND_DIR / "seeds"
 
+    # Shared key the website's server sends as X-Intake-Key when it forwards a
+    # booking request. Set it on both sides so only the website can submit.
+    # Empty = the booking endpoint accepts requests without a key.
+    intake_api_key: str = ""
+
+    # Optional: POSTed a small JSON event for each new booking request (a
+    # Slack/Zapier/email relay, or the admin dashboard). It carries the
+    # reference, package and preferred day, never names or phone numbers;
+    # staff open the request in the dashboard for those.
+    booking_notify_webhook_url: str = ""
+
     # Seconds the public GET responses may be cached by browsers and CDNs.
     public_cache_seconds: int = 60
 

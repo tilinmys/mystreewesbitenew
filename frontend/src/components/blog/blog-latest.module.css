@@ -10,7 +10,7 @@
   width: 100%;
   background-color: #FFFFFF;
   color: var(--text-dark, #3E1E26);
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem) clamp(5rem, 9vw, 8rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(var(--m-gutter), 4vw, 3rem) clamp(5rem, 9vw, 8rem);
 }
 
 .container {
@@ -289,9 +289,9 @@
 /* ====================================================================
    Mobile Responsiveness & Touch Target Enhancements
    ==================================================================== */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .section {
-    padding: 2rem 1rem 4rem;
+    padding: var(--m-section-tight) var(--m-gutter) var(--m-section);
   }
 
   .title {
@@ -334,22 +334,75 @@
     font-size: var(--type-label);
   }
 
+  /* Phone list cards (4 Dec 2026): a stacked portrait card was ~430px per
+     article, so ten articles meant a very long scroll. On phones each card
+     becomes an editorial row: a square photo on the left, category, title
+     (three lines at most) and a one-line byline on the right. The updated
+     date stays on the article page itself. */
+  .articlesGrid {
+    gap: var(--m-gap);
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: stretch;
+    border-radius: var(--m-radius);
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
   .cardVisualArea {
-    padding: 1.15rem 1.15rem 0;
+    padding: 0.625rem 0 0.625rem 0.625rem;
   }
 
   .rectFrame {
-    height: 185px;
-    border-radius: 10px;
+    height: 100%;
+    min-height: 6.5rem;
+    border-radius: 0.625rem;
+    box-shadow: none;
   }
 
   .cardBody {
-    padding: 1.15rem;
-    min-height: 220px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.75rem 0.875rem 0.75rem 0.875rem;
+  }
+
+  .categoryTag {
+    margin-bottom: 0.3rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
   }
 
   .cardTitle {
-    font-size: var(--type-title-xs);
-    margin-bottom: 1rem;
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .cardLedger {
+    padding-top: 0.5rem;
+    gap: 0;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+
+  .cardLedger span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cardLedger span:nth-child(3) {
+    display: none;
   }
 }

@@ -89,7 +89,7 @@
   width: 100%;
   max-width: 82rem;
   margin: 0 auto;
-  padding: clamp(48px, 7svh, 84px) clamp(1rem, 3vw, 2.5rem) clamp(52px, 7.5svh, 88px);
+  padding: clamp(48px, 7svh, 84px) clamp(var(--m-gutter), 3vw, 2.5rem) clamp(52px, 7.5svh, 88px);
 }
 
 .copyCol {

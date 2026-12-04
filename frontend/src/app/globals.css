@@ -156,12 +156,33 @@
   --svc-on-wine-soft: #FFF2F5;
   --svc-on-wine-meta: #FADCE3;
 
+  /* Phone rhythm (4 Dec 2026) — ONE spacing system for every page below
+     640px, on a 4/8-point grid. Components use these in their phone rules
+     instead of their own numbers. See color.md, "Phone grid and rhythm".
+       gutter        20px  side margin of every section's content
+       section       56px  top and bottom of a standard section
+       section-tight 40px  a section continuing the same ground as the last
+       head-gap      24px  heading block to the section's content
+       gap           12px  between cards / tiles in a list or grid
+       gap-lg        20px  between large stacked cards that carry images
+       radius        14px  cards and image tiles */
+  --m-gutter: 1.25rem;
+  --m-section: 3.5rem;
+  --m-section-tight: 2.5rem;
+  --m-head-gap: 1.5rem;
+  --m-gap: 0.75rem;
+  --m-gap-lg: 1.25rem;
+  --m-radius: 0.875rem;
+  /* Page gutter used by home sections (was referenced but never defined,
+     so those sections had no side margin): 20px on phones, growing to 48px. */
+  --gutter: clamp(var(--m-gutter), 4vw, 3rem);
+
   /* Service page rhythm — one spacing system for every /services/* section,
-     on an 8-point grid. Phone values here; tablet and desktop below.
-     See color.md, "Service page rhythm". */
-  --svc-pad-y: 3.5rem; /* standard section, top and bottom: 56px */
+     on an 8-point grid. Phone values here (the phone rhythm above); tablet
+     and desktop below. See color.md, "Service page rhythm". */
+  --svc-pad-y: var(--m-section); /* standard section, top and bottom: 56px */
   --svc-pad-y-statement: 4rem; /* short statement sections: 64px */
-  --svc-pad-x: 1.25rem;
+  --svc-pad-x: var(--m-gutter);
   --svc-gap-lead: 1rem; /* heading to its intro line: 16px */
   --svc-gap-content: 2rem; /* heading block to the section's content: 32px */
   --svc-body: 1rem; /* running text: 16px, the phone reading minimum */

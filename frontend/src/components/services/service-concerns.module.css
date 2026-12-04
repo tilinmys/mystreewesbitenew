@@ -11,7 +11,9 @@
  *            white booking pill with Oxblood ink
  *
  * Height animations use the grid-template-rows 0fr -> 1fr technique, so the
- * content never leaves the DOM.
+ * content never leaves the DOM. Only the OPEN card's detail animates its
+ * height; sibling cards never change size (stable accordion, 4 Dec 2026),
+ * so nothing above the tapped card moves while the page is scrolled.
  */
 
 .section {
@@ -69,8 +71,6 @@
 
 .card {
   position: relative;
-  display: grid;
-  grid-template-rows: 1fr;
   overflow: hidden;
   overflow: clip;
   border-radius: 0.875rem;
@@ -79,11 +79,9 @@
   isolation: isolate;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition:
-    grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 320ms ease,
-    margin-top 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms ease;
+  /* Off-screen cards skip paint work while the page scrolls. */
+  contain: layout paint;
+  transition: opacity 280ms ease;
 }
 
 .card + .card {
@@ -118,21 +116,40 @@
   opacity: 1;
 }
 
-.card:not(.open):hover::before,
-.card:not(.open):focus-within::before {
+/* Warm on real hover only: on touch, :hover sticks after a tap and the
+   card would stay lit. Keyboard focus warms it on every device. */
+@media (hover: hover) and (pointer: fine) {
+  .card:not(.open):hover::before {
+    opacity: 1;
+  }
+}
+
+.card:not(.open):has(.toggle:focus-visible)::before {
   opacity: 1;
 }
 
-/* The two cards that fold away while one is open. */
-.folded {
-  grid-template-rows: 0fr;
-  opacity: 0;
-  pointer-events: none;
+/* While one card is open the others stay in place, quieter, one tap away. */
+.cards[data-has-open] .card:not(.open) {
+  opacity: 0.72;
 }
 
-.card + .folded,
-.folded + .card {
-  margin-top: 0;
+@media (hover: hover) and (pointer: fine) {
+  .cards[data-has-open] .card:not(.open):hover {
+    opacity: 1;
+  }
+}
+
+.cards[data-has-open] .card:not(.open):has(.toggle:focus-visible) {
+  opacity: 1;
+}
+
+/* A card closed by switching, or from its foot, shuts in one frame: its
+   height change happens above or around what the reader is looking at, and
+   the scroll is corrected in that same frame (service-concerns-view.tsx). */
+.snap .detail,
+.snap .layer,
+.snap .item {
+  transition: none;
 }
 
 .clip {
@@ -200,6 +217,8 @@
   border-radius: 0.875rem;
   background: transparent;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* Open: the "x" leaves the corner and becomes sticky, so it stays in view
@@ -235,8 +254,10 @@
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card:not(.open) .toggle:hover .icon {
-  transform: rotate(90deg);
+@media (hover: hover) and (pointer: fine) {
+  .card:not(.open) .toggle:hover .icon {
+    transform: rotate(90deg);
+  }
 }
 
 /* "+" turns into "x". */
@@ -258,7 +279,7 @@
 .detail {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .open .detail {
@@ -564,12 +585,16 @@
   line-height: 1;
   letter-spacing: 0.01em;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: color 180ms ease, background-color 180ms ease;
 }
 
-.closeFoot:hover {
-  background: rgb(255 255 255 / 0.06);
-  color: #FFFFFF;
+@media (hover: hover) and (pointer: fine) {
+  .closeFoot:hover {
+    background: rgb(255 255 255 / 0.06);
+    color: #FFFFFF;
+  }
 }
 
 .closeFoot:focus-visible {
@@ -695,6 +720,10 @@
   .actions {
     margin-top: 1rem;
   }
+
+  .detail {
+    transition-duration: 380ms;
+  }
 }
 
 /* Small phones: the tray runs a little tighter, the booking pill full width. */
@@ -714,8 +743,16 @@
 @media (min-width: 1024px) {
   .inner {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: center;
+    align-items: start;
     gap: clamp(2.5rem, 6vw, 6rem);
+  }
+
+  /* The heading stays beside the cards while a long card is read, instead
+     of re-centring (and drifting) as the list grows. */
+  .intro {
+    position: sticky;
+    top: 7.5rem;
+    padding-top: 0.5rem;
   }
 
   .body {
@@ -760,7 +797,12 @@
     transform: none;
   }
 
+  .icon,
   .card:not(.open) .toggle:hover .icon {
     transform: none;
+  }
+
+  .open .icon {
+    transform: rotate(45deg);
   }
 }

@@ -11,10 +11,10 @@ on, and validated against `schemas.CarePackageContent` on every write.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import JSON, Boolean, Date, DateTime, ForeignKey, Index, Integer, String, Text, func
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -95,3 +95,53 @@ class FaqEntry(Base):
     answer: Mapped[str] = mapped_column(Text, nullable=False)
 
     topic: Mapped[FaqTopic] = relationship(back_populates="entries")
+
+
+class PackageBooking(Base):
+    """A booking request for a care package, sent from the website.
+
+    Personal data (DPDP 2023): only what the care team needs to call and
+    book the first visit. No clinical history is collected. `consent_text`
+    and `consented_at` record what the person agreed to; DELETE on the admin
+    API erases a request on demand.
+    """
+
+    __tablename__ = "package_bookings"
+    __table_args__ = (Index("ix_package_bookings_status_created", "status", "created_at"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    reference: Mapped[str] = mapped_column(String(16), unique=True, nullable=False)
+    # Sent by the browser once per form; a double-submit returns the same row.
+    idempotency_key: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+
+    # A snapshot of the name: the booking stays readable if the package is
+    # renamed or removed later, so no foreign key.
+    package_slug: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
+    package_name: Mapped[str] = mapped_column(Text, nullable=False)
+
+    booking_for: Mapped[str] = mapped_column(String(16), nullable=False)  # self | someone_else
+    patient_name: Mapped[str] = mapped_column(Text, nullable=False)
+    patient_age: Mapped[int | None] = mapped_column(Integer)
+    contact_name: Mapped[str | None] = mapped_column(Text)  # when booking for someone else
+    phone: Mapped[str] = mapped_column(String(16), nullable=False, index=True)  # +91XXXXXXXXXX
+    email: Mapped[str | None] = mapped_column(Text)
+    contact_method: Mapped[str] = mapped_column(String(16), nullable=False)  # call | whatsapp
+
+    preferred_date: Mapped[date | None] = mapped_column(Date)  # None = flexible
+    preferred_time: Mapped[str] = mapped_column(String(16), nullable=False)  # morning | afternoon | evening | any
+    visited_before: Mapped[bool | None] = mapped_column(Boolean)
+    notes: Mapped[str | None] = mapped_column(Text)
+
+    consent_text: Mapped[str] = mapped_column(Text, nullable=False)
+    consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+    status: Mapped[str] = mapped_column(String(16), default="new", nullable=False)
+    admin_note: Mapped[str | None] = mapped_column(Text)
+    source: Mapped[str] = mapped_column(String(32), default="website", nullable=False)
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )

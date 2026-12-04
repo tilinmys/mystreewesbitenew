@@ -49,6 +49,41 @@ CREATE TABLE IF NOT EXISTS faq_topics (
 
 CREATE INDEX IF NOT EXISTS ix_faq_topics_sort_order ON faq_topics (sort_order);
 
+CREATE TABLE IF NOT EXISTS package_bookings (
+	id SERIAL NOT NULL, 
+	reference VARCHAR(16) NOT NULL, 
+	idempotency_key VARCHAR(64) NOT NULL, 
+	package_slug VARCHAR(120) NOT NULL, 
+	package_name TEXT NOT NULL, 
+	booking_for VARCHAR(16) NOT NULL, 
+	patient_name TEXT NOT NULL, 
+	patient_age INTEGER, 
+	contact_name TEXT, 
+	phone VARCHAR(16) NOT NULL, 
+	email TEXT, 
+	contact_method VARCHAR(16) NOT NULL, 
+	preferred_date DATE, 
+	preferred_time VARCHAR(16) NOT NULL, 
+	visited_before BOOLEAN, 
+	notes TEXT, 
+	consent_text TEXT NOT NULL, 
+	consented_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	status VARCHAR(16) NOT NULL, 
+	admin_note TEXT, 
+	source VARCHAR(32) NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, 
+	updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (reference), 
+	UNIQUE (idempotency_key)
+);
+
+CREATE INDEX IF NOT EXISTS ix_package_bookings_package_slug ON package_bookings (package_slug);
+
+CREATE INDEX IF NOT EXISTS ix_package_bookings_phone ON package_bookings (phone);
+
+CREATE INDEX IF NOT EXISTS ix_package_bookings_status_created ON package_bookings (status, created_at);
+
 CREATE TABLE IF NOT EXISTS faq_entries (
 	id SERIAL NOT NULL, 
 	topic_id VARCHAR(64) NOT NULL, 

@@ -254,7 +254,7 @@
 
 @media (max-width: 639px) {
   .section {
-    padding: 1.75rem 0 2rem;
+    padding: var(--m-section) 0;
   }
 
   .inner {

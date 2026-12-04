@@ -32,7 +32,8 @@ import { CLINIC_ID, clinicNode, faqNode } from "@/lib/service-schema";
  *   - a visible "updated" date mirrored in dateModified
  */
 
-const BOOK_HREF = "/book";
+/** Each package books through its own request form (4 Dec 2026). */
+const bookHref = (slug: string) => `/packages/${slug}/book`;
 
 /* Packages come from the content API when CONTENT_API_URL is set (see
    lib/packages-repository.ts). Known slugs are prerendered; one added in the
@@ -292,7 +293,7 @@ export default async function PackagePage({ params }: Props) {
                 ))}
               </ul>
               <div className={s.actions}>
-                <Link href={BOOK_HREF} className="cta-book">
+                <Link href={bookHref(pkg.slug)} className="cta-book">
                   Book this package
                 </Link>
                 <a href={`tel:${clinic.telephone}`} className={s.call} aria-label={`Call the clinic on ${clinic.telephoneDisplay}`}>
@@ -346,25 +347,6 @@ export default async function PackagePage({ params }: Props) {
         </div>
       </section>
 
-      <section className={s.why} aria-labelledby="pkg-why">
-        <span className={s.watermark} aria-hidden="true">
-          mystree
-        </span>
-        <div className={s.whyInner}>
-          <h2 id="pkg-why" className={s.h2}>
-            {pkg.whyHeading}
-          </h2>
-          <ul className={s.stats}>
-            {pkg.stats.map((stat) => (
-              <li key={stat.label} className={s.stat}>
-                <span className={s.statFigure}>{stat.figure}</span>
-                <p className={s.statLabel}>{stat.label}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <ServiceFaq
         headingId="pkg-faq-heading"
         heading={pkg.faqHeading}
@@ -375,8 +357,9 @@ export default async function PackagePage({ params }: Props) {
       <ServiceClosing
         headingId="pkg-closing-heading"
         heading={pkg.closing}
-        primary={{ label: "Book this package", href: BOOK_HREF }}
+        primary={{ label: "Book this package", href: bookHref(pkg.slug) }}
         secondary={{ label: "Meet our doctors", href: "/doctors" }}
+        wordmark
       />
     </main>
   );

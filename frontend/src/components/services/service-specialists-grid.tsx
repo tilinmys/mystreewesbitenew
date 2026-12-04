@@ -111,21 +111,27 @@ export function ServiceSpecialistsGrid({
                       doctor.name
                     )}
                   </h3>
-                  {doctor.experienceYears ? (
-                    <p className={styles.experience}>
-                      {doctor.experienceYears} of experience
-                    </p>
-                  ) : null}
-                  <p className={styles.fee}>
-                    <span className={styles.label}>Consultation</span>{" "}
-                    {/* No fees on the site (user instruction, 4 Dec 2026): the
-                      booking page shows the fee before a patient confirms. */}
-                    <strong className={styles.feeValue}>
-                      {doctor.durationMinutes} mins
-                    </strong>
+                  {/* Experience and visit length: two lines on wider cards,
+                      one compact line on phones ("23 years · 15 mins consult"). */}
+                  <p className={styles.facts}>
+                    {doctor.experienceYears ? (
+                      <span className={styles.experience}>
+                        {doctor.experienceYears}
+                        <span className={styles.wideOnly}> of experience</span>
+                      </span>
+                    ) : null}
+                    <span className={styles.fee}>
+                      <span className={`${styles.label} ${styles.wideOnly}`}>Consultation </span>
+                      {/* No fees on the site (user instruction, 4 Dec 2026): the
+                        booking page shows the fee before a patient confirms. */}
+                      <strong className={styles.feeValue}>
+                        {doctor.durationMinutes} mins
+                      </strong>
+                      <span className={styles.phoneOnly}> consult</span>
+                    </span>
                   </p>
                   {entry.focus.length ? (
-                    <div className={styles.row}>
+                    <div className={`${styles.row} ${styles.expertise}`}>
                       <span className={styles.label}>Expertise:</span>
                       <ul className={styles.chips}>
                         {entry.focus.map((area) => (
@@ -137,7 +143,7 @@ export function ServiceSpecialistsGrid({
                     </div>
                   ) : null}
                   {doctor.languages.length ? (
-                    <p className={styles.row}>
+                    <p className={`${styles.row} ${styles.speaks}`}>
                       <span className={styles.label}>Speaks:</span>
                       <span className={styles.languages}>
                         {doctor.languages.join(", ")}

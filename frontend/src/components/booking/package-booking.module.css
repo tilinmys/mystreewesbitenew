@@ -1,0 +1,1222 @@
+/* ====================================================================
+   Package booking request (/packages/[slug]/book), 4 Dec 2026.
+
+   The package page's family, not a new look: Warm Alabaster header band,
+   Whisper body, white cards with Component borders, the package page's
+   H1 size, burgundy accents, the one .cta-book. Type is the site's three
+   families only, varied by weight: headings in Fraunces 400 (like the home
+   hero), body and controls in Plus Jakarta Sans 400 to 600, labels and
+   numerals in JetBrains Mono 500. The global `main h2` size is scaled down
+   here with !important for the form's step titles.
+
+   Layout: form (left) and a sticky aside (right) from 1024px. Below that
+   the aside unwraps (display: contents) so the package card sits ABOVE the
+   form and "What happens next" BELOW it, which is where each is needed.
+   ==================================================================== */
+
+.page {
+  --bk-border: var(--border-component);
+  --bk-line: var(--hairline);
+  --bk-focus: color-mix(in oklab, var(--twilight-wine) 22%, transparent);
+  --bk-selected: var(--surface-accent-tint);
+  --bk-radius: 0.75rem;
+
+  min-height: 100vh;
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+  background: var(--surface-whisper);
+  color: var(--text-dark);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- header */
+
+.head {
+  border-bottom: 1px solid var(--bk-line);
+  background: var(--uranian-mist);
+}
+
+.headInner,
+.layout {
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.headInner {
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: var(--accent-cadet);
+}
+
+.crumbs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--bk-border);
+  text-underline-offset: 0.2em;
+}
+
+.crumbs a:hover {
+  color: var(--twilight-wine);
+  text-decoration-color: currentColor;
+}
+
+.eyebrow,
+.cardEyebrow,
+.endingEyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--twilight-wine);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--type-metadata-tag);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 16em;
+  margin: 0 0 1rem;
+  color: var(--midnight-chamber);
+  font-size: clamp(2.25rem, 3.4vw, 3.25rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.title em {
+  color: var(--twilight-wine);
+  font-style: italic;
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-editorial-lead);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------- layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "summary"
+    "form"
+    "next";
+  gap: 1.25rem;
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.form,
+.ending {
+  grid-area: form;
+}
+
+.aside {
+  display: contents;
+}
+
+.summary {
+  grid-area: summary;
+}
+
+.next {
+  grid-area: next;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 21.5rem;
+    grid-template-areas: "form aside";
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .aside {
+    grid-area: aside;
+    display: grid;
+    gap: 1rem;
+    position: sticky;
+    top: 6.5rem;
+  }
+
+  /* Inside the aside the phone grid areas no longer exist; named areas
+     that do not match would add implicit tracks and overlap the cards. */
+  .summary,
+  .next {
+    grid-area: auto;
+  }
+}
+
+/* -------------------------------------------------------- the form card */
+
+.form,
+.ending,
+.summary,
+.next {
+  border: 1px solid var(--bk-border);
+  border-radius: 1rem;
+  background: var(--pure-white);
+  box-shadow:
+    0 1px 2px rgb(var(--shadow-color) / 4%),
+    0 12px 28px -18px rgb(var(--shadow-color) / 10%);
+}
+
+.form {
+  padding: 0 clamp(1.25rem, 3.5vw, 2.5rem);
+}
+
+.section {
+  padding-block: clamp(1.75rem, 3.5vw, 2.25rem);
+}
+
+.section + .section {
+  border-top: 1px solid var(--bk-line);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  color: var(--midnight-chamber);
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: var(--type-title-sm) !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.sectionNumber {
+  flex: none;
+  color: var(--twilight-wine);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--type-label);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.sectionHint {
+  margin: -0.75rem 0 1.25rem;
+  color: var(--text-muted);
+  font-size: var(--type-body);
+  line-height: 1.55;
+}
+
+.fieldset {
+  min-width: 0;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset:last-child {
+  margin-bottom: 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  color: var(--text-dark);
+  font-size: var(--type-ui);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field > .label {
+  margin-bottom: 0;
+}
+
+.optional {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.hint {
+  margin: 0 0 0.25rem;
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.fieldset > .hint {
+  margin-top: -0.2rem;
+  margin-bottom: 0.75rem;
+}
+
+/* --------------------------------------------------------------- inputs */
+
+.input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--bk-border);
+  border-radius: var(--bk-radius);
+  background: var(--pure-white);
+  color: var(--text-dark);
+  font: inherit;
+  font-size: var(--type-body-lg); /* 16px: no iOS zoom on focus */
+  line-height: 1.4;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--accent-cadet);
+}
+
+.input:hover {
+  border-color: var(--accent-cadet);
+}
+
+.input:focus {
+  border-color: var(--twilight-wine);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--bk-focus);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--palette-crimson);
+}
+
+.textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+.nameRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  gap: 0.875rem;
+  /* Rows hug their content, so an error under one field never pushes the
+     neighbouring input out of line. */
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+.nameRow .field {
+  margin-bottom: 1.25rem;
+}
+
+/* Label, input and error share row tracks across both fields, so a label that
+   wraps on a phone ("Age (optional)") keeps the two inputs on one line. */
+@supports (grid-template-rows: subgrid) {
+  .nameRow {
+    grid-template-rows: auto auto auto;
+    row-gap: 0;
+  }
+
+  .nameRow .field {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0.4rem;
+    align-items: end;
+  }
+
+  .nameRow .field > :not(.label) {
+    align-self: start;
+  }
+}
+
+.phoneWrap {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--bk-radius);
+}
+
+.prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.85rem;
+  border: 1px solid var(--bk-border);
+  border-right: 0;
+  border-radius: var(--bk-radius) 0 0 var(--bk-radius);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-size: var(--type-body-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.phoneInput {
+  border-radius: 0 var(--bk-radius) var(--bk-radius) 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.counter {
+  margin: 0.1rem 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-label);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter[data-over] {
+  color: var(--palette-crimson);
+  font-weight: 600;
+}
+
+.error {
+  margin: 0.15rem 0 0;
+  color: var(--palette-crimson);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------- choices drawn on radios */
+
+/* The real input stays in the tree (keyboard arrows, screen readers) and
+   is drawn invisible over its label; state comes from :has(). */
+.segment input,
+.pill input,
+.choiceCard input,
+.day input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--surface-well);
+}
+
+.segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: var(--type-ui);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.segment:has(input:checked) {
+  background: var(--pure-white);
+  color: var(--midnight-chamber);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(var(--shadow-color) / 14%);
+}
+
+.inlineChoice {
+  margin-top: 0.25rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--bk-border);
+  border-radius: 999px;
+  background: var(--pure-white);
+  color: var(--text-dark);
+  font-size: var(--type-ui);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pill:hover,
+.choiceCard:hover,
+.day:hover {
+  border-color: var(--accent-cadet);
+}
+
+.pill:has(input:checked) {
+  border-color: var(--twilight-wine);
+  background: var(--bk-selected);
+  color: var(--midnight-chamber);
+  font-weight: 600;
+}
+
+.cards2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.625rem;
+  border-radius: var(--bk-radius);
+}
+
+.days[data-invalid] .day,
+.times[data-invalid] .choiceCard {
+  border-color: color-mix(in oklab, var(--palette-crimson) 55%, var(--bk-border));
+}
+
+.choiceCard {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  min-height: 4.25rem;
+  padding: 0.85rem 1rem 0.85rem 2.6rem;
+  border: 1px solid var(--bk-border);
+  border-radius: var(--bk-radius);
+  background: var(--pure-white);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Radio mark, drawn: ring at rest, ring with a wine dot when chosen. */
+.choiceCard::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  left: 0.95rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1.5px solid var(--accent-cadet);
+  border-radius: 50%;
+  background: var(--pure-white);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.choiceCard:has(input:checked) {
+  border-color: var(--twilight-wine);
+  background: var(--bk-selected);
+  box-shadow: inset 0 0 0 1px var(--twilight-wine);
+}
+
+.choiceCard:has(input:checked)::before {
+  border-color: var(--twilight-wine);
+  box-shadow: inset 0 0 0 3.5px var(--pure-white);
+  background: var(--twilight-wine);
+}
+
+.choiceTitle {
+  color: var(--text-dark);
+  font-size: var(--type-ui);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.choiceSub {
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+/* Days: a calendar strip. Chosen day fills Oxblood, the one strong fill in
+   the form, because the day is what the person scans for. */
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+  gap: 0.5rem;
+}
+
+.day,
+.dayPlaceholder {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.1rem;
+  min-height: 5rem;
+  padding: 0.55rem 0.25rem;
+  border: 1px solid var(--bk-border);
+  border-radius: var(--bk-radius);
+  background: var(--pure-white);
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.dayPlaceholder {
+  border-style: dashed;
+  background: var(--surface-soft);
+}
+
+.dayWeek {
+  color: var(--text-muted);
+  font-family: var(--font-mono), monospace;
+  font-weight: 500;
+  font-size: var(--type-metadata-tag);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dayNum {
+  color: var(--midnight-chamber);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: var(--type-title-sm);
+  font-weight: 400;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
+}
+
+.dayMonth {
+  color: var(--text-muted);
+  font-size: var(--type-label);
+}
+
+/* Month shows on the first day and wherever it changes; elsewhere it is
+   kept for alignment but quiet. */
+.dayMonth[data-quiet] {
+  visibility: hidden;
+}
+
+.day:has(input:checked) {
+  border-color: var(--midnight-chamber);
+  background: var(--midnight-chamber);
+}
+
+.day:has(input:checked) .dayWeek,
+.day:has(input:checked) .dayNum,
+.day:has(input:checked) .dayMonth {
+  color: var(--pure-white);
+  visibility: visible;
+}
+
+.dayAny {
+  background: var(--surface-soft);
+}
+
+.dayAnyText {
+  color: var(--text-dark);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.dayAny:has(input:checked) .dayAnyText {
+  color: var(--pure-white);
+}
+
+/* Keyboard focus on any drawn choice: the same ring as inputs. */
+.segment:has(input:focus-visible),
+.pill:has(input:focus-visible),
+.choiceCard:has(input:focus-visible),
+.day:has(input:focus-visible) {
+  outline: 2px solid var(--twilight-wine);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------- notices and consent */
+
+.notice {
+  margin: -0.25rem 0 1.25rem;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--twilight-wine);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--bk-selected);
+  color: var(--text-dark);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  align-items: start;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--bk-line);
+  border-radius: var(--bk-radius);
+  background: var(--surface-soft);
+}
+
+.consent[data-invalid] {
+  border-color: var(--palette-crimson);
+}
+
+.consent input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--twilight-wine);
+  cursor: pointer;
+}
+
+.consent label {
+  color: var(--text-dark);
+  font-size: var(--type-caption);
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.consent a {
+  color: var(--twilight-wine);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.consent .error {
+  grid-column: 2;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------- submit */
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: 0 calc(-1 * clamp(1.25rem, 3.5vw, 2.5rem));
+  padding: 1.25rem clamp(1.25rem, 3.5vw, 2.5rem) 1.5rem;
+  border-top: 1px solid var(--bk-line);
+  border-radius: 0 0 1rem 1rem;
+  background: var(--surface-soft);
+}
+
+.submit[disabled] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.submitNote {
+  flex: 1 1 14rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------- error summary */
+
+.errorSummary {
+  margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--palette-crimson);
+  border-left-width: 4px;
+  border-radius: var(--bk-radius);
+  background: var(--pure-white);
+}
+
+.errorSummary:focus {
+  outline: 2px solid var(--twilight-wine);
+  outline-offset: 2px;
+}
+
+.errorSummaryTitle {
+  margin: 0;
+  color: var(--midnight-chamber);
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+.errorSummary ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.errorSummary li {
+  margin-top: 0.25rem;
+  font-size: var(--type-caption);
+}
+
+.errorSummary a {
+  color: var(--palette-crimson);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ------------------------------------------------------------ the aside */
+
+.summary,
+.next {
+  padding: 1.375rem 1.375rem 1.25rem;
+}
+
+.summary {
+  border-top: 3px solid var(--twilight-wine);
+}
+
+.summaryName {
+  margin: 0 0 0.35rem;
+  color: var(--midnight-chamber);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: var(--type-title-sm);
+  font-weight: 400;
+  line-height: 1.25;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.summaryFor {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+
+.included {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.included li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--text-dark);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+/* A drawn tick, not an icon font. */
+.included li::before {
+  content: "";
+  position: absolute;
+  top: 0.32em;
+  left: 0.15rem;
+  width: 0.35rem;
+  height: 0.65rem;
+  border: solid var(--twilight-wine);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.summaryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--bk-line);
+}
+
+.quietLink,
+.textLink {
+  color: var(--twilight-wine);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--twilight-wine) 35%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+.quietLink:hover,
+.textLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.switcher summary {
+  color: var(--twilight-wine);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.switcher summary::-webkit-details-marker {
+  display: none;
+}
+
+.switcher summary::after {
+  content: " ▾";
+  font-size: 0.8em;
+}
+
+.switcher[open] summary::after {
+  content: " ▴";
+}
+
+.switcher ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.switcher a {
+  display: block;
+  padding: 0.45rem 0;
+  color: var(--text-dark);
+  font-size: var(--type-caption);
+  text-decoration: none;
+}
+
+.switcher a:hover {
+  color: var(--twilight-wine);
+  text-decoration: underline;
+}
+
+.nextTitle {
+  margin: 0 0 1rem;
+  color: var(--midnight-chamber);
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: var(--type-title-xs) !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Numbered by a thin wine rail, not by badges. */
+.nextSteps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.nextSteps li {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0 0 1rem 2.1rem;
+  counter-increment: step;
+}
+
+.nextSteps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: 0.1rem;
+  left: 0;
+  color: var(--twilight-wine);
+  font-family: var(--font-mono), monospace;
+  font-weight: 500;
+  font-size: var(--type-metadata-tag);
+  letter-spacing: 0.1em;
+}
+
+.nextSteps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.4rem;
+  bottom: 0.2rem;
+  left: 0.45rem;
+  width: 1px;
+  background: var(--bk-line);
+}
+
+.nextSteps strong {
+  color: var(--text-dark);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.nextSteps span {
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+
+.nextNote {
+  margin: 0.25rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--bk-line);
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------ the ending */
+
+.ending {
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 4.5vw, 3rem);
+  border-top: 3px solid var(--twilight-wine);
+}
+
+.endingTitle {
+  margin: 0 0 1rem;
+  color: var(--midnight-chamber);
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  text-wrap: balance;
+}
+
+.endingTitle:focus {
+  outline: none;
+}
+
+.endingTitle span {
+  color: var(--twilight-wine);
+  font-style: italic;
+}
+
+.endingLead {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  color: var(--text-muted);
+  font-size: var(--type-body-lg);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* A paper slip: the request, read back. */
+.ticket {
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--bk-border);
+  border-radius: var(--bk-radius);
+  background: var(--surface-soft);
+}
+
+.ticketRef {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px dashed var(--bk-border);
+}
+
+.ticketLabel {
+  color: var(--text-muted);
+  font-family: var(--font-mono), monospace;
+  font-weight: 500;
+  font-size: var(--type-metadata-tag);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ticketCode {
+  color: var(--midnight-chamber);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--type-title-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.copyBtn {
+  margin-left: auto;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--bk-border);
+  border-radius: 999px;
+  background: var(--pure-white);
+  color: var(--twilight-wine);
+  font: inherit;
+  font-size: var(--type-label);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copyBtn:hover {
+  border-color: var(--twilight-wine);
+}
+
+.copyBtn:focus-visible {
+  outline: 2px solid var(--twilight-wine);
+  outline-offset: 2px;
+}
+
+.ticketList {
+  margin: 0;
+  padding: 0.35rem 1.1rem;
+}
+
+.ticketList div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+}
+
+.ticketList div + div {
+  border-top: 1px solid var(--bk-line);
+}
+
+.ticketList dt {
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}
+
+.ticketList dd {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.saveNumber {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}
+
+.saveNumber a {
+  color: var(--twilight-wine);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.endingActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--twilight-wine);
+  border-radius: 0.75rem;
+  background: var(--pure-white);
+  color: var(--twilight-wine);
+  font-size: var(--type-ui);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.secondaryBtn:hover {
+  background: var(--bk-selected);
+}
+
+.secondaryBtn:focus-visible,
+.textLink:focus-visible,
+.quietLink:focus-visible,
+.textBtn:focus-visible {
+  outline: 2px solid var(--twilight-wine);
+  outline-offset: 3px;
+}
+
+.textBtn {
+  margin-top: 1.25rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--type-caption);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- phones */
+
+@media (max-width: 639px) {
+  .times {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .segmented {
+    display: grid;
+    width: 100%;
+  }
+
+  .nameRow {
+    grid-template-columns: minmax(0, 1fr) 5.25rem;
+    gap: 0.625rem;
+  }
+
+  .submit {
+    width: 100%;
+  }
+
+  .ticketList div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+
+  .endingActions > * {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .endingActions :global(.cta-book) {
+    width: 100%;
+  }
+
+  .endingActions .textLink {
+    text-align: center;
+  }
+
+  /* The package card is a compact header here: purpose line and inclusions
+     stay, at a tighter rhythm. */
+  .summary {
+    padding: 1.125rem 1.125rem 1rem;
+  }
+
+  .summaryName {
+    font-size: var(--type-title-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .segment,
+  .pill,
+  .choiceCard,
+  .choiceCard::before,
+  .day,
+  .secondaryBtn {
+    transition: none;
+  }
+}

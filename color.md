@@ -3515,3 +3515,93 @@ Wording, data and metadata only. No font, size, weight, colour, spacing or layou
 - **Hours:** split onto two balanced muted lines ("Call or WhatsApp" / "Mon to Sat, 9 am to 8 pm") with non-breaking spaces, so "pm" can no longer wrap alone.
 - Checked at 1440px and 375px: no horizontal scroll, 44px tap targets kept, contrast unchanged (muted text on white 9.6:1).
 - **Contour lines removed (same day):** the faint wine topographical rings behind the cards (`contourVectorBg` SVG and its CSS) are deleted at the client's request; the rose ground alone carries the section.
+
+## 04 Dec 2026: Package booking page (`/packages/[slug]/book`)
+
+A booking *request*, not a fixed slot: the care team calls to agree the first visit. Files: `frontend/src/components/booking/package-booking-form.tsx`, `package-booking.module.css`, `frontend/src/app/(marketing)/packages/[slug]/book/page.tsx`.
+
+- **Head band:** breadcrumb (Home / package / Book), mono caps eyebrow "Booking request", H1 in Fraunces with the package name in italic Twilight Wine, one-line lead in Plus Jakarta Sans muted. Uses the global `main h1` contract.
+- **Form:** one white card, four numbered steps (01 to 04, JetBrains Mono 500 numerals in wine, step titles in Fraunces 400, 22px, Midnight Chamber): who the care is for, how to reach you, when suits you, anything we should know. Only name, mobile, day, time window and consent are required; age, email, "visited before" and notes are marked "(optional)" in muted 400.
+- **Inputs:** 48px tall, 16px text (no iOS zoom), `--bk-border` hairline, burgundy focus ring. Errors appear only after a field is left or on submit, in crimson under the field; a summary box with links to each field takes focus on submit.
+- **Choices:** segmented Myself / Someone else; WhatsApp / Phone call as radio cards; 12 day chips (Mon to Sat, from tomorrow, IST) plus "Any day", the chosen day filled Oxblood with white text; four time-window cards. Selected cards use `--bk-selected` (wine tint) with a wine border. Every choice is a native radio, so arrow keys and screen readers work; the ring shows on `:focus-visible`.
+- **Aside:** package summary card (what is included, no price) and "What happens next" (three steps, "No payment now"). Sticky beside the form from 1024px; on phones the summary sits above the form and the steps below it.
+- **Confirmation:** "Request received", then "Thank you, {name}." with the second line in italic wine Fraunces, a masked mobile number, and a ticket card with the reference in JetBrains Mono (`MS-XXX-XXX`) and a Copy button, plus what was asked for. If the API is offline the ending becomes "Send your request on WhatsApp" with the message prefilled. The heading takes focus; scrolling respects reduced motion.
+- **Compliance:** no prices, no outcome claims, minimal data (no medical history), consent sentence stored with each request. The MTP package is never listed in "Choose another package"; its own book page is `noindex, nofollow, noarchive`. All book pages are `noindex`.
+- Checked at 1280px and 375px: no horizontal scroll, 4-column day grid and 2-column time cards on phones, full-width submit clear of the mobile Call/WhatsApp bar, name and age inputs aligned (subgrid) when the label wraps.
+
+## 04 Dec 2026: One type family per role, everywhere (client rule)
+
+The client's rule, from the home hero: **keep the fonts; vary only the weight.** No other typeface may be introduced on any page, component, form control, SVG or third-party embed.
+
+- **Fraunces** (serif, variable): every heading and display line, weight 400 (500 only where a section entry already allows it). Italic wine for the emphasised word, as in "seen."
+- **Plus Jakarta Sans**: body, UI, labels and controls, weights 400, 500, 600, 700.
+- **JetBrains Mono**: eyebrows, step numerals, reference codes and small caps labels, weight 500 (400 only for the blog's long metadata runs).
+- Always through `var(--font-serif)`, `var(--font-sans)`, `var(--font-mono)` from `layout.tsx`. Only the weights loaded there may be used, so the browser never fakes a bold.
+- Audit (4 Dec 2026): computed styles of every text element on /, /about, /doctors, /packages/care-journey-basic, its /book page, /contact, /faqs, /blog and /services/obgyn: only these three families, only loaded weights. Fixed on the booking page: step titles and "What happens next" moved from Plus Jakarta 600 to Fraunces 400; mono weekday, step and ticket labels set to 500.
+
+## 04 Dec 2026: Home "Meet our Care Team" mosaic, Jigyasa Thakur added
+
+- Client request: five portraits only. Ms. Jigyasa Thakur (Consultant Psychologist) is the 5th (`home-team.tsx`), replacing Dr. Raksha M in this mosaic (Dr. Raksha stays on /doctors). The 3-over-2 layout, tile size, gap, monochrome treatment and hover are unchanged.
+- Her tile takes the garnet tone (#B83354) the 5th tile already had, so the five tones stay distinct. The tile links to /doctors/jigyasa-thakur.
+- Checked at 1280px and 375px: five tiles, 3 over 2, no horizontal scroll.
+
+## 04 Dec 2026: ServiceConcerns, smooth scrolling and a stable accordion (supersedes "the other two cards fold away")
+
+Client report: on phones the three concern cards and their open panel shook while scrolling. Measured causes and fixes (`service-concerns-view.tsx`, `service-concerns.module.css`):
+
+- **Page jumped on load:** the "keep cards in view" effect also ran on first render and smooth-scrolled the page to this section (scroll went 0 to 1,372px with no input). Removed.
+- **Scroll fought the animation:** opening or closing smooth-scrolled the page 120 ms in, while the card height was still animating, and browser scroll anchoring added a second correction. Now nothing scrolls on its own during an animation.
+- **Card slid under the finger:** opening the third card folded the two above it, so it moved up as you tapped. The cards are now a **stable accordion**: siblings never change size; they stay in place at 72% opacity (full on hover or keyboard focus) and one tap switches.
+- **Switching / closing from the foot:** the card being closed shuts in one frame and the scroll is corrected before paint, so the card you are looking at holds its exact screen position (measured: 400px before and after opening card 3; 182px before and after switching to card 1). Closing from the foot lands the card just under the header.
+- **Touch polish:** hover warming and the "+" quarter turn only on real hover devices (no sticky hover after a tap), no grey tap flash, `touch-action: manipulation`, `contain: layout paint` on each card. Height animation 460 ms (380 ms on phones).
+- **Desktop:** the heading column sticks beside the cards (`top: 7.5rem`) instead of re-centring as the list grows.
+- The foot button now reads "Close" (screen readers hear "Close {group}"), since the other concerns stay visible. Palette, type and the layered open card are unchanged. Reduced motion: no transitions; the "x" still shows.
+- Checked at 375px and 1280px, no console errors.
+
+## 04 Dec 2026: Package pages, stats band removed; "mystree" engraved in the closing card
+
+- **Removed:** the "What the package includes" stats band (`.why` in `package.module.css`, 64px figures over a faint serif "mystree") from `/packages/[slug]`. What is included is already on the page (summary card and the Included tab). The `whyHeading` / `stats` fields stay in the data and the content API, unused, so the dashboard schema does not change.
+- **Moved:** its oversized italic Fraunces "mystree" now lives inside the wine closing card (`ServiceClosing`, opt-in `wordmark` prop, on package pages only; other service pages are unchanged).
+  - Ink: transparent letters with a 1px rose outline `rgb(255 214 224 / 0.16)` and a soft rose light across them (`rgb(255 226 234)` at 3% → 13% → 2%, left to right, matching the panel's top-left glow), so the word reads as engraved into the card. `SOFT 100`, `WONK 1`, -0.045em tracking.
+  - Size and place: desktop and tablet, 27vw up to 21rem (about 97% of the card width), centred behind the heading and buttons with the "y" running off the card's foot. Phones (< 640px): 33vw, raised to 27% from the top so the full-width buttons do not cover it.
+  - Behind everything (z-index -1 in the isolated panel, under the inset frame), `aria-hidden`, not selectable. White heading contrast unchanged.
+- Checked at 1280px and 375px: no horizontal scroll.
+
+## 04 Dec 2026: Phone grid and rhythm, one system for every page (< 640px)
+
+Client request: card, section and image spacing differed page to page on phones. Audited every route at 375px (each section's padding, content inset, card gaps, image grids, horizontal overflow). Found side margins of 12, 14, 16, 18, 22, 23 and 24px and section padding from 13px to 72px. `--gutter`, used by the home team and FAQ sections, was never defined, so they had no side margin.
+
+**Tokens** (`globals.css`, `:root`), used by phone rules instead of local numbers:
+
+| token | value | use |
+| --- | --- | --- |
+| `--m-gutter` | 20px | side margin of every section's content |
+| `--m-section` | 56px | top and bottom of a standard section |
+| `--m-section-tight` | 40px | a section continuing the same ground |
+| `--m-head-gap` | 24px | heading block to content |
+| `--m-gap` | 12px | between cards or tiles in a list or grid |
+| `--m-gap-lg` | 20px | between large stacked image cards |
+| `--m-radius` | 14px | cards and image tiles |
+
+`--svc-pad-x` / `--svc-pad-y` now point at `--m-gutter` / `--m-section` on phones; `--gutter` is defined as `clamp(var(--m-gutter), 4vw, 3rem)`.
+
+**Applied:**
+- Home: hero gutter 20px. The services band frame sits 8px from the screen edge with 12px inside, so the photo cards align on the 20px line, with a 12px card gap; 11px captions raised to 12px. Team, FAQ, packages and closing use 56px sections and the 20px gutter; package list gap 12px.
+- About: all sections 56px on phones (were 48px).
+- Contact: hero, cards, booking and social sections on the 20px gutter and 56px rhythm.
+- Blog: hero, featured slider and latest articles on the 20px gutter.
+- Doctors / team: the clinician cards become a **compact profile row on phones** (72px photo beside name and role; areas of care, next slot and actions full width; 12px gap). 284px a card instead of 442px, list 3,568px instead of about 5,600px. This supersedes the earlier "keep the centred portrait card on phones" note. Care model and roles sections at 56px.
+- Service pages: specialists swipe row and closing band on the 20px gutter (were 16px), closing band 56px.
+- Intentional exceptions kept: the About quote carousel arrows (hug the edges), the "Who we are" left rail indent, swipe rows that bleed to the screen edge (they snap to the 20px gutter), full-bleed hero images and the map.
+
+## 04 Dec 2026: Compact phone cards (< 640px)
+
+Client request: cards with a lot of content felt heavy on phones. Each dense card now has its own phone layout. Tablet and desktop are unchanged, fonts and colours unchanged (weights and sizes only), and nothing is removed from the page that a person needs to decide or book.
+
+- **Service specialist cards** (`service-specialists.*`): portrait 4.25rem beside name, role eyebrow and a one-line facts row ("23 years · 30 mins consult"); expertise chips wrap as whole pills; languages one line; Book button 44px. 462px to 284px.
+- **Doctors roster cards** (`team-2-meet-providers.*`): avatar 4rem in a named-area grid (avatar | name / role / meta, then chips, then actions); fee and slot on one meta line; two actions side by side (1fr / 1.6fr), 42px. About 442px to 185 to 233px.
+- **Package summary card** (`package.module.css`, `.priceCard`): padding 1.125rem, tick list at 14px with tighter rhythm, "Book this package" and "Call the clinic" side by side (1.55fr / 1fr, 44px tall, no wrap at 360px), terms at 12px. 565px to 431px at 375px.
+- **Blog cards** (`blog-latest.module.css`): on phones each article is an editorial row, square photo (6.5rem) left, category, title (3 lines max) and byline right; the "Updated" line is hidden on the card only (it stays on the article page). Gap `--m-gap`, radius `--m-radius`. About 430px to 136 to 155px. Breakpoint corrected from 640 to 639 so 640px gets the two-column tablet grid only.
+- **Doctor profile credentials card** (`doctor-profile.module.css`): facts become a two-column ledger (mono label 6.75rem left, value right) so each fact is one row. 453px to 366px.
+
+Rules for future phone cards: one idea per row, labels inline rather than stacked, secondary words hidden with a `.wideOnly` span rather than rewritten, tap targets at least 44px (42px only for paired secondary buttons), spacing from the `--m-*` tokens.

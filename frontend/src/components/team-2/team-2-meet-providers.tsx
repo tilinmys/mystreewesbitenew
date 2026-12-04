@@ -354,7 +354,8 @@ export function Team2MeetProviders({
                       {/* No fees on the site (4 Dec 2026): duration only. */}
                       {feeMeta ? (
                         <span className={styles.feeText}>
-                          <strong>{feeMeta.durationMinutes} min</strong> consultation
+                          <strong>{feeMeta.durationMinutes} min</strong>
+                          <span className={styles.wideOnly}> consultation</span>
                         </span>
                       ) : (
                         <span className={styles.feeText}>
@@ -365,7 +366,8 @@ export function Team2MeetProviders({
                         <span className={styles.slotLine}>
                           <CalendarDays size={12} strokeWidth={1.9} aria-hidden="true" />
                           <span>
-                            {slot.dayLabel}, {slot.time} IST
+                            {slot.dayLabel}, {slot.time}
+                            <span className={styles.wideOnly}> IST</span>
                           </span>
                         </span>
                       ) : null}

@@ -20,9 +20,17 @@ export type ServiceClosingProps = {
   primary: { label: string; href: string };
   secondary: { label: string; href: string };
   headingId?: string;
+  /** Engrave the "mystree" wordmark into the panel (package pages). */
+  wordmark?: boolean;
 };
 
-export function ServiceClosing({ heading, primary, secondary, headingId = "service-closing-heading" }: ServiceClosingProps) {
+export function ServiceClosing({
+  heading,
+  primary,
+  secondary,
+  headingId = "service-closing-heading",
+  wordmark = false,
+}: ServiceClosingProps) {
   return (
     <section className={styles.section} data-svc-band="closing" aria-labelledby={headingId}>
       <nav className={styles.exploreServices} aria-label="Explore all women's health services">
@@ -38,7 +46,12 @@ export function ServiceClosing({ heading, primary, secondary, headingId = "servi
         </ul>
       </nav>
 
-      <div className={styles.panel}>
+      <div className={`${styles.panel} ${wordmark ? styles.hasWordmark : ""}`}>
+        {wordmark ? (
+          <span className={styles.wordmark} aria-hidden="true">
+            mystree
+          </span>
+        ) : null}
         <h2 id={headingId} className={styles.heading}>
           {heading}
         </h2>

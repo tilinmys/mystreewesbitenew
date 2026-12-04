@@ -18,7 +18,7 @@
   /* The band follows a dark section, so the global hairline would only
      draw a grey line under the burgundy. Spacing does the separating. */
   border-top: 0;
-  padding: clamp(3rem, 2rem + 2.5vw, 4.5rem) var(--svc-pad-x, 1.25rem);
+  padding: clamp(var(--m-section), 2rem + 2.5vw, 4.5rem) var(--svc-pad-x, 1.25rem);
   background: var(--pure-white, #FFFFFF);
 }
 

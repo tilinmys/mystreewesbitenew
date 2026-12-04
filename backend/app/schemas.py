@@ -14,10 +14,11 @@ a typo in the admin dashboard fails loudly instead of being silently dropped.
 
 from __future__ import annotations
 
-from datetime import datetime
+import re
+from datetime import date, datetime, timedelta, timezone
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 from pydantic.alias_generators import to_camel
 
 Slug = Annotated[
@@ -229,3 +230,138 @@ class Health(Strict):
     status: Literal["ok"]
     database: Literal["ok"]
     version: str
+
+
+# ---------------------------------------------------------- package bookings
+
+BookingFor = Literal["self", "someone_else"]
+ContactMethod = Literal["call", "whatsapp"]
+PreferredTime = Literal["morning", "afternoon", "evening", "any"]
+BookingStatus = Literal["new", "contacted", "confirmed", "cancelled", "completed"]
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=80)]
+
+_PHONE_DIGITS = re.compile(r"\D+")
+_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+def clinic_today() -> date:
+    """Today in the clinic's time zone (IST), whatever the server's zone."""
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+
+
+class PackageBookingCreate(Camel):
+    """POST /v1/package-bookings: what the website's booking form sends."""
+
+    idempotency_key: Annotated[str, StringConstraints(min_length=8, max_length=64)]
+    package_slug: Slug
+    booking_for: BookingFor
+    patient_name: Name
+    patient_age: int | None = Field(default=None, ge=1, le=110)
+    contact_name: Name | None = None
+    phone: str
+    email: str | None = None
+    contact_method: ContactMethod
+    preferred_date: date | None = None
+    preferred_time: PreferredTime
+    visited_before: bool | None = None
+    notes: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] | None = None
+    consent: bool
+    consent_text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=10, max_length=600)]
+
+    @field_validator("phone")
+    @classmethod
+    def _indian_mobile(cls, value: str) -> str:
+        """Accept 98765 43210, +91 98765-43210, 09876543210; store +919876543210."""
+        digits = _PHONE_DIGITS.sub("", value)
+        if len(digits) == 12 and digits.startswith("91"):
+            digits = digits[2:]
+        elif len(digits) == 11 and digits.startswith("0"):
+            digits = digits[1:]
+        if len(digits) != 10 or digits[0] not in "6789":
+            raise ValueError("enter a 10-digit Indian mobile number")
+        return f"+91{digits}"
+
+    @field_validator("email")
+    @classmethod
+    def _email(cls, value: str | None) -> str | None:
+        if value is None or not value.strip():
+            return None
+        value = value.strip()
+        if len(value) > 254 or not _EMAIL.match(value):
+            raise ValueError("enter a valid email address")
+        return value.lower()
+
+    @field_validator("notes", "contact_name")
+    @classmethod
+    def _blank_to_none(cls, value: str | None) -> str | None:
+        return value or None
+
+    @field_validator("preferred_date")
+    @classmethod
+    def _clinic_day(cls, value: date | None) -> date | None:
+        if value is None:
+            return None
+        today = clinic_today()
+        if value < today or value > today + timedelta(days=120):
+            raise ValueError("choose a day within the next four months")
+        if value.weekday() == 6:
+            raise ValueError("the clinic is closed on Sundays")
+        return value
+
+    @model_validator(mode="after")
+    def _rules(self) -> PackageBookingCreate:
+        if not self.consent:
+            raise ValueError("consent is required to send a booking request")
+        if self.booking_for == "someone_else" and not self.contact_name:
+            raise ValueError("contactName is required when booking for someone else")
+        if self.booking_for == "self":
+            self.contact_name = None
+        return self
+
+
+class PackageBookingReceipt(Camel):
+    """What the public endpoint returns: no personal data echoed back."""
+
+    reference: str
+    status: BookingStatus
+    created_at: datetime
+
+
+class PackageBookingOut(Camel):
+    """Admin view of a request."""
+
+    id: int
+    reference: str
+    package_slug: str
+    package_name: str
+    booking_for: BookingFor
+    patient_name: str
+    patient_age: int | None
+    contact_name: str | None
+    phone: str
+    email: str | None
+    contact_method: ContactMethod
+    preferred_date: date | None
+    preferred_time: PreferredTime
+    visited_before: bool | None
+    notes: str | None
+    consent_text: str
+    consented_at: datetime
+    status: BookingStatus
+    admin_note: str | None
+    source: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class PackageBookingPage(Camel):
+    items: list[PackageBookingOut]
+    # Pass as ?before= for the next (older) page; null on the last page.
+    next_cursor: int | None
+
+
+class PackageBookingUpdate(Camel):
+    """PATCH: change only what is sent."""
+
+    status: BookingStatus | None = None
+    admin_note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] | None = None

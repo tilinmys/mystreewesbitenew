@@ -8,7 +8,7 @@
 
 .section {
   /* Symmetric Soft Rose-Linen frame separating Velvet Burgundy panels cleanly. */
-  padding: 2.75rem 1rem 3rem;
+  padding: var(--m-section) var(--m-gutter);
   border-top: 1px solid #E5D6DB;
   background: #F5ECEF;
 }
@@ -99,6 +99,46 @@
   pointer-events: none;
 }
 
+/* The clinic's name, engraved into the panel (package pages, 4 Dec 2026).
+   The oversized italic "mystree" that used to sit behind the package stats
+   now spans the wine card behind the heading: a fine rose outline with a
+   soft light falling across the letters from the left (the same direction
+   as the panel's glow), so it reads as pressed into the card, not printed
+   on it. The "y" descender runs off the card's foot. Decorative only. */
+.hasWordmark {
+  overflow: hidden;
+  overflow: clip;
+}
+
+.wordmark {
+  position: absolute;
+  z-index: -1;
+  top: 54%;
+  left: 50%;
+  background: linear-gradient(
+    100deg,
+    rgb(255 226 234 / 0.03) 0%,
+    rgb(255 226 234 / 0.13) 42%,
+    rgb(255 226 234 / 0.05) 78%,
+    rgb(255 226 234 / 0.02) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(6.5rem, 27vw, 21rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  -webkit-text-stroke: 1px rgb(255 214 224 / 0.16);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+
 .heading {
   max-width: 18em;
   margin: 0 auto;
@@ -163,6 +203,15 @@
 .secondary:focus-visible {
   outline: 2px solid var(--alabaster-canvas);
   outline-offset: 3px;
+}
+
+/* Phones: the buttons stack full width over the lower half, so the word
+   rises behind the heading and spans the card instead. */
+@media (max-width: 639px) {
+  .wordmark {
+    top: 27%;
+    font-size: 33vw;
+  }
 }
 
 /* ------------------------------------------------- tablet  >= 640px */

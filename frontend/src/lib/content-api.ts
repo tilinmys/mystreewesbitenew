@@ -79,3 +79,45 @@ export function isNonEmptyString(value: unknown): value is string {
 export function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
 }
+
+/* --------------------------------------------------------------- writes */
+
+export type PostResult =
+  | { kind: "ok"; status: number; body: unknown }
+  | { kind: "rejected"; status: number; body: unknown }
+  | { kind: "unavailable" };
+
+/**
+ * POST JSON to the content API, never cached. "unavailable" covers a missing
+ * CONTENT_API_URL, a timeout, a network error and a 5xx/401 answer, so the
+ * caller can offer its fallback; "rejected" is a 4xx the user can fix.
+ * Never logs the request body (it may hold personal data).
+ */
+export async function postContent(
+  path: string,
+  body: unknown,
+  headers: Record<string, string> = {},
+): Promise<PostResult> {
+  const base = baseUrl();
+  if (!base) return { kind: "unavailable" };
+
+  try {
+    const response = await fetch(`${base}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", ...headers },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(8000),
+      cache: "no-store",
+    });
+    const payload: unknown = await response.json().catch(() => null);
+    if (response.ok) return { kind: "ok", status: response.status, body: payload };
+    if (response.status >= 500 || response.status === 401 || response.status === 403) {
+      console.error(`[content-api] POST ${path} answered ${response.status}.`);
+      return { kind: "unavailable" };
+    }
+    return { kind: "rejected", status: response.status, body: payload };
+  } catch (error) {
+    console.error(`[content-api] POST ${path} failed.`, error instanceof Error ? error.name : "error");
+    return { kind: "unavailable" };
+  }
+}
